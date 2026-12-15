@@ -73,8 +73,9 @@
     background: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    line-height: 1.65;
+    /* Nowy Styl body: 15px/1.5; ours one step larger for readability */
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

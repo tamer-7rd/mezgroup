@@ -155,7 +155,7 @@ function VideoHero({ copy }: SectionProps) {
       <div className="hero">
         <Photo src={homeImages.auditorium} label={copy.poster} sizes="100vw" priority />
         <div className="hero-copy">
-          <h1 id="home-title" className="hero-title">MEZGroup</h1>
+          <h1 id="home-title" className="hero-title">MEZ Group</h1>
           <p className="hero-tag">{copy.tagline}</p>
         </div>
         <a className="hero-scroll" href="#second-hero" aria-label={copy.scrollDown}>
@@ -174,7 +174,7 @@ function SecondHero({ copy, to }: SectionProps) {
         <Photo src={homeImages.meeting} label={copy.illustration} sizes="100vw" />
         <div className="showcase-copy">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 id="direction-title" className="title-showcase">{title}</h2>
+          <h2 id="direction-title" className="title-section">{title}</h2>
           <p>{text}</p>
           <Link className="btn btn-light" to={to("services")}>{action}</Link>
         </div>
@@ -246,11 +246,11 @@ function CompanyValues({ copy }: SectionProps) {
     <section id="company-values" aria-labelledby="values-title" className="split split-screen">
       <PhotoRotator images={valueImages} label={copy.illustration} indicatorLabel={slideLabel(copy)} />
       <div className="panel">
-        <h2 id="values-title" className="title-panel">{copy.values.title}</h2>
+        <h2 id="values-title" className="title-section">{copy.values.title}</h2>
         <ul className="values">
           {copy.values.items.map(([title, text]) => (
             <li key={title}>
-              <h3>{title}</h3>
+              <h3 className="title-card">{title}</h3>
               <p>{text}</p>
             </li>
           ))}
@@ -278,7 +278,7 @@ function CustomerSegments({ copy, to }: SectionProps) {
             <PhotoRotator images={segmentImages[index] ?? [homeImages.chair]} label={copy.illustration} indicatorLabel={slideLabel(copy)} />
             <div className="panel">
               <p className="eyebrow">{item.eyebrow}</p>
-              <h3 className="title-panel">{item.title}</h3>
+              <h3 className="title-section">{item.title}</h3>
               <p>{item.text}</p>
               <Link className="btn" to={to("services")}>{action}</Link>
             </div>
@@ -304,7 +304,7 @@ function FeaturedProjects({ copy, to }: SectionProps) {
     <section id="featured-projects" aria-labelledby="projects-title" className="section">
       <SectionIntro id="projects-title" title={project.title} text={project.text} />
       <div className="project">
-        <Photo src={projectImages[index] ?? homeImages.auditorium} label={copy.illustration} sizes="(max-width: 767px) 100vw, 65vw" />
+        <Photo src={projectImages[index] ?? homeImages.auditorium} label={copy.illustration} sizes="(max-width: 767px) 100vw, 60vw" />
         <div className="project-passport">
           <div className="project-nav">
             <button type="button" aria-label={project.previous} onClick={() => move(-1)}><Arrow direction="left" /></button>
@@ -313,7 +313,7 @@ function FeaturedProjects({ copy, to }: SectionProps) {
           </div>
           <p className="eyebrow">{project.location}</p>
           <div aria-live="polite" aria-atomic="true">
-            <h3 className="title-panel">{project.examples[index]}</h3>
+            <h3 className="title-section">{project.examples[index]}</h3>
           </div>
           <p>{project.note}</p>
           <Link className="btn" to={to("portfolio")}>{project.action}</Link>
@@ -543,7 +543,7 @@ function ProductCategories({ copy, to }: SectionProps) {
             <Link className="category" to={to("products")} draggable={false}>
               <Photo src={categoryImages[index] ?? homeImages.chair} label={copy.illustration} sizes="(max-width: 767px) 80vw, 40vw" />
               <span className="category-copy">
-                <h3>{name}</h3>
+                <h3 className="title-card">{name}</h3>
                 <span className="btn btn-light">{action}</span>
               </span>
             </Link>
@@ -565,7 +565,7 @@ function BrandCulture({ copy, to }: SectionProps) {
     <section id="brand-culture" aria-labelledby="culture-title" className="section split">
       <Photo src={homeImages.materials} label={copy.illustration} className="photo-mono" />
       <div className="panel panel-plain">
-        <h2 id="culture-title" className="title-culture">{title}</h2>
+        <h2 id="culture-title" className="title-section">{title}</h2>
         <p>{text}</p>
         <Link className="btn" to={to("culture")}>{action}</Link>
       </div>
@@ -602,7 +602,7 @@ function ContactCTA({ copy, path }: SectionProps & { path: string }) {
   return (
     <section id="contact-cta" aria-labelledby="contact-title" className="site-width section">
       <div className="contact">
-        <h2 id="contact-title">{title}</h2>
+        <h2 id="contact-title" className="title-section">{title}</h2>
         <p>{text}</p>
         <a
           className="btn btn-whatsapp"

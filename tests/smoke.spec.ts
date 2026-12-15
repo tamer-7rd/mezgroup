@@ -24,7 +24,7 @@ for (const lang of ["az", "ru", "en"]) {
     for (const section of sections) expect(html).toContain(`id="${section}"`);
 
     expect(await page.locator("main > section").evaluateAll((elements) => elements.map((element) => element.id))).toEqual(sections);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("MEZGroup");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("MEZ Group");
     // Real WhatsApp messages are never sent: only the link target is checked
     const whatsapp = page.locator("#contact-cta a.btn-whatsapp");
     await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);

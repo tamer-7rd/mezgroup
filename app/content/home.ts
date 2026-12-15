@@ -10,6 +10,7 @@ export type HomeCopy = {
   illustration: string;
   /** Accessible name of a slide indicator; `{current}` and `{total}` are replaced. */
   slideLabel: string;
+  /** PLACEHOLDER until the client sends its slogan (brief Q19 lists one, but not its text). */
   tagline: string;
   scrollDown: string;
   direction: Story & { action: string };
