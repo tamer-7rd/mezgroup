@@ -1,0 +1,300 @@
+import type { Locale } from "../config/locales.ts";
+
+type Entry = readonly [title: string, description: string];
+type Story = { eyebrow: string; title: string; text: string };
+type Four<T> = readonly [T, T, T, T];
+type Three<T> = readonly [T, T, T];
+
+export type HomeCopy = {
+  poster: string;
+  illustration: string;
+  /** Accessible name of a slide indicator; `{current}` and `{total}` are replaced. */
+  slideLabel: string;
+  tagline: string;
+  scrollDown: string;
+  direction: Story & { action: string };
+  statistics: { title: string; items: Four<string>; pending: string };
+  values: { title: string; items: Four<Entry> };
+  segments: { title: string; text: string; action: string; items: Three<Story> };
+  projects: {
+    title: string;
+    text: string;
+    location: string;
+    examples: Three<string>;
+    note: string;
+    previous: string;
+    next: string;
+    action: string;
+  };
+  categories: { title: string; action: string; items: Four<string> };
+  culture: { title: string; text: string; action: string };
+  team: { title: string; name: string; role: string; pending: string; action: string };
+  contact: { title: string; text: string; whatsapp: string };
+  whatsappMessage: (pageUrl: string) => string;
+};
+
+export const homeImages = {
+  auditorium: "/images/home/auditorium.webp",
+  chair: "/images/home/chair.webp",
+  meeting: "/images/home/meeting.webp",
+  materials: "/images/home/materials.webp",
+} as const;
+
+export function imageSources(src: string) {
+  return `${src.replace(".webp", "-small.webp")} 480w, ${src} 960w`;
+}
+
+/**
+ * PLACEHOLDER figures for the local prototype only — invented to show the count-up.
+ * Replace with client-confirmed numbers before release (the "pending" note stays until then).
+ */
+export const placeholderMetrics = [12, 350, 120, 1500] as const;
+
+export const homeCopy = {
+  az: {
+    poster: "Video üçün müvəqqəti təsvir",
+    illustration: "İllüstrativ görüntü",
+    slideLabel: "Şəkil {current} / {total}",
+    tagline: "Tenderlər və fərdi sifarişlər üçün kreslo və mebel aksesuarları",
+    scrollDown: "Növbəti bölməyə keçin",
+    direction: {
+      eyebrow: "Əsas fəaliyyət istiqamətimiz",
+      title: "Kreslo və mebel aksesuarlarının təchizatı",
+      text: "Dövlət və özəl sektor tenderlərində iştirak edir, fərdi sifarişləri yerinə yetiririk.",
+      action: "Xidmətlər haqqında",
+    },
+    statistics: {
+      title: "Rəqəmlərlə MEZGroup",
+      items: ["İllik təcrübə", "Tamamlanmış layihə", "Korporativ müştəri", "Məhsul çeşidi"],
+      pending: "Göstəricilər təsdiqdən sonra əlavə olunacaq.",
+    },
+    values: {
+      title: "Uğurumuzun əsasını təşkil edən dəyərlər",
+      items: [
+        ["Peşəkar yanaşma", "Əvvəlcə müştərinin tələbini öyrənir, sonra məhsulu seçir və təchizatı təşkil edirik."],
+        ["Keyfiyyət və funksionallıq", "Yalnız xarici görünüşə deyil, materiallara və erqonomikaya da diqqət yetiririk."],
+        ["Geniş məhsul çeşidi", "Ofis və rəhbər kresloları, erqonomik modellər və mebel aksesuarları."],
+        ["Etibarlı əməkdaşlıq", "Verdiyimiz sözə əməl edir, təchizatdan sonra da əlaqədə qalırıq."],
+      ],
+    },
+    segments: {
+      title: "Hər məkan üçün doğru həll",
+      text: "Dövlət qurumları, şirkətlər və fərdi müştərilərlə işləyirik.",
+      action: "Ətraflı",
+      items: [
+        {
+          eyebrow: "Dövlət qurumları və tenderlər",
+          title: "Dövlət sektoru üçün təchizat",
+          text: "Qurumlar, auditoriyalar və zallar üçün kreslo və aksesuarlar. Təklifi tenderin texniki tapşırığına uyğun hazırlayırıq.",
+        },
+        {
+          eyebrow: "Biznes və korporativ müştərilər",
+          title: "Ofislər və iclas otaqları üçün kreslolar",
+          text: "İş yerləri, rəhbər kabinetləri və iclas otaqları üçün modellər seçirik.",
+        },
+        {
+          eyebrow: "Fərdi müştərilər",
+          title: "Ev üçün kreslo",
+          text: "Ev ofisi və ya qonaq otağı üçün rahat kreslo seçməyə kömək edirik.",
+        },
+      ],
+    },
+    projects: {
+      title: "Seçilmiş layihələr",
+      text: "Mebel təchiz etdiyimiz məkanlardan nümunələr.",
+      location: "Lokasiya: —",
+      examples: ["Auditoriya", "Görüş otağı", "Fərdi iş məkanı"],
+      note: "Nümunəvi məkan. Layihə məlumatları təsdiqdən sonra əlavə olunacaq.",
+      previous: "Əvvəlki nümunə",
+      next: "Növbəti nümunə",
+      action: "Bütün layihələr",
+    },
+    categories: {
+      title: "Məhsul çeşidləri",
+      action: "Kateqoriyaya baxın",
+      items: ["Ofis kresloları", "Rəhbər kresloları", "Erqonomik kreslolar", "Mebel aksesuarları"],
+    },
+    culture: {
+      title: "Dəyərlərimizin ifadəsi",
+      text: "Bizim üçün məhsulun keyfiyyəti və müştərilərlə uzunmüddətli münasibətlər önəmlidir. Necə işlədiyimizi mədəniyyət səhifəsində ətraflı izah edirik.",
+      action: "MEZGroup mədəniyyəti",
+    },
+    team: {
+      title: "Komandamızla tanış olun",
+      name: "Ad Soyad",
+      role: "Vəzifə",
+      pending: "Komanda məlumatları təsdiqdən sonra əlavə olunacaq.",
+      action: "Haqqımızda",
+    },
+    contact: {
+      title: "Sifarişinizi müzakirə edək",
+      text: "WhatsApp-da bizə yazın: tender, ofis və ya axtardığınız kreslo barədə danışın, uyğun modelləri təklif edək.",
+      whatsapp: "WhatsApp-da yazın",
+    },
+    whatsappMessage: (pageUrl) => `Salam! MEZGroup saytının ana səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
+  },
+  ru: {
+    poster: "Временный постер для видео",
+    illustration: "Иллюстративное фото",
+    slideLabel: "Изображение {current} из {total}",
+    tagline: "Кресла и мебельные аксессуары для тендеров и индивидуальных заказов",
+    scrollDown: "Перейти к следующему разделу",
+    direction: {
+      eyebrow: "Основное направление",
+      title: "Поставка кресел и мебельных аксессуаров",
+      text: "Участвуем в государственных и частных тендерах и выполняем индивидуальные заказы.",
+      action: "Подробнее об услугах",
+    },
+    statistics: {
+      title: "MEZGroup в цифрах",
+      items: ["Лет опыта", "Завершённых проектов", "Корпоративных клиентов", "Позиций в ассортименте"],
+      pending: "Показатели появятся после подтверждения.",
+    },
+    values: {
+      title: "Ценности, на которых строится наш успех",
+      items: [
+        ["Профессиональный подход", "Сначала разбираемся в задаче клиента, затем подбираем продукцию и организуем поставку."],
+        ["Качество и функциональность", "Смотрим на материалы и эргономику, а не только на внешний вид."],
+        ["Широкий ассортимент", "Офисные и руководительские кресла, эргономичные модели и мебельные аксессуары."],
+        ["Надёжное сотрудничество", "Выполняем договорённости и остаёмся на связи после поставки."],
+      ],
+    },
+    segments: {
+      title: "Верное решение для каждого пространства",
+      text: "Работаем с государственными учреждениями, компаниями и частными клиентами.",
+      action: "Подробнее",
+      items: [
+        {
+          eyebrow: "Госучреждения и тендеры",
+          title: "Поставки для государственного сектора",
+          text: "Кресла и аксессуары для учреждений, аудиторий и залов. Готовим предложение по техническому заданию тендера.",
+        },
+        {
+          eyebrow: "Бизнес и корпоративные клиенты",
+          title: "Кресла для офисов и переговорных",
+          text: "Подбираем модели для рабочих мест, кабинетов руководителей и переговорных комнат.",
+        },
+        {
+          eyebrow: "Частные клиенты",
+          title: "Кресло для дома",
+          text: "Помогаем выбрать удобное кресло для домашнего кабинета или гостиной.",
+        },
+      ],
+    },
+    projects: {
+      title: "Избранные проекты",
+      text: "Примеры пространств, для которых мы поставляем мебель.",
+      location: "Локация: —",
+      examples: ["Аудитория", "Переговорная", "Личное рабочее пространство"],
+      note: "Иллюстрация пространства. Данные проекта появятся после подтверждения.",
+      previous: "Предыдущий пример",
+      next: "Следующий пример",
+      action: "Все проекты",
+    },
+    categories: {
+      title: "Ассортимент",
+      action: "Смотреть категорию",
+      items: ["Офисные кресла", "Кресла руководителя", "Эргономичные кресла", "Мебельные аксессуары"],
+    },
+    culture: {
+      title: "Наши ценности на деле",
+      text: "Для нас важны качество продукции и долгие отношения с клиентами. О том, как мы работаем, подробно рассказываем на странице культуры.",
+      action: "О культуре MEZGroup",
+    },
+    team: {
+      title: "Познакомьтесь с нашей командой",
+      name: "Имя Фамилия",
+      role: "Должность",
+      pending: "Информация о команде появится после подтверждения.",
+      action: "О компании",
+    },
+    contact: {
+      title: "Обсудим ваш заказ",
+      text: "Напишите нам в WhatsApp о тендере, офисе или кресле, которое ищете, и мы предложим подходящие модели.",
+      whatsapp: "Написать в WhatsApp",
+    },
+    whatsappMessage: (pageUrl) => `Здравствуйте! Пишу с главной страницы сайта MEZGroup (${pageUrl}). Хотелось бы узнать больше о вашей продукции.`,
+  },
+  en: {
+    poster: "Temporary video poster",
+    illustration: "Illustrative photography",
+    slideLabel: "Image {current} of {total}",
+    tagline: "Chairs and furniture accessories for tenders and custom orders",
+    scrollDown: "Go to the next section",
+    direction: {
+      eyebrow: "Our core focus",
+      title: "Supplying chairs and furniture accessories",
+      text: "We take part in public and private tenders and handle individual orders.",
+      action: "About our services",
+    },
+    statistics: {
+      title: "MEZGroup in figures",
+      items: ["Years of experience", "Completed projects", "Corporate clients", "Products in range"],
+      pending: "Figures will be added once confirmed.",
+    },
+    values: {
+      title: "The values behind our success",
+      items: [
+        ["A professional approach", "We start by understanding the client’s task, then select products and arrange delivery."],
+        ["Quality and function", "We look at materials and ergonomics, not just appearance."],
+        ["A wide product range", "Office and executive chairs, ergonomic models and furniture accessories."],
+        ["Reliable partnership", "We keep our commitments and stay in touch after delivery."],
+      ],
+    },
+    segments: {
+      title: "The right solution for every space",
+      text: "We work with public institutions, companies and private clients.",
+      action: "Learn more",
+      items: [
+        {
+          eyebrow: "Public institutions & tenders",
+          title: "Supply for the public sector",
+          text: "Chairs and accessories for institutions, auditoriums and halls. We prepare offers to match the tender specification.",
+        },
+        {
+          eyebrow: "Businesses & corporate clients",
+          title: "Chairs for offices and meeting rooms",
+          text: "We select models for workstations, executive offices and meeting rooms.",
+        },
+        {
+          eyebrow: "Private clients",
+          title: "A chair for your home",
+          text: "We help you choose a comfortable chair for a home office or living room.",
+        },
+      ],
+    },
+    projects: {
+      title: "Featured projects",
+      text: "Examples of spaces we supply furniture for.",
+      location: "Location: —",
+      examples: ["Auditorium", "Meeting room", "Personal workspace"],
+      note: "Illustrative setting. Project details will be added once confirmed.",
+      previous: "Previous example",
+      next: "Next example",
+      action: "All projects",
+    },
+    categories: {
+      title: "Product range",
+      action: "View category",
+      items: ["Office chairs", "Executive chairs", "Ergonomic chairs", "Furniture accessories"],
+    },
+    culture: {
+      title: "Our values in practice",
+      text: "Product quality and long-term client relationships matter most to us. Read more about how we work on the culture page.",
+      action: "About MEZGroup culture",
+    },
+    team: {
+      title: "Meet our team",
+      name: "Full name",
+      role: "Position",
+      pending: "Team information will be added once confirmed.",
+      action: "About us",
+    },
+    contact: {
+      title: "Let’s discuss your order",
+      text: "Message us on WhatsApp about a tender, an office or the chair you are looking for, and we will suggest suitable models.",
+      whatsapp: "Message us on WhatsApp",
+    },
+    whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZGroup homepage (${pageUrl}). I’d like to learn more about your products.`,
+  },
+} satisfies Record<Locale, HomeCopy>;

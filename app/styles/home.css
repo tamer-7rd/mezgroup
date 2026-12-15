@@ -1,0 +1,484 @@
+@layer components {
+  .home {
+    padding-bottom: var(--module-gap);
+    overflow-wrap: break-word;
+  }
+
+  .home .section { margin-top: var(--module-gap); }
+
+  /* Typography */
+  .title-section {
+    font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.625rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .title-panel {
+    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .title-showcase {
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .title-culture {
+    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .section-intro {
+    max-width: 46rem;
+    margin: 0 auto var(--module-gap);
+    padding-inline: var(--gutter);
+    box-sizing: content-box;
+    text-align: center;
+  }
+
+  .section-intro p { margin-top: 0.9rem; }
+
+  /* Photography */
+  .photo {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: #cfcac3;
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo figcaption {
+    position: absolute;
+    z-index: 2;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    background: rgb(23 25 28 / 0.6);
+    color: rgb(255 255 255 / 0.9);
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+  }
+
+  .photo-mono img { filter: grayscale(1) contrast(1.05); }
+
+  /* Rotating photo sets — cross-fade with bar indicators (Nowy Styl rotators) */
+  /* Vertical drags scroll the page; horizontal swipes change the photo */
+  .rotator { touch-action: pan-y; }
+
+  .rotator img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+  }
+
+  .rotator img[data-active="true"] { opacity: 1; }
+  .rotator figcaption { top: 0.75rem; bottom: auto; }
+
+  .rotator-bars {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: clamp(0.5rem, 2vw, 1.25rem);
+    display: flex;
+    translate: -50% 0;
+  }
+
+  .rotator-bars button {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .rotator-bars button::before {
+    width: 3rem;
+    height: 3px;
+    background: var(--canvas);
+    box-shadow: 0 0 6px rgb(0 0 0 / 0.25);
+    content: "";
+    transition: height 0.3s var(--ease);
+  }
+
+  /* Touch screens: indicators only show progress, photos change on their own */
+  @media (hover: none) {
+    .rotator-bars { pointer-events: none; }
+  }
+
+  @media (hover: hover) {
+    .rotator-bars button:hover::before { height: 5px; }
+  }
+  .rotator-bars button[aria-current="true"]::before { height: 7px; }
+  .rotator-bars button:focus-visible { outline-offset: -4px; }
+
+  /* 1 · VideoHero */
+  .hero, .showcase {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--canvas);
+    background: #2b2825;
+  }
+
+  /* Both heroes fill the visible window below the header */
+  .hero, .showcase { min-height: var(--screen); }
+  .showcase { text-align: center; }
+
+  .hero > .photo, .showcase > .photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    aspect-ratio: auto;
+  }
+
+  .hero > .photo::after, .showcase > .photo::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .hero > .photo::after { background: linear-gradient(180deg, rgb(18 16 14 / 0.2), rgb(18 16 14 / 0.5)); }
+  .showcase > .photo::after { background: rgb(18 16 14 / 0.42); }
+
+  .hero-copy {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 12.5vw, 13.5rem);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+
+  .hero-tag {
+    text-wrap: balance;
+    max-width: 90%;
+    padding: 0.6rem 0.95rem;
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    right: clamp(0.75rem, 2vw, 1.75rem);
+    bottom: clamp(0.75rem, 2vw, 1.75rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .hero-scroll:hover { transform: translateY(0.25rem); }
+
+  /* 2 · SecondHero */
+  .showcase-copy {
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    max-width: 46rem;
+    padding: 4rem 1.5rem;
+  }
+
+  .showcase-copy p:not(.eyebrow) { max-width: 34rem; }
+  .showcase-copy .eyebrow { color: rgb(255 255 255 / 0.85); }
+  .showcase-copy .btn { margin-top: 0.75rem; }
+
+  /* 3 · Statistics */
+  .stats { padding-block: var(--module-gap); text-align: center; }
+
+  .stats-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+  }
+
+  .stats-list div {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .stats-list dd {
+    font-size: clamp(2.75rem, 1.5rem + 4vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats-list dt { font-size: 0.8125rem; }
+  .stats .note { margin-top: 1.75rem; }
+
+  /* Split layouts (values, segments, culture) */
+  .split { display: grid; }
+
+  .panel {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.1rem;
+    min-width: 0;
+    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5.5rem);
+    background: var(--panel);
+  }
+
+  .panel > p:not(.eyebrow) { max-width: 32rem; font-size: 0.875rem; }
+  .panel .btn { margin-top: 0.5rem; }
+  .panel-plain { background: var(--canvas); }
+
+  /* 4 · CompanyValues */
+  .values { display: grid; gap: 1.6rem; margin-top: 0.9rem; }
+
+  .values li { max-width: 32rem; }
+  .values h3 { font-size: 0.875rem; font-weight: 700; line-height: 1.4; }
+  .values p { margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+
+  /* 6 · FeaturedProjects */
+  .project { display: grid; gap: 2rem; }
+
+  .project-passport {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+  }
+
+  .project-passport > p:not(.eyebrow) { max-width: 28rem; font-size: 0.875rem; }
+  .project-passport .btn { margin-top: 0.5rem; }
+
+  .project-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .project-nav button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    transition: color 0.2s var(--ease);
+  }
+
+  .project-nav button:hover { color: var(--accent); }
+
+  /* 7 · ProductCategories */
+  /* Header text aligns with the site container; the card strip runs edge to edge */
+  .categories-head, .categories {
+    padding-inline: max(var(--gutter), (100% - 90rem) / 2);
+  }
+
+  .categories-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .categories {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: max(var(--gutter), (100% - 90rem) / 2);
+    scroll-snap-type: x mandatory;
+    /* The slim bar below replaces the native one */
+    scrollbar-width: none;
+  }
+
+  .categories::-webkit-scrollbar { display: none; }
+
+  @media (pointer: fine) {
+    .categories { cursor: grab; }
+  }
+
+  .categories[data-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+
+  .categories[data-dragging] .category { pointer-events: none; }
+
+  /* Scrollbar — 3px line, thumb thickens on hover/drag (Nowy Styl) */
+  .categories-bar {
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--gutter);
+    margin-top: 0.75rem;
+  }
+
+  .scrollbar {
+    position: relative;
+    width: min(100%, 28rem);
+    height: 2.5rem;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .scrollbar[data-hidden="true"] { visibility: hidden; }
+
+  .scrollbar::before,
+  .scrollbar-thumb {
+    position: absolute;
+    top: 50%;
+    height: 3px;
+    border-radius: 4px;
+    translate: 0 -50%;
+  }
+
+  .scrollbar::before {
+    inset-inline: 0;
+    background: #dedede;
+    content: "";
+  }
+
+  .scrollbar-thumb {
+    left: var(--thumb-offset, 0%);
+    width: var(--thumb-size, 40%);
+    background: #545454;
+    transition: height 0.15s var(--ease), background-color 0.15s var(--ease);
+  }
+
+  .scrollbar:hover .scrollbar-thumb,
+  .scrollbar[data-active] .scrollbar-thumb {
+    height: 7px;
+    background: var(--ink);
+  }
+
+  .categories li {
+    flex: 0 0 min(80%, 22rem);
+    scroll-snap-align: start;
+  }
+
+  .category { position: relative; display: block; color: var(--canvas); }
+  .category .photo { aspect-ratio: 10 / 11; }
+
+  .category .photo::after {
+    position: absolute;
+    inset: 0;
+    background: rgb(18 16 14 / 0.34);
+    content: "";
+    transition: background-color 0.3s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .category:hover .photo::after { background: rgb(18 16 14 / 0.48); }
+  }
+
+  .category-copy {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .category-copy h3 {
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* 9 · Team */
+  .team {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+
+  .team li { display: grid; justify-items: start; gap: 0.6rem; }
+
+  .team-portrait {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #e8e8e6;
+  }
+
+  .team-portrait .logo-mark { width: 32%; color: rgb(23 25 28 / 0.1); }
+  .team-name { margin-top: 0.4rem; font-size: 0.875rem; font-weight: 600; }
+  #team .note { margin-top: 2rem; text-align: center; }
+
+  /* 10 · ContactCTA */
+  .contact {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    background: var(--panel);
+    text-align: center;
+  }
+
+  .contact h2 {
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .contact > p:not(.note) { max-width: 36rem; font-size: 0.875rem; }
+  .contact .btn { margin-top: 0.75rem; }
+
+  @media (min-width: 48rem) {
+    .stats-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .split { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: clamp(28rem, 40vw, 38rem); }
+    .split > .photo { aspect-ratio: auto; }
+    .split-story:nth-child(odd) > .photo { order: 2; }
+    .split-screen { min-height: var(--screen); }
+    .project { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 2rem); min-height: var(--screen); }
+    .project > .photo { aspect-ratio: auto; }
+    .project-passport { padding-inline-start: 0; }
+    .categories li { flex-basis: 40%; }
+    .team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  }
+}
