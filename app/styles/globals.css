@@ -73,11 +73,16 @@
     background: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    /* Nowy Styl body: 15px/1.5; ours scaled up slightly for readability */
-    font-size: 1.0625rem;
+    /* Nowy Styl body: 15px/1.5; scaled up slightly on tablet/desktop */
+    font-size: 0.9375rem;
+    font-weight: 350;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 48rem) {
+    body { font-size: 1.0625rem; }
   }
 
   h1 {

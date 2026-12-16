@@ -222,8 +222,12 @@
   }
 
   .note {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--muted);
+  }
+
+  @media (min-width: 48rem) {
+    .note { font-size: 0.875rem; }
   }
 
   .arrow {

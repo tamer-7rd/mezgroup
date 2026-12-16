@@ -225,7 +225,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .stats-list dt { font-size: 1rem; }
+  .stats-list dt { font-size: 0.9375rem; }
   .stats .note { margin-top: 1.75rem; }
 
   /* Split layouts (values, segments, culture) */
@@ -249,7 +249,7 @@
   .values { display: grid; gap: 1.6rem; margin-top: 0.9rem; }
 
   .values li { max-width: 32rem; }
-  .values p { margin-top: 0.35rem; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+  .values p { margin-top: 0.35rem; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
 
   /* 6 · FeaturedProjects */
   .project { display: grid; gap: 2rem; }
@@ -441,6 +441,7 @@
 
   @media (min-width: 48rem) {
     .stats-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stats-list dt, .values p { font-size: 1rem; }
     .split { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: clamp(28rem, 40vw, 38rem); }
     .split > .photo { aspect-ratio: auto; }
     .split-story:nth-child(odd) > .photo { order: 2; }
