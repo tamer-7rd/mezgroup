@@ -73,18 +73,18 @@
     background: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    /* Nowy Styl body: 15px/1.5; ours one step larger for readability */
-    font-size: 1rem;
+    /* Nowy Styl body: 15px/1.5; ours scaled up slightly for readability */
+    font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1 {
-    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-size: clamp(2rem, 5.2vw, 3.75rem);
     line-height: 1.08;
     letter-spacing: -0.03em;
-    font-weight: 500;
+    font-weight: 600;
     overflow-wrap: anywhere;
   }
 

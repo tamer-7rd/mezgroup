@@ -19,7 +19,7 @@ export default function Page() {
   const description = page.id === "home" ? homeCopy[lang].direction.text : copy.draft;
   return (
     <>
-      <title>{`${heading} | MEZGroup`}</title>
+      <title>{`${heading} | MEZ Group`}</title>
       <meta name="description" content={`${heading}. ${description}`} />
       <Header locale={lang} page={page} copy={copy} />
       {page.id === "home" ? (

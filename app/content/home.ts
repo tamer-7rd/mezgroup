@@ -65,7 +65,7 @@ export const homeCopy = {
       action: "Xidmətlər haqqında",
     },
     statistics: {
-      title: "Rəqəmlərlə MEZGroup",
+      title: "Rəqəmlərlə MEZ Group",
       items: ["İllik təcrübə", "Tamamlanmış layihə", "Korporativ müştəri", "Məhsul çeşidi"],
       pending: "Göstəricilər təsdiqdən sonra əlavə olunacaq.",
     },
@@ -118,7 +118,7 @@ export const homeCopy = {
     culture: {
       title: "Dəyərlərimizin ifadəsi",
       text: "Bizim üçün məhsulun keyfiyyəti və müştərilərlə uzunmüddətli münasibətlər önəmlidir. Necə işlədiyimizi mədəniyyət səhifəsində ətraflı izah edirik.",
-      action: "MEZGroup mədəniyyəti",
+      action: "MEZ Group Mədəniyyəti",
     },
     team: {
       title: "Komandamızla tanış olun",
@@ -132,7 +132,7 @@ export const homeCopy = {
       text: "WhatsApp-da bizə yazın: tender, ofis və ya axtardığınız kreslo barədə danışın, uyğun modelləri təklif edək.",
       whatsapp: "WhatsApp-da yazın",
     },
-    whatsappMessage: (pageUrl) => `Salam! MEZGroup saytının ana səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
+    whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının ana səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
   },
   ru: {
     poster: "Временный постер для видео",
@@ -147,7 +147,7 @@ export const homeCopy = {
       action: "Подробнее об услугах",
     },
     statistics: {
-      title: "MEZGroup в цифрах",
+      title: "MEZ Group в цифрах",
       items: ["Лет опыта", "Завершённых проектов", "Корпоративных клиентов", "Позиций в ассортименте"],
       pending: "Показатели появятся после подтверждения.",
     },
@@ -200,7 +200,7 @@ export const homeCopy = {
     culture: {
       title: "Наши ценности на деле",
       text: "Для нас важны качество продукции и долгие отношения с клиентами. О том, как мы работаем, подробно рассказываем на странице культуры.",
-      action: "О культуре MEZGroup",
+      action: "О культуре MEZ Group",
     },
     team: {
       title: "Познакомьтесь с нашей командой",
@@ -214,7 +214,7 @@ export const homeCopy = {
       text: "Напишите нам в WhatsApp о тендере, офисе или кресле, которое ищете, и мы предложим подходящие модели.",
       whatsapp: "Написать в WhatsApp",
     },
-    whatsappMessage: (pageUrl) => `Здравствуйте! Пишу с главной страницы сайта MEZGroup (${pageUrl}). Хотелось бы узнать больше о вашей продукции.`,
+    whatsappMessage: (pageUrl) => `Здравствуйте! Пишу с главной страницы сайта MEZ Group (${pageUrl}). Хотелось бы узнать больше о вашей продукции.`,
   },
   en: {
     poster: "Temporary video poster",
@@ -229,7 +229,7 @@ export const homeCopy = {
       action: "About our services",
     },
     statistics: {
-      title: "MEZGroup in figures",
+      title: "MEZ Group in figures",
       items: ["Years of experience", "Completed projects", "Corporate clients", "Products in range"],
       pending: "Figures will be added once confirmed.",
     },
@@ -282,7 +282,7 @@ export const homeCopy = {
     culture: {
       title: "Our values in practice",
       text: "Product quality and long-term client relationships matter most to us. Read more about how we work on the culture page.",
-      action: "About MEZGroup culture",
+      action: "About MEZ Group culture",
     },
     team: {
       title: "Meet our team",
@@ -296,6 +296,6 @@ export const homeCopy = {
       text: "Message us on WhatsApp about a tender, an office or the chair you are looking for, and we will suggest suitable models.",
       whatsapp: "Message us on WhatsApp",
     },
-    whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZGroup homepage (${pageUrl}). I’d like to learn more about your products.`,
+    whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group homepage (${pageUrl}). I’d like to learn more about your products.`,
   },
 } satisfies Record<Locale, HomeCopy>;

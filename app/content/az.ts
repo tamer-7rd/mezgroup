@@ -7,7 +7,7 @@ export const az = {
     products: "Məhsullar",
     services: "Xidmətlər",
     portfolio: "Portfel",
-    culture: "MEZGroup mədəniyyəti",
+    culture: "MEZ Group Mədəniyyəti",
     contact: "Əlaqə",
   },
   menu: "Menyu",

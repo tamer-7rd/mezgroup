@@ -7,7 +7,7 @@ export const en = {
     products: "Products",
     services: "Services",
     portfolio: "Portfolio",
-    culture: "MEZGroup Culture",
+    culture: "MEZ Group Culture",
     contact: "Contact",
   },
   menu: "Menu",
