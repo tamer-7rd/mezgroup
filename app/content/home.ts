@@ -13,6 +13,7 @@ export type HomeCopy = {
   /** PLACEHOLDER until the client sends its slogan (brief Q19 lists one, but not its text). */
   tagline: string;
   scrollDown: string;
+  heroAction: string;
   direction: Story & { action: string };
   statistics: { title: string; items: Record<MetricId, string>; pending: string };
   values: { title: string; items: Four<Entry> };
@@ -41,6 +42,7 @@ export const homeCopy = {
     slideLabel: "Şəkil {current} / {total}",
     tagline: "Tenderlər və fərdi sifarişlər üçün kreslo və mebel aksesuarları",
     scrollDown: "Növbəti bölməyə keçin",
+    heroAction: "Haqqımızda daha ətraflı",
     direction: {
       eyebrow: "Əsas fəaliyyət istiqamətimiz",
       title: "Kreslo və mebel aksesuarlarının təchizatı",
@@ -137,6 +139,7 @@ export const homeCopy = {
     slideLabel: "Изображение {current} из {total}",
     tagline: "Кресла и мебельные аксессуары для тендеров и индивидуальных заказов",
     scrollDown: "Перейти к следующему разделу",
+    heroAction: "Подробнее о нас",
     direction: {
       eyebrow: "Основное направление",
       title: "Поставка кресел и мебельных аксессуаров",
@@ -233,6 +236,7 @@ export const homeCopy = {
     slideLabel: "Image {current} of {total}",
     tagline: "Chairs and furniture accessories for tenders and custom orders",
     scrollDown: "Go to the next section",
+    heroAction: "Read more about us",
     direction: {
       eyebrow: "Our core focus",
       title: "Supplying chairs and furniture accessories",
