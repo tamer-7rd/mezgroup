@@ -1,13 +1,21 @@
-import { route, type RouteConfig } from "@react-router/dev/routes";
-import { pages } from "./config/pages.ts";
+import { layout, route, type RouteConfig } from "@react-router/dev/routes";
+import { companyPages, pages, type CompanyPageId, type Page } from "./config/pages.ts";
+
+const companyModules: Record<CompanyPageId, string> = {
+  about: "components/AboutCompany.tsx",
+  team: "components/OurTeam.tsx",
+  culture: "components/Culture.tsx",
+};
+
+function pageRoute({ id, segment }: Page, file: string) {
+  return route(segment ? `:lang/${segment}` : ":lang", file, { id, caseSensitive: true });
+}
 
 export default [
   route("/", "routes/start.tsx"),
-  ...pages.map(({ id, segment }) =>
-    route(segment ? `:lang/${segment}` : ":lang", "routes/page.tsx", {
-      id,
-      caseSensitive: true,
-    }),
-  ),
+  layout("routes/site.tsx", [
+    ...pages.filter((page) => page.companyOrder === null).map((page) => pageRoute(page, "routes/page.tsx")),
+    layout("components/layout/AboutLayout.tsx", companyPages.map((page) => pageRoute(page, companyModules[page.id]))),
+  ]),
   route("*", "routes/not-found.tsx", { id: "not-found" }),
 ] satisfies RouteConfig;

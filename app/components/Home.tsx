@@ -3,7 +3,7 @@ import { pages, pagePath, type PageId } from "../config/pages.ts";
 import type { HomeContent } from "../content/index.ts";
 import { VideoHero } from "./sections/home/VideoHero.tsx";
 import { SecondHero } from "./sections/home/SecondHero.tsx";
-import { Statistics } from "./sections/home/Statistics.tsx";
+import { Statistics } from "./sections/shared/Statistics.tsx";
 import { CompanyValues } from "./sections/home/CompanyValues.tsx";
 import { CustomerSegments } from "./sections/home/CustomerSegments.tsx";
 import { FeaturedProjects } from "./sections/home/FeaturedProjects.tsx";
@@ -22,7 +22,7 @@ export function Home({ locale, copy }: { locale: Locale; copy: HomeContent }) {
     <main className="home">
       <VideoHero {...props} />
       <SecondHero {...props} />
-      <Statistics {...props} />
+      <Statistics {...copy.statistics} />
       <CompanyValues {...props} />
       <CustomerSegments {...props} />
       <FeaturedProjects key={locale} {...props} />

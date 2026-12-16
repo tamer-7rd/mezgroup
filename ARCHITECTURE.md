@@ -1,6 +1,6 @@
 # MEZGroup — Architecture
 
-**Version:** 1.1 · **Date:** 2026-12-10 · **Status:** Approved baseline + audit revisions
+**Version:** 1.2 · **Date:** 2026-12-16 · **Status:** Approved baseline + audit revisions
 
 Ревизия документации 1.1 не меняет продуктовый scope v1: уточняет конфигурацию, контроль качества и ручной релиз. `REQUIREMENTS.md` — что строим; этот документ — как строим; `ROADMAP.md` — порядок и статус; `AGENTS.md` — правила работы агентов.
 
@@ -48,7 +48,7 @@ flowchart TD
 ### Build time
 
 - React Router Framework Mode с `ssr: false` и явным `prerender` для известных URL (или функцией, возвращающей их из общей конфигурации).
-- Генерировать все готовые языковые маршруты; при полном scope — 21 основной URL. Маршрут с `:lang` не должен оставаться единственной шаблонной записью в списке prerender: перечислить реальные языки и пути.
+- Генерировать все готовые языковые маршруты; при полном scope — 24 основных URL. Маршрут с `:lang` не должен оставаться единственной шаблонной записью в списке prerender: перечислить реальные языки и пути.
 - Node.js используется локально при разработке/сборке. Итоговая клиентская директория — `build/client/` при стандартной конфигурации; проверить фактический путь после первого build.
 - Локальные данные, которые нужны для исходного HTML, разрешаются при сборке. Не откладывать основные тексты, ссылки и SEO до `useEffect`/клиентского fetch.
 
@@ -70,25 +70,28 @@ mezgroup/
 │   ├── root.tsx
 │   ├── routes.ts
 │   ├── routes/
-│   │   ├── home.tsx
-│   │   ├── about.tsx
-│   │   ├── products.tsx
-│   │   ├── services.tsx
-│   │   ├── portfolio.tsx
-│   │   ├── culture.tsx
-│   │   └── contact.tsx
+│   │   ├── site.tsx             # общая оболочка
+│   │   ├── page.tsx             # Home и оставшиеся черновики
+│   │   ├── start.tsx
+│   │   └── not-found.tsx
 │   ├── config/
 │   │   ├── site.ts              # SITE_URL и общие технические настройки
 │   │   ├── locales.ts           # допустимые locale и default
 │   │   └── pages.ts             # ID, пути, статус публикации
 │   ├── components/
-│   │   ├── layout/               # Header, BurgerMenu, Footer
+│   │   ├── AboutCompany.tsx
+│   │   ├── OurTeam.tsx
+│   │   ├── Culture.tsx
+│   │   ├── layout/               # Header, BurgerMenu, Footer, AboutLayout, CompanyNavigation
 │   │   ├── ui/                   # reusable primitives
 │   │   └── sections/
+│   │       ├── shared/Statistics.tsx
+│   │       ├── about/CompanyOverview.tsx
+│   │       ├── team/TeamHierarchy.tsx
+│   │       ├── culture/CultureStory.tsx
 │   │       └── home/
 │   │           ├── VideoHero/
 │   │           ├── SecondHero/
-│   │           ├── Statistics/
 │   │           ├── CompanyValues/
 │   │           ├── CustomerSegments/
 │   │           ├── FeaturedProjects/
@@ -104,6 +107,8 @@ mezgroup/
 │   │   └── index.ts
 │   ├── styles/
 │   │   ├── globals.css
+│   │   ├── home.css
+│   │   ├── company.css
 │   │   └── components.css
 │   ├── lib/                      # cn, route/SEO helpers as needed
 │   │   └── cn.ts
@@ -140,11 +145,19 @@ mezgroup/
 
 - `config/site.ts`: единственный источник точного публичного `SITE_URL` (или чтение публичной переменной конфигурации). Не хранит бизнес-тексты, контакты или секреты.
 - `config/locales.ts`: список `az`, `ru`, `en`, default `az`, тип Locale и проверка допустимости.
-- `config/pages.ts`: стабильные ID семи страниц, общие сегменты URL, порядок навигации и статус готовности к публикации. Статус учитывает полноту всех языковых версий; пока страница не утверждена, не считать её опубликованной. Подписи берутся из `content/` по ID.
+- `config/pages.ts`: стабильные ID восьми страниц, общие сегменты URL, порядок навигации и статус готовности к публикации. Статус учитывает полноту всех языковых версий; пока страница не утверждена, не считать её опубликованной. Подписи берутся из `content/` по ID.
 - `routes.ts` использует общую конфигурацию, связывая записи с фактическими route modules. Prerender, меню, Footer, переключатель языка, canonical/hreflang и sitemap используют те же ID и URL. Не создавать собственный routing engine и не дублировать списки путей в разных файлах.
-- Для локального прототипа допустимы все семь маршрутов с явно временным контентом. Релизный режим формирует только согласованные публичные маршруты: черновики исключаются из production prerender, sitemap, hreflang и публичной навигации; их прямое открытие на хостинге не должно отдавать публичный контент с HTTP 200. Если владелец отдельно разрешит доступный черновик, требуется noindex и отсутствие в публичной навигации/sitemap/hreflang. Не блокировать noindex через robots.txt.
+- Для локального прототипа допустимы все восемь маршрутов с явно временным контентом. Релизный режим формирует только согласованные публичные маршруты: черновики исключаются из production prerender, sitemap, hreflang и публичной навигации; их прямое открытие на хостинге не должно отдавать публичный контент с HTTP 200. Если владелец отдельно разрешит доступный черновик, требуется noindex и отсутствие в публичной навигации/sitemap/hreflang. Не блокировать noindex через robots.txt.
 - На Home ссылки на ещё не опубликованные страницы сохраняются в прототипе; перед релизом исключить нерабочие переходы (не вести на 404), не менять утверждённую структуру секций без согласия. Разделение режимов — локальная проверка/релиз, не отдельное staging-окружение.
 - Состояние готовности задаётся явно владельцем/после проверки материалов; не вычислять автоматически из наличия текста. Конкретные способы реализации конфигурации и build scripts выбрать простейшие совместимые с установленной версией фреймворка.
+
+### Phase 3.1 — About (16.12.2026)
+
+Владелец расширил ADR-012 с семи до восьми страниц и уточнил ADR-014, 042 и 047. Ранее все страницы входили в основную навигацию. Теперь `showInMenu` и `footerColumn` задают видимость независимо от `published`. У Team оба места отключены. Поле `companyOrder` задаёт состав и порядок ссылок внутри About. Публичный релиз по-прежнему требует одобрения контента.
+
+Два layout-маршрута без сегмента сохраняют плоские URL. SiteLayout проверяет язык и конечный ID, рендерит Header, Outlet и Footer. AboutLayout сохраняет CompanyNavigation и передаёт контекст страницы через Outlet. Конечные модули определяют H1 и метаданные. Смена контента следует за URL, включая прямой вход, историю и выбор языка.
+
+Общие данные команды и историй связываются с переводами по ID. Уровни строятся по `level` и `order`, пропорции десктопных изображений Culture задаёт `ratio`. Home и About получают единый набор показателей через `getStatisticsContent`. Общая Statistics использует CountUp и собственный контракт. Стили раздела изолированы в `company.css`.
 
 ## 5. Content architecture and dependencies
 
@@ -152,7 +165,7 @@ mezgroup/
 
 | File | Responsibility |
 |---|---|
-| `az.ts`, `ru.ts`, `en.ts` | Одинаковая типизированная форма: navigation, home, about, products, services, portfolio, culture, contact, footer; метаданные SEO соответствующих страниц |
+| `az.ts`, `ru.ts`, `en.ts` | Одинаковая типизированная форма: navigation, company (about, team, culture), footer и остальные общие подписи; метаданные SEO соответствующих страниц |
 | `shared.ts` | Языконезависимые данные: стабильные ID категорий и проектов, ссылки на медиа, подтверждённые числовые показатели, публичный WhatsApp, соцсети, контакты |
 | `index.ts` | Единая точка выбора и сборки нужного локализованного контента |
 
@@ -211,7 +224,7 @@ API client, repository interfaces, mock backend, ORM и серверную ав�
 - Неизвестные языки и пути не превращать в молчаливый fallback; показывать 404. Не допускать дублированного индексируемого контента без префикса.
 - Устанавливать `<html lang>` в `root.tsx` при первоначальном рендере каждого URL, опираясь на валидированный locale из активного маршрута или URL. Не полагаться на наличие `params.lang` в корневом маршруте: выбрать поддерживаемый установленной версией механизм. Для неизвестного/отсутствующего locale и ErrorBoundary использовать безопасный default `az`; это только язык ошибки, а не перенаправление неизвестного URL на существующую страницу. Проверить исходный HTML всех трёх языков и 404 без JS. Локализовать title/description/alt.
 - Не нужна отдельная i18n-библиотека, глобальный Language Context или localStorage. Общие layout-компоненты получают locale через параметры/данные маршрута.
-- Burger Menu и Footer используют реальные ссылки с `href` на опубликованные страницы. Ссылки меню присутствуют в исходном HTML даже при закрытом меню; не удалять весь nav условным рендером по `isOpen`. Закрытое меню скрывать CSS и исключать из клавиатурного фокуса/дерева доступности подходящим способом (например `inert`); при открытии восстановить доступность, синхронизировать `aria-expanded`, управлять фокусом и Escape. Footer дополнительно содержит доступные ссылки на все опубликованные страницы. Burger Menu сохраняется на десктопе и мобильных.
+- Burger Menu и Footer используют реальные ссылки с `href` на опубликованные страницы. Ссылки меню присутствуют в исходном HTML даже при закрытом меню; не удалять весь nav условным рендером по `isOpen`. Закрытое меню скрывать CSS и исключать из клавиатурного фокуса/дерева доступности подходящим способом (например `inert`); при открытии восстановить доступность, синхронизировать `aria-expanded`, управлять фокусом и Escape. Footer дополнительно содержит доступные ссылки на опубликованные страницы с назначенной колонкой. Burger Menu сохраняется на десктопе и мобильных.
 
 ## 8. SEO architecture
 
@@ -326,9 +339,9 @@ Approved — действует для v1; Deferred — решение отло�
 | 009 | File-based content | Approved |
 | 010 | No site search | Approved |
 | 011 | Flat Architecture | Approved |
-| 012 | Seven main pages | Approved |
+| 012 | Eight main pages (previously seven) | Approved |
 | 013 | Home section structure | Approved |
-| 014 | Burger Menu navigation | Approved |
+| 014 | Burger Menu navigation — seven entries | Approved |
 | 015 | Home-first development | Approved |
 | 016 | Vite + React | Approved |
 | 017 | TypeScript | Approved |
@@ -356,12 +369,12 @@ Approved — действует для v1; Deferred — решение отло�
 | 039 | Home-first implementation roadmap | Approved |
 | 040 | Google Search Console for SEO after launch | Approved |
 | 041 | No GA4 / analytics in v1 (latest scope change) | Approved |
-| 042 | Central site / locale / page registry | Approved |
+| 042 | Central site / locale / page registry with navigation visibility | Approved |
 | 043 | Strict translation ID contracts and mandatory typecheck | Approved |
 | 044 | Local content validation and release gate | Approved |
 | 045 | Foundation static smoke test and early hosting compatibility review | Approved |
 | 046 | Initial HTML lang, safe error locale and true HTTP 404 | Approved |
-| 047 | Crawlable accessible Burger Menu and Footer links | Approved |
+| 047 | Crawlable accessible Burger Menu and Footer links, Team via About and Home | Approved |
 | 048 | Compatible Tailwind / tailwind-merge and explicit styling boundaries | Approved |
 | 049 | Localized WhatsApp prefilled text, no tracking | Approved |
 | 050 | SITE_URL validation and generated sitemap/build verification | Approved |

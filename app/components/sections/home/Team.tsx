@@ -21,7 +21,7 @@ export function Team({ copy, to }: SectionProps) {
       </ul>
       <p className="note">{pending}</p>
       <div className="mt-8 flex justify-center">
-        <Link className="btn" to={to("about")}>{action}</Link>
+        <Link className="btn" to={to("team")}>{action}</Link>
       </div>
     </section>
   );

@@ -1,10 +1,10 @@
 import { statSync } from "node:fs";
 import { locales } from "../app/config/locales.ts";
-import { pages } from "../app/config/pages.ts";
+import { companyPages, pages } from "../app/config/pages.ts";
 import { homeCopy } from "../app/content/home.ts";
 import { content } from "../app/content/index.ts";
 import {
-  customerSegments, featuredProjects, homeImages, placeholderMetrics, productCategories,
+  teamMembers, cultureStories, customerSegments, featuredProjects, homeImages, placeholderMetrics, productCategories,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
 
@@ -15,7 +15,7 @@ function strings(value: unknown): unknown[] {
 }
 
 function validateIds(name: string, entries: readonly { id: string }[], translations: object) {
-  const ids = new Set(entries.map((entry) => entry.id));
+  const ids = new Set(entries.map((entry) => entry.id.trim()));
   if (!ids.size || ids.size !== entries.length || ids.has("")) {
     throw new Error(`${name}: empty or duplicate ID in shared data`);
   }
@@ -44,7 +44,23 @@ for (const locale of locales) {
     }
   }
 
-  const { navigation, ...labels } = content[locale];
+  const { navigation, company, ...labels } = content[locale];
+  validateIds(`${locale}.company.pages`, companyPages, company.pages);
+  validateIds(`${locale}.members`, teamMembers, company.members);
+  validateIds(`${locale}.stories`, cultureStories, company.stories);
+  const required = [
+    company.label, company.teamNote, company.illustration, company.eyebrow,
+    ...companyPages.map(({ id }) => [company.pages[id].title, company.pages[id].description]),
+    ...teamMembers.map(({ id }) => company.members[id].position),
+    ...cultureStories.map(({ id }) => {
+      const story = company.stories[id];
+      return [story.title, story.description, story.alt];
+    }),
+    company.overview, company.members,
+  ];
+  if (!company.overview.length || strings(required).some((entry) => typeof entry !== "string" || !entry.trim())) {
+    throw new Error(`${locale}: missing or empty company field`);
+  }
   if (Object.keys(navigation).length !== ids.size) {
     throw new Error(`${locale}: unexpected navigation keys`);
   }
@@ -56,13 +72,35 @@ for (const locale of locales) {
   }
 }
 
-for (const image of Object.values(homeImages)) {
-  for (const source of imageSources(image).split(", ")) {
-    const [path] = source.split(" ");
-    if (!path || !statSync(`public${path}`, { throwIfNoEntry: false })?.size) {
-      throw new Error(`Missing or empty Home image: ${path}`);
-    }
+const positions = new Set<string>();
+for (const { level, order, photo } of teamMembers) {
+  const slot = `${level}/${order}`;
+  if (![level, order].every((n) => Number.isInteger(n) && n > 0) || positions.has(slot)) {
+    throw new Error(`Invalid or duplicate team position: ${slot}`);
+  }
+  positions.add(slot);
+  if (photo !== null) validateImage(photo);
+}
+
+function validateImage(path: string) {
+  const file = path?.startsWith("/") && !path.includes("..")
+    ? statSync(`public${path}`, { throwIfNoEntry: false })
+    : undefined;
+  if (!file?.isFile() || !file.size) {
+    throw new Error(`Missing or invalid local image: ${path}`);
   }
 }
 
-console.log(`Validated ${pages.length} draft pages in ${locales.length} languages and Home media.`);
+for (const story of cultureStories) {
+  if (!/^([1-9]\d*) \/ ([1-9]\d*)$/.test(story.ratio)) throw new Error(`Invalid image ratio: ${story.id}`);
+}
+
+const images = new Set([...Object.values(homeImages), ...cultureStories.map((story) => story.image)]);
+for (const image of images) {
+  for (const source of imageSources(image).split(", ")) {
+    const [path] = source.split(" ");
+    validateImage(path ?? "");
+  }
+}
+
+console.log(`Validated ${pages.length} draft pages in ${locales.length} languages and local media.`);

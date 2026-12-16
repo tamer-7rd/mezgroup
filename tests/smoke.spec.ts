@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 
+import { pages, pagePath } from "../app/config/pages.ts";
+import { placeholderMetrics } from "../app/content/shared.ts";
+
+const finalCounts = placeholderMetrics.map(({ value }) => `${value}+`);
 const sections = [
   "video-hero", "second-hero", "statistics", "company-values",
   "customer-segments", "featured-projects", "product-categories",
@@ -47,7 +51,7 @@ for (const lang of ["az", "ru", "en"]) {
 
     for (const [section, path] of [
       ["featured-projects", "portfolio"], ["product-categories", "products"],
-      ["brand-culture", "culture"], ["team", "about"],
+      ["brand-culture", "culture"], ["team", "team"],
     ]) {
       await expect(page.locator(`#${section} a[href="/${lang}/${path}"]`).first()).toBeVisible();
     }
@@ -105,4 +109,177 @@ test("language switching keeps the menu open and updates its links", async ({ pa
   await trigger.press("Enter");
   await page.locator("footer").getByRole("link").first().focus();
   await expect(menu).toBeHidden();
+});
+
+const companyRoutes = ["about", "team", "culture"] as const;
+const headings = {
+  az: ["Şirkət haqqında", "Komandamız", "MEZ Group Culture"],
+  ru: ["О компании", "Наша команда", "Культура MEZ Group"],
+  en: ["About Company", "Our Team", "MEZ Group Culture"],
+} as const;
+
+test.describe("Company section", () => {
+  let errors: string[];
+  test.beforeEach(async ({ page }) => {
+    errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" || /hydrat/i.test(message.text())) errors.push(message.text());
+    });
+  });
+  test.afterEach(() => {
+    expect(errors).toEqual([]);
+  });
+
+  for (const lang of ["az", "ru", "en"] as const) {
+    test(`Entry points and counters in ${lang}`, async ({ page }) => {
+      await page.goto(`/${lang}`);
+      const counters = page.locator("#statistics dd");
+      await page.locator("#statistics").scrollIntoViewIfNeeded();
+      await expect(counters).toHaveText(finalCounts);
+      await expect(page.locator("#team a.btn")).toHaveText(headings[lang][1]);
+      for (const [selector, path] of [
+        ["#video-hero .hero-action", "about"], ["#team a.btn", "team"],
+        ["#brand-culture a.btn", "culture"], ["#site-menu", "about"], ["#site-menu", "culture"],
+      ] as const) {
+        if (selector === "#site-menu") {
+          await page.locator(".menu-toggle").click();
+          await page.locator(`#site-menu a[href="/${lang}/${path}"]`).click();
+        } else {
+          await page.locator(selector).click();
+        }
+        await expect(page).toHaveURL(`/${lang}/${path}`);
+        await expect(page.locator(".company-nav a[aria-current]")).toHaveAttribute("href", `/${lang}/${path}`);
+        await expect(page.locator("main h1")).toHaveText(headings[lang][companyRoutes.indexOf(path)]!);
+        if (path === "about") {
+          await page.locator("#statistics").scrollIntoViewIfNeeded();
+          await expect(counters).toHaveText(finalCounts);
+        }
+        await page.goBack();
+        await expect(page).toHaveURL(`/${lang}`);
+      }
+    });
+
+    test(`Persistent layout and history in ${lang}`, async ({ page }) => {
+      await page.goto(`/${lang}/about`);
+      const shell = await page.locator(".site-header, .company-nav, .site-footer").elementHandles();
+      expect(shell).toHaveLength(3);
+      for (const path of ["team", "culture", "about"]) {
+        const link = page.locator(`.company-nav a[href="/${lang}/${path}"]`);
+        await link.focus();
+        await link.press("Enter");
+        await expect(page).toHaveURL(`/${lang}/${path}`);
+        await expect(link).toBeFocused();
+        await expect(link).toHaveAttribute("aria-current", "page");
+        await expect(link).toHaveCSS("border-bottom-color", "rgb(23, 25, 28)");
+        for (const node of shell) expect(await node.evaluate((el) => el.isConnected)).toBe(true);
+      }
+      await page.goBack();
+      await expect(page.locator(".culture-story")).toHaveCount(4);
+      await page.goForward();
+      await expect(page.locator(".company-overview")).toBeVisible();
+    });
+
+    for (const [index, path] of companyRoutes.entries()) {
+      test(`Direct entry, reload and language change on /${lang}/${path}`, async ({ page, isMobile }) => {
+        const url = `/${lang}/${path}`;
+        const response = await page.goto(url);
+        expect(response?.status()).toBe(200);
+        const html = await response!.text();
+        const markup = html.split("<script")[0]!;
+        expect(markup).toContain(`<html lang="${lang}"`);
+        expect(markup).toContain('name="robots" content="noindex"');
+        expect(markup).toContain(`<title>${headings[lang][index]}`);
+        expect(markup).toMatch(/name="description" content="[^"]+"/);
+        expect(markup).toContain(`>${headings[lang][index]}</h1>`);
+        const nav = markup.match(/<nav class="company-nav".*?<\/nav>/s)?.[0];
+        for (const target of companyRoutes) expect(nav).toContain(`href="/${lang}/${target}"`);
+        for (const [i, marker] of ["company-overview", "team-hierarchy", "culture-stories"].entries()) {
+          expect(markup.includes(marker)).toBe(i === index);
+        }
+        expect((await page.reload())?.status()).toBe(200);
+        await expect(page.locator("main h1")).toHaveText(headings[lang][index]!);
+        await expect(page.locator(".company-nav a")).toHaveText([...headings[lang]]);
+        await expect(page.locator(".company-nav [aria-current=page]")).toHaveAttribute("href", url);
+        await expect(page.locator("#site-menu a")).toHaveCount(7);
+        await expect(page.locator('footer a[href$="/team"], #site-menu a[href$="/team"]')).toHaveCount(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        if (path === "team") {
+          expect(await page.locator(".team-level").evaluateAll((rows) => rows.map((row) => row.children.length))).toEqual([1, 2, 3]);
+          await expect(page.locator(".team-portrait .logo-mark")).toHaveCount(6);
+        }
+        if (path === "culture") {
+          const stories = page.locator(".culture-story");
+          await expect(stories).toHaveCount(4);
+          for (const [i, story] of (await stories.all()).entries()) {
+            const photo = await story.locator("figure").boundingBox();
+            const panel = await story.locator(".panel").boundingBox();
+            if (isMobile) expect(photo!.y).toBeLessThan(panel!.y);
+            else expect(photo!.x < panel!.x).toBe(i % 2 === 0);
+          }
+        }
+        const trigger = page.locator(".menu-toggle");
+        await trigger.press("Enter");
+        await expect(page.locator("#site-menu a").first()).toBeFocused();
+        const next = lang === "az" ? "en" : lang === "en" ? "ru" : "az";
+        const language = page.locator(`.language-link[lang="${next}"]`);
+        if (isMobile) await language.tap();
+        else await language.click();
+        await expect(page).toHaveURL(`/${next}/${path}`);
+        await expect(language).toBeFocused();
+        await expect(trigger).toHaveAttribute("aria-expanded", "true");
+        await expect(page.locator(".company-nav [aria-current]")).toHaveAttribute("href", `/${next}/${path}`);
+        await expect(page.locator(`#site-menu a[href^="/${next}"]`)).toHaveCount(7);
+        await page.keyboard.press("Escape");
+        await expect(trigger).toBeFocused();
+        await expect(page.locator("#site-menu")).toHaveAttribute("inert", "");
+      });
+    }
+  }
+});
+
+test("Flat routes, static HTML and real 404s", async ({ request }) => {
+  expect(pages).toHaveLength(8);
+  for (const lang of ["az", "ru", "en"] as const) {
+    for (const page of pages) {
+      const response = await request.get(pagePath(lang, page));
+      expect(response.status()).toBe(200);
+      const html = await response.text();
+      expect(html).toContain(`<html lang="${lang}"`);
+      expect(html).toContain('name="robots" content="noindex"');
+      expect(html).toMatch(/<title>[^<]+<\/title>/);
+      expect(html).toMatch(/name="description" content="[^"]+"/);
+      expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+      const menu = html.match(/<nav id="site-menu".*?<\/nav>/s)?.[0];
+      const footer = html.match(/<footer.*?<\/footer>/s)?.[0];
+      expect(menu?.match(/<a /g)).toHaveLength(7);
+      for (const element of [menu, footer]) {
+        expect(element).toContain(`href="/${lang}/about"`);
+        expect(element).toContain(`href="/${lang}/culture"`);
+        expect(element).not.toContain(`href="/${lang}/team"`);
+      }
+    }
+    for (const invalid of ["about/company", "about/team", "about/culture", "missing"]) {
+      expect((await request.get(`/${lang}/${invalid}`)).status()).toBe(404);
+    }
+  }
+  expect((await request.get("/de/team")).status()).toBe(404);
+});
+
+test("Reduced motion and narrow company navigation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const path of ["/ru", "/ru/about"]) {
+    await page.goto(path);
+    await expect(page.locator("#statistics dd")).toHaveText(finalCounts);
+  }
+  await page.goto("/ru/culture");
+  const active = page.locator(".company-nav a[aria-current]");
+  await expect(active).toBeInViewport({ ratio: 1 });
+  await active.focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator(".company-nav a").nth(1)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/ru/team");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

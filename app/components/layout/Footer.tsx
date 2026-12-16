@@ -7,16 +7,6 @@ import { Logo } from "./Logo.tsx";
 
 type FooterColumnKey = "footerCompany" | "footerSolutions";
 
-const pageColumn: Record<PageId, FooterColumnKey> = {
-  home: "footerCompany",
-  about: "footerCompany",
-  culture: "footerCompany",
-  contact: "footerCompany",
-  products: "footerSolutions",
-  services: "footerSolutions",
-  portfolio: "footerSolutions",
-};
-
 const navColumns: readonly FooterColumnKey[] = ["footerCompany", "footerSolutions"];
 
 const socials = [
@@ -47,7 +37,7 @@ export function Footer({ locale, current, copy }: Props) {
                 <div key={columnKey} className="footer-column" role="group" aria-labelledby={headingId}>
                   <h2 id={headingId} className="footer-heading">{copy[columnKey]}</h2>
                   {pages
-                    .filter((page) => pageColumn[page.id] === columnKey)
+                    .filter((page) => page.footerColumn === columnKey)
                     .map((page) => (
                       <Link
                         key={page.id}

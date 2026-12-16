@@ -124,7 +124,7 @@ export const homeCopy = {
       name: "Ad Soyad",
       role: "Vəzifə",
       pending: "Komanda məlumatları təsdiqdən sonra əlavə olunacaq.",
-      action: "Haqqımızda",
+      action: "Komandamız",
     },
     contact: {
       title: "Sifarişinizi müzakirə edək",
@@ -221,7 +221,7 @@ export const homeCopy = {
       name: "Имя Фамилия",
       role: "Должность",
       pending: "Информация о команде появится после подтверждения.",
-      action: "О компании",
+      action: "Наша команда",
     },
     contact: {
       title: "Обсудим ваш заказ",
@@ -318,7 +318,7 @@ export const homeCopy = {
       name: "Full name",
       role: "Position",
       pending: "Team information will be added once confirmed.",
-      action: "About us",
+      action: "Our Team",
     },
     contact: {
       title: "Let’s discuss your order",

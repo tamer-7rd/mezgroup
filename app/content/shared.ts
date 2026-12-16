@@ -1,4 +1,4 @@
-import type { PageId } from "../config/pages.ts";
+import type { CompanyPageId, PageId } from "../config/pages.ts";
 
 /** Confirmed in the client brief (REQUIREMENTS.md §7). */
 export const instagram = {
@@ -25,6 +25,7 @@ export function whatsappHref(text?: string) {
 
 export type SiteCopy = {
   navigation: Record<PageId, string>;
+  company: CompanyCopy;
   menu: string;
   closeMenu: string;
   language: string;
@@ -77,3 +78,36 @@ export type ProjectId = (typeof featuredProjects)[number]["id"];
 export type CategoryId = (typeof productCategories)[number]["id"];
 export type SegmentId = (typeof customerSegments)[number]["id"];
 export type MetricId = (typeof placeholderMetrics)[number]["id"];
+
+// Local prototype only. Replace the empty portraits and sample structure together.
+export const teamMembers = [
+  { id: "member01", level: 1, order: 1, photo: null },
+  { id: "member02", level: 2, order: 1, photo: null },
+  { id: "member03", level: 2, order: 2, photo: null },
+  { id: "member04", level: 3, order: 1, photo: null },
+  { id: "member05", level: 3, order: 2, photo: null },
+  { id: "member06", level: 3, order: 3, photo: null },
+] as const;
+
+export const cultureStories = [
+  { id: "spaces", image: homeImages.auditorium, ratio: "3 / 4" },
+  { id: "detail", image: homeImages.materials, ratio: "1 / 1" },
+  { id: "conversation", image: homeImages.meeting, ratio: "3 / 4" },
+  { id: "comfort", image: homeImages.chair, ratio: "3 / 4" },
+] as const;
+
+export type MemberId = (typeof teamMembers)[number]["id"];
+export type StoryId = (typeof cultureStories)[number]["id"];
+export type MemberCopy = { position: string; alt?: string };
+export type StoryCopy = { title: string; description: string; alt: string };
+
+export type CompanyCopy = {
+  label: string;
+  pages: Record<CompanyPageId, { title: string; description: string }>;
+  overview: readonly string[];
+  teamNote: string;
+  members: Record<MemberId, MemberCopy>;
+  eyebrow: string;
+  illustration: string;
+  stories: Record<StoryId, StoryCopy>;
+};

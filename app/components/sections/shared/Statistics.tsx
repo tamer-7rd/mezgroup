@@ -1,8 +1,7 @@
 import { CountUp } from "../../ui/CountUp.tsx";
-import type { SectionProps } from "./shared.ts";
+import type { StatisticsContent } from "../../../content/index.ts";
 
-export function Statistics({ copy }: SectionProps) {
-  const { title, items, pending } = copy.statistics;
+export function Statistics({ title, items, pending }: StatisticsContent) {
   return (
     <section id="statistics" aria-labelledby="statistics-title" className="site-width stats">
       <h2 id="statistics-title" className="sr-only">{title}</h2>

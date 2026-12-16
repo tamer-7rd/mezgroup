@@ -4,6 +4,7 @@ import { en } from "./en.ts";
 import { ru } from "./ru.ts";
 import { homeCopy } from "./home.ts";
 import {
+  cultureStories, teamMembers, type MemberCopy, type MemberId,
   customerSegments, featuredProjects, homeImages, instagram,
   placeholderMetrics, productCategories, type SiteCopy,
 } from "./shared.ts";
@@ -16,10 +17,7 @@ export function getHomeContent(locale: Locale) {
     ...copy,
     images: homeImages,
     instagram,
-    statistics: {
-      ...copy.statistics,
-      items: placeholderMetrics.map((metric) => ({ ...metric, label: copy.statistics.items[metric.id] })),
-    },
+    statistics: getStatisticsContent(locale),
     segments: {
       ...copy.segments,
       items: customerSegments.map((segment) => ({ ...segment, ...copy.segments.items[segment.id] })),
@@ -36,3 +34,40 @@ export function getHomeContent(locale: Locale) {
 }
 
 export type HomeContent = ReturnType<typeof getHomeContent>;
+
+export function getStatisticsContent(locale: Locale) {
+  const { title, items, pending } = homeCopy[locale].statistics;
+  return {
+    title, pending,
+    items: placeholderMetrics.map((metric) => ({ ...metric, label: items[metric.id] })),
+  };
+}
+
+export type StatisticsContent = ReturnType<typeof getStatisticsContent>;
+
+export function getTeamLevels(locale: Locale) {
+  const { members } = content[locale].company;
+  const levels = new Map<number, TeamMember[]>();
+  for (const member of teamMembers) {
+    const group = levels.get(member.level) ?? [];
+    group.push({ ...member, ...members[member.id] });
+    levels.set(member.level, group);
+  }
+  return Array.from(levels, ([level, items]) => ({
+    level, items: items.sort((a, b) => a.order - b.order),
+  })).sort((a, b) => a.level - b.level);
+}
+
+type TeamMember = MemberCopy & {
+  id: MemberId;
+  level: number;
+  order: number;
+  photo: string | null;
+};
+
+export function getCultureStories(locale: Locale) {
+  const { stories, eyebrow, illustration } = content[locale].company;
+  return cultureStories.map((story) => ({
+    ...story, ...stories[story.id], eyebrow, illustration,
+  }));
+}

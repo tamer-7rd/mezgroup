@@ -46,7 +46,7 @@ export function BurgerMenu({ locale, current, copy, open, trigger, onToggle, onC
         aria-label={copy.menu}
         className="menu-panel"
       >
-        {pages.map((page) => (
+        {pages.filter((page) => page.showInMenu).map((page) => (
           <Link
             key={page.id}
             to={pagePath(locale, page)}

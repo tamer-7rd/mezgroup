@@ -1,0 +1,82 @@
+@layer components {
+  .company-nav {
+    position: relative;
+    display: flex;
+    justify-content: safe center;
+    gap: clamp(1rem, 4vw, 4rem);
+    padding: clamp(0.65rem, 1.6vw, 1.6rem) var(--gutter);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+    font-size: clamp(0.8125rem, 1.3vw, 1rem);
+    font-weight: 500;
+  }
+
+  .company-nav a {
+    display: grid;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+    transition: color 180ms, border-color 180ms;
+  }
+
+  .company-nav a:hover, .company-nav a:focus-visible { color: var(--accent); }
+  .company-nav a[aria-current] { color: var(--ink); border-color: currentColor; }
+  .company { flex: 1; overflow-wrap: anywhere; }
+  .company-overview {
+    padding-block: var(--module-gap);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .company-overview h1 { text-align: center; }
+  .company-overview div {
+    max-width: 68ch;
+    margin: clamp(2rem, 3.5vw, 3rem) auto 0;
+    line-height: 1.75;
+  }
+  .company-overview p:first-child { font-size: 1.15em; line-height: 1.55; font-weight: 450; }
+  .company-overview p + p { margin-top: 1.25rem; }
+  .company .stats-list div { justify-content: flex-end; }
+  .company .stats-list dd { white-space: nowrap; }
+  @media (max-width: 23rem) {
+    .company .stats-list dd { font-size: 11vw; }
+  }
+
+  .company-team { text-align: center; padding-block: var(--module-gap); }
+  .company-team .note { margin-top: 1rem; }
+  .team-hierarchy { display: grid; gap: 2.5rem; margin-top: var(--module-gap); }
+  .team-level {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+  .team-level li { width: min(46%, 16rem); }
+  .team-level p { margin-top: 0.875rem; font-weight: 500; }
+  .team-level .team-portrait { position: relative; }
+  .team-level img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .culture-story .eyebrow { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+  .culture-story img { position: absolute; inset: 0; }
+  .culture-frame { display: none; }
+  .culture-story .panel { gap: 0.85rem; padding: var(--module-gap) var(--gutter); }
+  .culture-story h2 {
+    text-transform: uppercase;
+    font-size: clamp(1.65rem, 3.35vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 36rem) {
+    .team-level li { width: min(28%, 16rem); }
+  }
+
+  @media (min-width: 48rem) {
+    .culture-frame { display: block; }
+    .culture-story:nth-child(even) > .photo { order: 2; }
+    .culture-story .panel { padding: 5vw 6.5vw; }
+  }
+}
