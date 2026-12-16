@@ -130,7 +130,8 @@
     display: block;
     padding-block: 0.85rem;
     border-bottom: 1px solid var(--line);
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
+    font-weight: 600;
     letter-spacing: -0.015em;
     transition: color 0.3s var(--ease), padding 0.3s var(--ease);
   }
