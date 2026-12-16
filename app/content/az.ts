@@ -14,6 +14,8 @@ export const az = {
   closeMenu: "Menyunu bağla",
   language: "Dil seçimi",
   footer: "Saytın bölmələri",
+  footerCompany: "Şirkət",
+  footerSolutions: "Həllər",
   draft: "Yerli prototip. Səhifə hazırlanır.",
   notFound: "Səhifə tapılmadı",
   error: "Səhifəni açmaq mümkün olmadı",

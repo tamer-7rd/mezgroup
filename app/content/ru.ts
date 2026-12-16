@@ -14,6 +14,8 @@ export const ru = {
   closeMenu: "Закрыть меню",
   language: "Выбор языка",
   footer: "Разделы сайта",
+  footerCompany: "Компания",
+  footerSolutions: "Решения",
   draft: "Локальный прототип. Страница в разработке.",
   notFound: "Страница не найдена",
   error: "Не удалось открыть страницу",

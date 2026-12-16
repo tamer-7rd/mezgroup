@@ -244,6 +244,15 @@
 
   .site-footer .logo { color: var(--canvas); }
 
+  .footer-column { display: grid; align-content: start; justify-items: start; }
+
+  .footer-heading {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(255 255 255 / 0.5);
+  }
+
   .footer-link {
     display: flex;
     align-items: center;
@@ -273,24 +282,6 @@
   }
 
   .footer-credit:hover { color: var(--canvas); text-decoration-color: currentColor; }
-
-  /* Footer contacts — label, e-mail, phone and round social buttons */
-  .footer-contact { display: grid; align-content: start; justify-items: start; gap: 0.5rem; }
-
-  .footer-heading {
-    margin-bottom: 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: rgb(255 255 255 / 0.5);
-  }
-
-  .footer-contact-line {
-    font-size: 1rem;
-    color: rgb(255 255 255 / 0.75);
-    transition: color 0.2s var(--ease);
-  }
-
-  .footer-contact-line:hover { color: var(--canvas); }
 
   .footer-socials { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.25rem; }
 

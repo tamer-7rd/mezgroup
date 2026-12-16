@@ -14,6 +14,8 @@ export const en = {
   closeMenu: "Close menu",
   language: "Choose language",
   footer: "Site navigation",
+  footerCompany: "Company",
+  footerSolutions: "Solutions",
   draft: "Local prototype. This page is in development.",
   notFound: "Page not found",
   error: "Unable to open this page",

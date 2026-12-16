@@ -5,6 +5,20 @@ import { contacts, developer, instagram, whatsappHref, type SiteCopy } from "../
 import { FacebookIcon, InstagramIcon, MailIcon, WhatsAppIcon } from "../icons.tsx";
 import { Logo } from "./Logo.tsx";
 
+type FooterColumnKey = "footerCompany" | "footerSolutions";
+
+const pageColumn: Record<PageId, FooterColumnKey> = {
+  home: "footerCompany",
+  about: "footerCompany",
+  culture: "footerCompany",
+  contact: "footerCompany",
+  products: "footerSolutions",
+  services: "footerSolutions",
+  portfolio: "footerSolutions",
+};
+
+const navColumns: readonly FooterColumnKey[] = ["footerCompany", "footerSolutions"];
+
 const socials = [
   { label: "E-mail", href: `mailto:${contacts.email}`, Icon: MailIcon, external: false },
   { label: "WhatsApp", href: whatsappHref(), Icon: WhatsAppIcon, external: true },
@@ -26,22 +40,32 @@ export function Footer({ locale, current, copy }: Props) {
           <Logo />
         </Link>
         <div className="grid gap-10 sm:grid-cols-[2fr_1fr]">
-          <nav aria-label={copy.footer} className="grid grid-cols-2 content-start gap-x-6">
-            {pages.map((page) => (
-              <Link
-                key={page.id}
-                to={pagePath(locale, page)}
-                aria-current={current === page.id ? "page" : undefined}
-                className="footer-link"
-              >
-                {copy.navigation[page.id]}
-              </Link>
-            ))}
+          <nav aria-label={copy.footer} className="grid grid-cols-2 content-start gap-x-6 gap-y-8">
+            {navColumns.map((columnKey) => {
+              const headingId = `footer-${columnKey}`;
+              return (
+                <div key={columnKey} className="footer-column" role="group" aria-labelledby={headingId}>
+                  <h2 id={headingId} className="footer-heading">{copy[columnKey]}</h2>
+                  {pages
+                    .filter((page) => pageColumn[page.id] === columnKey)
+                    .map((page) => (
+                      <Link
+                        key={page.id}
+                        to={pagePath(locale, page)}
+                        aria-current={current === page.id ? "page" : undefined}
+                        className="footer-link"
+                      >
+                        {copy.navigation[page.id]}
+                      </Link>
+                    ))}
+                </div>
+              );
+            })}
           </nav>
-          <section className="footer-contact" aria-labelledby="footer-contact-title">
+          <section className="footer-column" aria-labelledby="footer-contact-title">
             <h2 id="footer-contact-title" className="footer-heading">{copy.navigation.contact}</h2>
-            <a className="footer-contact-line" href={`mailto:${contacts.email}`}>{contacts.email}</a>
-            <a className="footer-contact-line" href={`tel:${contacts.phone}`}>{contacts.phoneDisplay}</a>
+            <a className="footer-link" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+            <a className="footer-link" href={`tel:${contacts.phone}`}>{contacts.phoneDisplay}</a>
             <ul className="footer-socials">
               {socials.map(({ label, href, Icon, external }) => (
                 <li key={label}>

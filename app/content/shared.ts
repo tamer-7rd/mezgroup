@@ -29,6 +29,8 @@ export type SiteCopy = {
   closeMenu: string;
   language: string;
   footer: string;
+  footerCompany: string;
+  footerSolutions: string;
   draft: string;
   notFound: string;
   error: string;
