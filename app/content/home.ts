@@ -1,9 +1,9 @@
 import type { Locale } from "../config/locales.ts";
+import type { CategoryId, MetricId, ProjectId, SegmentId } from "./shared.ts";
 
 type Entry = readonly [title: string, description: string];
 type Story = { eyebrow: string; title: string; text: string };
 type Four<T> = readonly [T, T, T, T];
-type Three<T> = readonly [T, T, T];
 
 export type HomeCopy = {
   poster: string;
@@ -14,42 +14,25 @@ export type HomeCopy = {
   tagline: string;
   scrollDown: string;
   direction: Story & { action: string };
-  statistics: { title: string; items: Four<string>; pending: string };
+  statistics: { title: string; items: Record<MetricId, string>; pending: string };
   values: { title: string; items: Four<Entry> };
-  segments: { title: string; text: string; action: string; items: Three<Story> };
+  segments: { title: string; text: string; action: string; items: Record<SegmentId, Story> };
   projects: {
     title: string;
     text: string;
     location: string;
-    examples: Three<string>;
+    examples: Record<ProjectId, string>;
     note: string;
     previous: string;
     next: string;
     action: string;
   };
-  categories: { title: string; action: string; items: Four<string> };
+  categories: { title: string; action: string; items: Record<CategoryId, string> };
   culture: { title: string; text: string; action: string };
   team: { title: string; name: string; role: string; pending: string; action: string };
   contact: { title: string; text: string; whatsapp: string };
   whatsappMessage: (pageUrl: string) => string;
 };
-
-export const homeImages = {
-  auditorium: "/images/home/auditorium.webp",
-  chair: "/images/home/chair.webp",
-  meeting: "/images/home/meeting.webp",
-  materials: "/images/home/materials.webp",
-} as const;
-
-export function imageSources(src: string) {
-  return `${src.replace(".webp", "-small.webp")} 480w, ${src} 960w`;
-}
-
-/**
- * PLACEHOLDER figures for the local prototype only — invented to show the count-up.
- * Replace with client-confirmed numbers before release (the "pending" note stays until then).
- */
-export const placeholderMetrics = [12, 350, 120, 1500] as const;
 
 export const homeCopy = {
   az: {
@@ -66,7 +49,12 @@ export const homeCopy = {
     },
     statistics: {
       title: "Rəqəmlərlə MEZ Group",
-      items: ["İllik təcrübə", "Tamamlanmış layihə", "Korporativ müştəri", "Məhsul çeşidi"],
+      items: {
+        years: "İllik təcrübə",
+        projects: "Tamamlanmış layihə",
+        clients: "Korporativ müştəri",
+        products: "Məhsul çeşidi",
+      },
       pending: "Göstəricilər təsdiqdən sonra əlavə olunacaq.",
     },
     values: {
@@ -82,29 +70,33 @@ export const homeCopy = {
       title: "Hər məkan üçün doğru həll",
       text: "Dövlət qurumları, şirkətlər və fərdi müştərilərlə işləyirik.",
       action: "Ətraflı",
-      items: [
-        {
+      items: {
+        b2g: {
           eyebrow: "Dövlət qurumları və tenderlər",
           title: "Dövlət sektoru üçün təchizat",
           text: "Qurumlar, auditoriyalar və zallar üçün kreslo və aksesuarlar. Təklifi tenderin texniki tapşırığına uyğun hazırlayırıq.",
         },
-        {
+        b2b: {
           eyebrow: "Biznes və korporativ müştərilər",
           title: "Ofislər və iclas otaqları üçün kreslolar",
           text: "İş yerləri, rəhbər kabinetləri və iclas otaqları üçün modellər seçirik.",
         },
-        {
+        b2c: {
           eyebrow: "Fərdi müştərilər",
           title: "Ev üçün kreslo",
           text: "Ev ofisi və ya qonaq otağı üçün rahat kreslo seçməyə kömək edirik.",
         },
-      ],
+      },
     },
     projects: {
       title: "Seçilmiş layihələr",
       text: "Mebel təchiz etdiyimiz məkanlardan nümunələr.",
       location: "Lokasiya: —",
-      examples: ["Auditoriya", "Görüş otağı", "Fərdi iş məkanı"],
+      examples: {
+        auditorium: "Auditoriya",
+        meetingRoom: "Görüş otağı",
+        workspace: "Fərdi iş məkanı",
+      },
       note: "Nümunəvi məkan. Layihə məlumatları təsdiqdən sonra əlavə olunacaq.",
       previous: "Əvvəlki nümunə",
       next: "Növbəti nümunə",
@@ -113,7 +105,12 @@ export const homeCopy = {
     categories: {
       title: "Məhsul çeşidləri",
       action: "Kateqoriyaya baxın",
-      items: ["Ofis kresloları", "Rəhbər kresloları", "Erqonomik kreslolar", "Mebel aksesuarları"],
+      items: {
+        office: "Ofis kresloları",
+        executive: "Rəhbər kresloları",
+        ergonomic: "Erqonomik kreslolar",
+        accessories: "Mebel aksesuarları",
+      },
     },
     culture: {
       title: "Dəyərlərimizin ifadəsi",
@@ -148,7 +145,12 @@ export const homeCopy = {
     },
     statistics: {
       title: "MEZ Group в цифрах",
-      items: ["Лет опыта", "Завершённых проектов", "Корпоративных клиентов", "Позиций в ассортименте"],
+      items: {
+        years: "Лет опыта",
+        projects: "Завершённых проектов",
+        clients: "Корпоративных клиентов",
+        products: "Позиций в ассортименте",
+      },
       pending: "Показатели появятся после подтверждения.",
     },
     values: {
@@ -164,29 +166,33 @@ export const homeCopy = {
       title: "Верное решение для каждого пространства",
       text: "Работаем с государственными учреждениями, компаниями и частными клиентами.",
       action: "Подробнее",
-      items: [
-        {
+      items: {
+        b2g: {
           eyebrow: "Госучреждения и тендеры",
           title: "Поставки для государственного сектора",
           text: "Кресла и аксессуары для учреждений, аудиторий и залов. Готовим предложение по техническому заданию тендера.",
         },
-        {
+        b2b: {
           eyebrow: "Бизнес и корпоративные клиенты",
           title: "Кресла для офисов и переговорных",
           text: "Подбираем модели для рабочих мест, кабинетов руководителей и переговорных комнат.",
         },
-        {
+        b2c: {
           eyebrow: "Частные клиенты",
           title: "Кресло для дома",
           text: "Помогаем выбрать удобное кресло для домашнего кабинета или гостиной.",
         },
-      ],
+      },
     },
     projects: {
       title: "Избранные проекты",
       text: "Примеры пространств, для которых мы поставляем мебель.",
       location: "Локация: —",
-      examples: ["Аудитория", "Переговорная", "Личное рабочее пространство"],
+      examples: {
+        auditorium: "Аудитория",
+        meetingRoom: "Переговорная",
+        workspace: "Личное рабочее пространство",
+      },
       note: "Иллюстрация пространства. Данные проекта появятся после подтверждения.",
       previous: "Предыдущий пример",
       next: "Следующий пример",
@@ -195,7 +201,12 @@ export const homeCopy = {
     categories: {
       title: "Ассортимент",
       action: "Смотреть категорию",
-      items: ["Офисные кресла", "Кресла руководителя", "Эргономичные кресла", "Мебельные аксессуары"],
+      items: {
+        office: "Офисные кресла",
+        executive: "Кресла руководителя",
+        ergonomic: "Эргономичные кресла",
+        accessories: "Мебельные аксессуары",
+      },
     },
     culture: {
       title: "Наши ценности на деле",
@@ -230,7 +241,12 @@ export const homeCopy = {
     },
     statistics: {
       title: "MEZ Group in figures",
-      items: ["Years of experience", "Completed projects", "Corporate clients", "Products in range"],
+      items: {
+        years: "Years of experience",
+        projects: "Completed projects",
+        clients: "Corporate clients",
+        products: "Products in range",
+      },
       pending: "Figures will be added once confirmed.",
     },
     values: {
@@ -246,29 +262,33 @@ export const homeCopy = {
       title: "The right solution for every space",
       text: "We work with public institutions, companies and private clients.",
       action: "Learn more",
-      items: [
-        {
+      items: {
+        b2g: {
           eyebrow: "Public institutions & tenders",
           title: "Supply for the public sector",
           text: "Chairs and accessories for institutions, auditoriums and halls. We prepare offers to match the tender specification.",
         },
-        {
+        b2b: {
           eyebrow: "Businesses & corporate clients",
           title: "Chairs for offices and meeting rooms",
           text: "We select models for workstations, executive offices and meeting rooms.",
         },
-        {
+        b2c: {
           eyebrow: "Private clients",
           title: "A chair for your home",
           text: "We help you choose a comfortable chair for a home office or living room.",
         },
-      ],
+      },
     },
     projects: {
       title: "Featured projects",
       text: "Examples of spaces we supply furniture for.",
       location: "Location: —",
-      examples: ["Auditorium", "Meeting room", "Personal workspace"],
+      examples: {
+        auditorium: "Auditorium",
+        meetingRoom: "Meeting room",
+        workspace: "Personal workspace",
+      },
       note: "Illustrative setting. Project details will be added once confirmed.",
       previous: "Previous example",
       next: "Next example",
@@ -277,7 +297,12 @@ export const homeCopy = {
     categories: {
       title: "Product range",
       action: "View category",
-      items: ["Office chairs", "Executive chairs", "Ergonomic chairs", "Furniture accessories"],
+      items: {
+        office: "Office chairs",
+        executive: "Executive chairs",
+        ergonomic: "Ergonomic chairs",
+        accessories: "Furniture accessories",
+      },
     },
     culture: {
       title: "Our values in practice",
