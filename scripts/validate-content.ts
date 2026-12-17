@@ -1,10 +1,11 @@
 import { statSync } from "node:fs";
 import { locales } from "../app/config/locales.ts";
-import { companyPages, pages } from "../app/config/pages.ts";
+import { companyPages, pages, type PageId } from "../app/config/pages.ts";
 import { homeCopy } from "../app/content/home.ts";
 import { content } from "../app/content/index.ts";
 import {
   teamMembers, cultureStories, customerSegments, featuredProjects, homeImages, placeholderMetrics, productCategories,
+  type MemberCopy, confirmedContent,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
 
@@ -49,9 +50,13 @@ for (const locale of locales) {
   validateIds(`${locale}.members`, teamMembers, company.members);
   validateIds(`${locale}.stories`, cultureStories, company.stories);
   const required = [
-    company.label, company.teamNote, company.illustration, company.eyebrow,
+    company.label, company.overviewNote, company.teamNote, company.illustration, company.eyebrow,
     ...companyPages.map(({ id }) => [company.pages[id].title, company.pages[id].description]),
-    ...teamMembers.map(({ id }) => company.members[id].position),
+    // A real portrait needs localized alt text; empty slots show the LogoMark instead.
+    ...teamMembers.map(({ id, photo }) => {
+      const member: MemberCopy = company.members[id];
+      return photo === null ? [member.name, member.position] : [member.name, member.position, member.alt];
+    }),
     ...cultureStories.map(({ id }) => {
       const story = company.stories[id];
       return [story.title, story.description, story.alt];
@@ -103,4 +108,26 @@ for (const image of images) {
   }
 }
 
-console.log(`Validated ${pages.length} draft pages in ${locales.length} languages and local media.`);
+// Release gate: a published page may only use material the owner has confirmed.
+type Material = keyof typeof confirmedContent;
+const pageMaterials: Record<PageId, readonly Material[] | "no content yet"> = {
+  home: ["homeContent", "metrics", "team"],
+  about: ["aboutText", "metrics"],
+  team: ["team"],
+  culture: ["cultureStories"],
+  products: "no content yet",
+  services: "no content yet",
+  portfolio: "no content yet",
+  contact: "no content yet",
+};
+const blocked = pages.filter((page) => page.published).flatMap((page) => {
+  const needs = pageMaterials[page.id];
+  if (needs === "no content yet") return [`${page.id}: ${needs}`];
+  const missing: string[] = needs.filter((material) => !confirmedContent[material]);
+  if (needs.includes("team") && teamMembers.some((member) => member.photo === null)) missing.push("team portraits");
+  return missing.length ? [`${page.id}: unconfirmed ${missing.join(", ")}`] : [];
+});
+if (blocked.length) throw new Error(`Published pages use placeholder content:\n${blocked.join("\n")}`);
+
+const published = pages.filter((page) => page.published).length;
+console.log(`Validated ${published} published and ${pages.length - published} draft pages in ${locales.length} languages and local media.`);

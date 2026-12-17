@@ -30,7 +30,7 @@ export type HomeCopy = {
   };
   categories: { title: string; action: string; items: Record<CategoryId, string> };
   culture: { title: string; text: string; action: string };
-  team: { title: string; name: string; role: string; pending: string; action: string };
+  team: { title: string; pending: string; action: string };
   contact: { title: string; text: string; whatsapp: string };
   whatsappMessage: (pageUrl: string) => string;
 };
@@ -57,7 +57,7 @@ export const homeCopy = {
         clients: "Korporativ müştəri",
         products: "Məhsul çeşidi",
       },
-      pending: "Göstəricilər təsdiqdən sonra əlavə olunacaq.",
+      pending: "Rəqəmlər nümayiş üçün şərtidir və şirkətin göstəriciləri deyil. Real göstəricilər təsdiqdən sonra əlavə olunacaq.",
     },
     values: {
       title: "Uğurumuzun əsasını təşkil edən dəyərlər",
@@ -121,14 +121,12 @@ export const homeCopy = {
     },
     team: {
       title: "Komandamızla tanış olun",
-      name: "Ad Soyad",
-      role: "Vəzifə",
       pending: "Komanda məlumatları təsdiqdən sonra əlavə olunacaq.",
       action: "Komandamız",
     },
     contact: {
       title: "Sifarişinizi müzakirə edək",
-      text: "WhatsApp-da bizə yazın: tender, ofis və ya axtardığınız kreslo barədə danışın, uyğun modelləri təklif edək.",
+      text: "Məhsul seçimi, sifariş şərtləri və tenderlər üzrə suallarınızı cavablandırırıq.",
       whatsapp: "WhatsApp-da yazın",
     },
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının ana səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
@@ -154,7 +152,7 @@ export const homeCopy = {
         clients: "Корпоративных клиентов",
         products: "Позиций в ассортименте",
       },
-      pending: "Показатели появятся после подтверждения.",
+      pending: "Цифры условные, приведены для демонстрации и не являются показателями компании. Реальные данные появятся после подтверждения.",
     },
     values: {
       title: "Ценности, на которых строится наш успех",
@@ -218,14 +216,12 @@ export const homeCopy = {
     },
     team: {
       title: "Познакомьтесь с нашей командой",
-      name: "Имя Фамилия",
-      role: "Должность",
       pending: "Информация о команде появится после подтверждения.",
       action: "Наша команда",
     },
     contact: {
       title: "Обсудим ваш заказ",
-      text: "Напишите нам в WhatsApp о тендере, офисе или кресле, которое ищете, и мы предложим подходящие модели.",
+      text: "Поможем с выбором мебели и ответим на вопросы об условиях заказа и тендерных поставках.",
       whatsapp: "Написать в WhatsApp",
     },
     whatsappMessage: (pageUrl) => `Здравствуйте! Пишу с главной страницы сайта MEZ Group (${pageUrl}). Хотелось бы узнать больше о вашей продукции.`,
@@ -251,7 +247,7 @@ export const homeCopy = {
         clients: "Corporate clients",
         products: "Products in range",
       },
-      pending: "Figures will be added once confirmed.",
+      pending: "These figures are placeholders for demonstration, not company data. Real figures will be added once confirmed.",
     },
     values: {
       title: "The values behind our success",
@@ -315,14 +311,12 @@ export const homeCopy = {
     },
     team: {
       title: "Meet our team",
-      name: "Full name",
-      role: "Position",
       pending: "Team information will be added once confirmed.",
       action: "Our Team",
     },
     contact: {
       title: "Let’s discuss your order",
-      text: "Message us on WhatsApp about a tender, an office or the chair you are looking for, and we will suggest suitable models.",
+      text: "For help choosing furniture or questions about orders and tenders, contact our team.",
       whatsapp: "Message us on WhatsApp",
     },
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group homepage (${pageUrl}). I’d like to learn more about your products.`,

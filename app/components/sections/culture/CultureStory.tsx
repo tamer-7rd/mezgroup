@@ -20,7 +20,7 @@ export function CultureStory({ image, alt, ratio, eyebrow, title, description, i
       </figure>
       <div className="panel panel-plain">
         <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
+        <h2 className="title-section">{title}</h2>
         <p>{description}</p>
       </div>
     </article>

@@ -43,7 +43,7 @@ MEZGroup — поставщик кресел и мебельных аксесс�
 | Products | Məhsullar | `/:lang/products` |
 | Services | Xidmətlər | `/:lang/services` |
 | Portfolio | Portfel / Nümunələr | `/:lang/portfolio` |
-| MEZGroup Culture | MEZGroup Culture | `/:lang/culture` |
+| MEZ Group Culture | MEZ Group Mədəniyyəti | `/:lang/culture` |
 | Contact | Əlaqə | `/:lang/contact` |
 
 `:lang` допускает только `az`, `ru`, `en`. Всего 24 основные языковые страницы после полного наполнения. Корень `/` ведёт на `/az` (детали перенаправления зависят от хостинга). Служебные маршруты не входят в восемь основных страниц.

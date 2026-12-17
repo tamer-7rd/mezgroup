@@ -100,7 +100,7 @@ test("language switching keeps the menu open and updates its links", async ({ pa
   const russian = page.getByRole("link", { name: "RU", exact: true });
   await russian.press("Enter");
   await expect(page).toHaveURL("/ru/about");
-  await expect(menu.getByRole("link", { name: "О компании" })).toHaveAttribute("href", "/ru/about");
+  await expect(menu.getByRole("link", { name: "О нас" })).toHaveAttribute("href", "/ru/about");
 
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
@@ -113,7 +113,7 @@ test("language switching keeps the menu open and updates its links", async ({ pa
 
 const companyRoutes = ["about", "team", "culture"] as const;
 const headings = {
-  az: ["Şirkət haqqında", "Komandamız", "MEZ Group Culture"],
+  az: ["Şirkət haqqında", "Komandamız", "MEZ Group Mədəniyyəti"],
   ru: ["О компании", "Наша команда", "Культура MEZ Group"],
   en: ["About Company", "Our Team", "MEZ Group Culture"],
 } as const;
@@ -171,7 +171,7 @@ test.describe("Company section", () => {
         await expect(page).toHaveURL(`/${lang}/${path}`);
         await expect(link).toBeFocused();
         await expect(link).toHaveAttribute("aria-current", "page");
-        await expect(link).toHaveCSS("border-bottom-color", "rgb(23, 25, 28)");
+        await expect(link).toHaveCSS("border-bottom-color", "rgb(226, 120, 42)");
         for (const node of shell) expect(await node.evaluate((el) => el.isConnected)).toBe(true);
       }
       await page.goBack();
@@ -207,6 +207,9 @@ test.describe("Company section", () => {
         if (path === "team") {
           expect(await page.locator(".team-level").evaluateAll((rows) => rows.map((row) => row.children.length))).toEqual([1, 2, 3]);
           await expect(page.locator(".team-portrait .logo-mark")).toHaveCount(6);
+          // Our Team is not in the menu or Footer, so About is marked as the current section there
+          await expect(page.locator('#site-menu a[aria-current="true"], footer a[aria-current="true"]')).toHaveCount(2);
+          await expect(page.locator('#site-menu a[aria-current="true"]')).toHaveAttribute("href", `/${lang}/about`);
         }
         if (path === "culture") {
           const stories = page.locator(".culture-story");

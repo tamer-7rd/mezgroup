@@ -1,7 +1,7 @@
 import { useEffect, useRef, type Ref } from "react";
 import { Link } from "react-router";
 import type { Locale } from "../../config/locales.ts";
-import { pages, pagePath, type PageId } from "../../config/pages.ts";
+import { pages, pagePath, menuCurrent, type PageId } from "../../config/pages.ts";
 import type { SiteCopy } from "../../content/shared.ts";
 
 type Props = {
@@ -50,7 +50,7 @@ export function BurgerMenu({ locale, current, copy, open, trigger, onToggle, onC
           <Link
             key={page.id}
             to={pagePath(locale, page)}
-            aria-current={current === page.id ? "page" : undefined}
+            aria-current={menuCurrent(current, page.id)}
             onClick={onClose}
           >
             {copy.navigation[page.id]}

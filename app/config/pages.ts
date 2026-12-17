@@ -23,3 +23,15 @@ export const companyPages = pages
   .sort((a, b) => a.companyOrder - b.companyOrder);
 
 export type CompanyPageId = (typeof companyPages)[number]["id"];
+
+/** Menu/Footer entry that stands for a page: pages kept out of the menu (Our Team) belong to About. */
+export function menuPageId(id: PageId): PageId {
+  const page = pages.find((entry) => entry.id === id);
+  return page && !page.showInMenu && page.companyOrder !== null ? (companyPages[0]?.id ?? id) : id;
+}
+
+/** aria-current for a menu/Footer link: "page" on the page itself, "true" on its parent section. */
+export function menuCurrent(current: PageId, id: PageId) {
+  if (current === id) return "page" as const;
+  return menuPageId(current) === id ? ("true" as const) : undefined;
+}

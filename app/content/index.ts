@@ -18,6 +18,7 @@ export function getHomeContent(locale: Locale) {
     images: homeImages,
     instagram,
     statistics: getStatisticsContent(locale),
+    team: { ...copy.team, members: getHomeTeam(locale) },
     segments: {
       ...copy.segments,
       items: customerSegments.map((segment) => ({ ...segment, ...copy.segments.items[segment.id] })),
@@ -63,7 +64,14 @@ type TeamMember = MemberCopy & {
   level: number;
   order: number;
   photo: string | null;
+  onHome: boolean;
 };
+
+/** Members shown on Home, in registry order; the same data as Our Team. */
+export function getHomeTeam(locale: Locale): TeamMember[] {
+  const { members } = content[locale].company;
+  return teamMembers.filter((member) => member.onHome).map((member) => ({ ...member, ...members[member.id] }));
+}
 
 export function getCultureStories(locale: Locale) {
   const { stories, eyebrow, illustration } = content[locale].company;

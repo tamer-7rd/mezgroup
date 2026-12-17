@@ -99,8 +99,9 @@
     outline-offset: 3px;
   }
 
+  /* The burger menu keeps its own reduced-motion variant (fade, no slide) in components.css */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    :where(*:not(.menu-toggle span, .menu-backdrop, .menu-panel)), *::before, *::after {
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }

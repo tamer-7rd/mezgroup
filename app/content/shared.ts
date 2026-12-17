@@ -32,6 +32,8 @@ export type SiteCopy = {
   footer: string;
   footerCompany: string;
   footerSolutions: string;
+  footerFollow: string;
+  address: string;
   draft: string;
   notFound: string;
   error: string;
@@ -66,6 +68,18 @@ export const customerSegments = [
   { id: "b2c", images: [homeImages.chair, homeImages.materials, homeImages.meeting] },
 ] as const;
 
+/**
+ * Client materials the owner has approved. Switch a flag to true only after approval:
+ * validate:content refuses to publish a page that still relies on unconfirmed material.
+ */
+export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories", boolean> = {
+  metrics: false, // Statistics figures (placeholderMetrics)
+  team: false, // names, positions and portraits (teamMembers)
+  homeContent: false, // Home texts, sample projects, categories and temporary illustrations
+  aboutText: false, // About Company overview; remove overviewNote when confirmed
+  cultureStories: false, // Culture texts and photos
+};
+
 // Invented for the local count-up demo. Replace before publication.
 export const placeholderMetrics = [
   { id: "years", value: 12 },
@@ -80,13 +94,14 @@ export type SegmentId = (typeof customerSegments)[number]["id"];
 export type MetricId = (typeof placeholderMetrics)[number]["id"];
 
 // Local prototype only. Replace the empty portraits and sample structure together.
+// `onHome` picks who also appears in the Home Team section (registry order).
 export const teamMembers = [
-  { id: "member01", level: 1, order: 1, photo: null },
-  { id: "member02", level: 2, order: 1, photo: null },
-  { id: "member03", level: 2, order: 2, photo: null },
-  { id: "member04", level: 3, order: 1, photo: null },
-  { id: "member05", level: 3, order: 2, photo: null },
-  { id: "member06", level: 3, order: 3, photo: null },
+  { id: "member01", level: 1, order: 1, photo: null, onHome: true },
+  { id: "member02", level: 2, order: 1, photo: null, onHome: true },
+  { id: "member03", level: 2, order: 2, photo: null, onHome: true },
+  { id: "member04", level: 3, order: 1, photo: null, onHome: true },
+  { id: "member05", level: 3, order: 2, photo: null, onHome: false },
+  { id: "member06", level: 3, order: 3, photo: null, onHome: false },
 ] as const;
 
 export const cultureStories = [
@@ -98,13 +113,15 @@ export const cultureStories = [
 
 export type MemberId = (typeof teamMembers)[number]["id"];
 export type StoryId = (typeof cultureStories)[number]["id"];
-export type MemberCopy = { position: string; alt?: string };
+export type MemberCopy = { name: string; position: string; alt?: string };
 export type StoryCopy = { title: string; description: string; alt: string };
 
 export type CompanyCopy = {
   label: string;
   pages: Record<CompanyPageId, { title: string; description: string }>;
   overview: readonly string[];
+  /** Visible marker: the overview is a draft until the client sends the final text. */
+  overviewNote: string;
   teamNote: string;
   members: Record<MemberId, MemberCopy>;
   eyebrow: string;

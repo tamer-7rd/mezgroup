@@ -5,8 +5,8 @@ export function CompanyOverview({ title, paragraphs, note }: Props) {
     <section className="company-overview site-width" aria-labelledby="overview-title">
       <h1 id="overview-title">{title}</h1>
       <div>
+        <p className="draft">{note}</p>
         {paragraphs.map((text) => <p key={text}>{text}</p>)}
-        <p className="note">{note}</p>
       </div>
     </section>
   );

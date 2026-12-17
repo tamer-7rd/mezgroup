@@ -1,19 +1,15 @@
-import type { getTeamLevels } from "../../../content/index.ts";
-import { LogoMark } from "../../layout/Logo.tsx";
+import { TeamMember, type TeamMemberProps } from "../../ui/TeamMember.tsx";
 
-export function TeamHierarchy({ levels }: { levels: ReturnType<typeof getTeamLevels> }) {
+type Props = { levels: readonly { level: number; items: readonly (TeamMemberProps & { id: string })[] }[] };
+
+export function TeamHierarchy({ levels }: Props) {
   return (
     <ol className="team-hierarchy">
       {levels.map(({ level, items }) => (
         <li key={level}>
           <ul className="team-level">
-            {items.map(({ id, photo, position, alt }) => (
-              <li key={id}>
-                <div className="team-portrait">
-                  {photo ? <img src={photo} alt={alt ?? ""} loading="lazy" /> : <LogoMark />}
-                </div>
-                <p>{position}</p>
-              </li>
+            {items.map(({ id, ...member }) => (
+              <li key={id}><TeamMember {...member} /></li>
             ))}
           </ul>
         </li>
