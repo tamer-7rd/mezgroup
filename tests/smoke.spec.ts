@@ -337,7 +337,11 @@ for (const lang of ["az", "ru", "en"] as const) {
     await expect(page.locator(".workflow-steps > li")).toHaveCount(5);
     // One arrow between each pair of steps, hidden from assistive technology
     await expect(page.locator('.workflow-arrow[aria-hidden="true"]')).toHaveCount(4);
-    await expect(page.locator(".services-directions article")).toHaveCount(3);
+    // Directions reuse the Home segments module: rotating photos and a button per block
+    const directions = page.locator("#service-directions article.split-story");
+    await expect(directions).toHaveCount(3);
+    await expect(directions.locator(".rotator-bars button").first()).toBeVisible();
+    await expect(directions.locator("a.btn").first()).toHaveAttribute("href", `/${lang}/portfolio`);
     // Real WhatsApp messages are never sent: only the link target is checked
     await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
     await expect(page.locator('#contact-cta a[href="tel:+994502410363"]')).toBeVisible();

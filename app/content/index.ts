@@ -94,16 +94,22 @@ export function getContactContent(locale: Locale) {
 
 export type ContactContent = ReturnType<typeof getContactContent>;
 
-/** Services page: workflow steps and directions in registry order, closed by the Home WhatsApp CTA. */
+/**
+ * Services page: workflow steps and directions in registry order. The directions module,
+ * its photo captions and the closing WhatsApp CTA share their labels with Home.
+ */
 export function getServicesContent(locale: Locale) {
   const site = content[locale];
+  const home = homeCopy[locale];
   const { steps, directions, ...copy } = site.servicesPage;
   return {
     ...copy,
     title: site.navigation.services,
     steps: serviceSteps.map((step) => ({ ...step, ...steps[step.id] })),
     directions: serviceDirections.map((direction) => ({ ...direction, ...directions[direction.id] })),
-    cta: homeCopy[locale].contact,
+    illustration: home.illustration,
+    slideLabel: home.slideLabel,
+    cta: home.contact,
   };
 }
 

@@ -1,14 +1,19 @@
-import { pagePath } from "../config/pages.ts";
+import { pagePath, pages } from "../config/pages.ts";
 import { getServicesContent } from "../content/index.ts";
 import { usePage } from "../lib/usePage.ts";
-import { ServiceDirections } from "./sections/services/ServiceDirections.tsx";
+import { slideLabel } from "./sections/home/shared.ts";
 import { ServiceWorkflow } from "./sections/services/ServiceWorkflow.tsx";
 import { ContactCTA } from "./sections/shared/ContactCTA.tsx";
+import { StorySplits } from "./sections/shared/StorySplits.tsx";
 
 export default function Services() {
   const { locale, page } = usePage();
   const copy = getServicesContent(locale);
   const path = pagePath(locale, page);
+  const stories = copy.directions.map(({ link, action, ...direction }) => {
+    const target = pages.find((entry) => entry.id === link);
+    return { ...direction, action: { label: action, to: target ? pagePath(locale, target) : `/${locale}` } };
+  });
   return (
     <>
       <title>{`${copy.title} | MEZ Group`}</title>
@@ -20,7 +25,16 @@ export default function Services() {
           <p className="draft">{copy.note}</p>
         </header>
         <ServiceWorkflow title={copy.workflowTitle} steps={copy.steps} />
-        <ServiceDirections directions={copy.directions} photoPlaceholder={copy.photoPlaceholder} />
+        {/* Same module as Home "Hər məkan üçün doğru həll" */}
+        <StorySplits
+          id="service-directions"
+          titleId="directions-title"
+          title={copy.directionsTitle}
+          text={copy.directionsText}
+          stories={stories}
+          illustration={copy.illustration}
+          indicatorLabel={slideLabel(copy)}
+        />
         <ContactCTA {...copy.cta} message={copy.whatsappMessage} path={path} />
       </main>
     </>

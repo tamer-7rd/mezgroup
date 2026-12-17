@@ -3,7 +3,8 @@ import type { HomeContent } from "../../../content/index.ts";
 
 export type SectionProps = { copy: HomeContent; to: (id: PageId) => string };
 
-export function slideLabel(copy: HomeContent) {
+/** Indicator label for photo rotators, from a "{current} / {total}" template (Home, Services). */
+export function slideLabel(copy: Pick<HomeContent, "slideLabel">) {
   return (current: number, total: number) =>
     copy.slideLabel.replace("{current}", String(current)).replace("{total}", String(total));
 }

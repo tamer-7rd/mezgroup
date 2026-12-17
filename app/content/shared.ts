@@ -107,12 +107,15 @@ export const serviceSteps = [
   { id: "supply" },
 ] as const;
 
-// Directions confirmed in the client brief. The page shows photo placeholders until photos are approved.
+// Directions confirmed in the client brief, shown like the Home segments module.
+// Temporary Home illustrations until the client sends service photos; `link` is the page the button opens.
+// Each block starts with a different photo and uses a different set than the Home segment
+// in the same position, so the module does not read as a copy of Home.
 export const serviceDirections = [
-  { id: "tenders" },
-  { id: "chairs" },
-  { id: "accessories" },
-] as const;
+  { id: "tenders", link: "portfolio", images: [homeImages.meeting, homeImages.auditorium, homeImages.chair] },
+  { id: "chairs", link: "products", images: [homeImages.chair, homeImages.auditorium, homeImages.materials] },
+  { id: "accessories", link: "products", images: [homeImages.materials, homeImages.meeting, homeImages.auditorium] },
+] as const satisfies readonly { id: string; link: PageId; images: readonly string[] }[];
 
 export type ServiceStepId = (typeof serviceSteps)[number]["id"];
 export type ServiceDirectionId = (typeof serviceDirections)[number]["id"];
@@ -183,8 +186,8 @@ export type ServicesPageCopy = {
   note: string;
   workflowTitle: string;
   steps: Record<ServiceStepId, { title: string; text: string }>;
-  directions: Record<ServiceDirectionId, { title: string; text: string }>;
-  /** Caption of an empty photo slot. */
-  photoPlaceholder: string;
+  directionsTitle: string;
+  directionsText: string;
+  directions: Record<ServiceDirectionId, { eyebrow: string; title: string; text: string; action: string }>;
   whatsappMessage: (pageUrl: string) => string;
 };

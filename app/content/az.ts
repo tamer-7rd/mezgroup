@@ -77,12 +77,22 @@ export const az = {
       agreement: { title: "Razılaşma", text: "Sifarişin həcmini, müddətini və şərtlərini razılaşdırırıq." },
       supply: { title: "Təchizat", text: "Razılaşdırılmış məhsulları sifarişçiyə təhvil veririk." },
     },
+    directionsTitle: "Xidmət istiqamətlərimiz",
+    directionsText: "Tender layihələri, kreslo satışı və mebel aksesuarlarının təchizatı.",
     directions: {
-      tenders: { title: "Tender layihələri", text: "Dövlət və özəl sektorun satınalmalarında iştirak edirik. Bir sifarişə iş yerləri, görüş otaqları və zallar üçün kreslolar daxil ola bilər." },
-      chairs: { title: "Kreslo satışı", text: "Ofislər, görüş otaqları, zallar və ev üçün müxtəlif təyinatlı kreslolar. Şirkətlərin və fərdi müştərilərin sifarişlərini qəbul edirik." },
-      accessories: { title: "Mebel aksesuarlarının təchizatı", text: "Aksesuarları mebelin ölçülərinə və quruluşuna, otaqdakı materiallara və rənglərə uyğun seçirik." },
+      tenders: {
+        eyebrow: "Dövlət və özəl sektor", title: "Tender layihələri", action: "Layihələrə baxın",
+        text: "Dövlət və özəl sektorun satınalmalarında iştirak edirik. Bir sifarişə iş yerləri, görüş otaqları və zallar üçün kreslolar daxil ola bilər.",
+      },
+      chairs: {
+        eyebrow: "Şirkətlər və fərdi müştərilər", title: "Kreslo satışı", action: "Məhsullara baxın",
+        text: "Ofislər, görüş otaqları, zallar və ev üçün müxtəlif təyinatlı kreslolar. Şirkətlərin və fərdi müştərilərin sifarişlərini qəbul edirik.",
+      },
+      accessories: {
+        eyebrow: "Mebel üçün", title: "Mebel aksesuarlarının təchizatı", action: "Məhsullara baxın",
+        text: "Aksesuarları mebelin ölçülərinə və quruluşuna, otaqdakı materiallara və rənglərə uyğun seçirik.",
+      },
     },
-    photoPlaceholder: "Foto üçün yer",
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının xidmətlər səhifəsindən yazıram (${pageUrl}). Xidmətləriniz haqqında məlumat almaq istərdim.`,
   },
   menu: "Menyu",

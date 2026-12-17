@@ -77,12 +77,22 @@ export const en = {
       agreement: { title: "Agreement", text: "We agree on the scope, timing and terms of the order." },
       supply: { title: "Supply", text: "We hand over the agreed products to the customer." },
     },
+    directionsTitle: "What we offer",
+    directionsText: "Tender projects, chair sales and supply of furniture accessories.",
     directions: {
-      tenders: { title: "Tender projects", text: "We take part in public and private sector procurement. One order may cover chairs for workstations, meeting rooms and halls." },
-      chairs: { title: "Chair sales", text: "Chairs for offices, meeting rooms, halls and homes. We take orders from companies and private customers." },
-      accessories: { title: "Furniture accessories", text: "We choose accessories to match the size and construction of the furniture and the materials and colours of the room." },
+      tenders: {
+        eyebrow: "Public and private sector", title: "Tender projects", action: "View projects",
+        text: "We take part in public and private sector procurement. One order may cover chairs for workstations, meeting rooms and halls.",
+      },
+      chairs: {
+        eyebrow: "Companies and private customers", title: "Chair sales", action: "View products",
+        text: "Chairs for offices, meeting rooms, halls and homes. We take orders from companies and private customers.",
+      },
+      accessories: {
+        eyebrow: "For your furniture", title: "Furniture accessories", action: "View products",
+        text: "We choose accessories to match the size and construction of the furniture and the materials and colours of the room.",
+      },
     },
-    photoPlaceholder: "Photo placeholder",
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group services page (${pageUrl}). I’d like to learn more about your services.`,
   },
   menu: "Menu",

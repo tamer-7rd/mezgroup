@@ -122,20 +122,4 @@
       rotate: -45deg;
     }
   }
-
-  /* Directions — 50/50 photo and text, alternating sides from tablet up */
-  .services-directions { display: grid; gap: var(--module-gap); }
-
-  .photo-placeholder {
-    display: grid;
-    place-items: center;
-    background: #e8e8e6;
-  }
-
-  .photo-placeholder .logo-mark { width: 22%; height: auto; color: rgb(23 25 28 / 0.1); }
-
-  @media (min-width: 48rem) {
-    .services-directions .split { min-height: clamp(22rem, 32vw, 30rem); }
-    .services-directions .split:nth-child(even) > .photo { order: 2; }
-  }
 }
