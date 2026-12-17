@@ -5,7 +5,7 @@ import { homeCopy } from "../app/content/home.ts";
 import { content } from "../app/content/index.ts";
 import {
   teamMembers, cultureStories, customerSegments, featuredProjects, homeImages, placeholderMetrics, productCategories,
-  type MemberCopy, confirmedContent,
+  serviceDirections, serviceSteps, type MemberCopy, confirmedContent,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
 
@@ -45,7 +45,19 @@ for (const locale of locales) {
     }
   }
 
-  const { navigation, company, ...labels } = content[locale];
+  const { navigation, company, contactPage, servicesPage, ...labels } = content[locale];
+  for (const [key, value] of Object.entries(contactPage)) {
+    const text = typeof value === "function" ? value("https://example.invalid/" + locale) : value;
+    if (typeof text !== "string" || !text.trim()) throw new Error(`${locale}: empty Contact field ${key}`);
+  }
+  validateIds(`${locale}.services.steps`, serviceSteps, servicesPage.steps);
+  validateIds(`${locale}.services.directions`, serviceDirections, servicesPage.directions);
+  for (const [key, value] of Object.entries(servicesPage)) {
+    const text = typeof value === "function" ? value("https://example.invalid/" + locale) : value;
+    if (strings(text).some((entry) => typeof entry !== "string" || !entry.trim())) {
+      throw new Error(`${locale}: empty Services field ${key}`);
+    }
+  }
   validateIds(`${locale}.company.pages`, companyPages, company.pages);
   validateIds(`${locale}.members`, teamMembers, company.members);
   validateIds(`${locale}.stories`, cultureStories, company.stories);
@@ -116,9 +128,11 @@ const pageMaterials: Record<PageId, readonly Material[] | "no content yet"> = {
   team: ["team"],
   culture: ["cultureStories"],
   products: "no content yet",
-  services: "no content yet",
+  // The closing WhatsApp CTA reuses the Home texts.
+  services: ["servicesPage", "homeContent"],
   portfolio: "no content yet",
-  contact: "no content yet",
+  // The closing WhatsApp CTA reuses the Home texts.
+  contact: ["contactPage", "homeContent"],
 };
 const blocked = pages.filter((page) => page.published).flatMap((page) => {
   const needs = pageMaterials[page.id];

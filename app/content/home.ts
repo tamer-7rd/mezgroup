@@ -31,7 +31,7 @@ export type HomeCopy = {
   categories: { title: string; action: string; items: Record<CategoryId, string> };
   culture: { title: string; text: string; action: string };
   team: { title: string; pending: string; action: string };
-  contact: { title: string; text: string; whatsapp: string };
+  contact: { title: string; text: string; whatsapp: string; phoneLabel: string };
   whatsappMessage: (pageUrl: string) => string;
 };
 
@@ -128,6 +128,7 @@ export const homeCopy = {
       title: "Sifarişinizi müzakirə edək",
       text: "Məhsul seçimi, sifariş şərtləri və tenderlər üzrə suallarınızı cavablandırırıq.",
       whatsapp: "WhatsApp-da yazın",
+      phoneLabel: "Tel:",
     },
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının ana səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
   },
@@ -223,6 +224,7 @@ export const homeCopy = {
       title: "Обсудим ваш заказ",
       text: "Поможем с выбором мебели и ответим на вопросы об условиях заказа и тендерных поставках.",
       whatsapp: "Написать в WhatsApp",
+      phoneLabel: "Тел:",
     },
     whatsappMessage: (pageUrl) => `Здравствуйте! Пишу с главной страницы сайта MEZ Group (${pageUrl}). Хотелось бы узнать больше о вашей продукции.`,
   },
@@ -318,6 +320,7 @@ export const homeCopy = {
       title: "Let’s discuss your order",
       text: "For help choosing furniture or questions about orders and tenders, contact our team.",
       whatsapp: "Message us on WhatsApp",
+      phoneLabel: "Tel:",
     },
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group homepage (${pageUrl}). I’d like to learn more about your products.`,
   },

@@ -10,7 +10,7 @@ export default function OurTeam() {
     <div className="company-team site-width">
       <title>{`${title} | MEZ Group`}</title>
       <meta name="description" content={description} />
-      <h1>{title}</h1>
+      <h1 className="title-section">{title}</h1>
       <p className="note">{teamNote}</p>
       <TeamHierarchy levels={getTeamLevels(locale)} />
     </div>

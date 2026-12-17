@@ -17,6 +17,20 @@ export const contacts = {
 
 export const developer = { name: "22 Lab", url: "https://22-lab.com" } as const;
 
+/**
+ * Office on the Contact page map. Google places the pin by geocoding this address (no API key);
+ * check the pin before publication and switch to exact coordinates ("lat,lng") if it is off.
+ */
+export const office = { mapQuery: "Babək prospekti 50C, Bakı, Azərbaycan" } as const;
+
+/** Keyless Google Maps embed with a pin on the office, labels in the page language. */
+export function mapEmbedSrc(locale: string) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&z=16&hl=${locale}&output=embed`;
+}
+
+/** Opens the same place in Google Maps (Maps URLs, search action). */
+export const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`;
+
 /** wa.me link with an optional prefilled, URL-encoded message (ARCHITECTURE.md, WhatsApp). */
 export function whatsappHref(text?: string) {
   const base = `https://wa.me/${contacts.whatsapp}`;
@@ -26,6 +40,8 @@ export function whatsappHref(text?: string) {
 export type SiteCopy = {
   navigation: Record<PageId, string>;
   company: CompanyCopy;
+  contactPage: ContactPageCopy;
+  servicesPage: ServicesPageCopy;
   menu: string;
   closeMenu: string;
   language: string;
@@ -72,13 +88,34 @@ export const customerSegments = [
  * Client materials the owner has approved. Switch a flag to true only after approval:
  * validate:content refuses to publish a page that still relies on unconfirmed material.
  */
-export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories", boolean> = {
+export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage", boolean> = {
   metrics: false, // Statistics figures (placeholderMetrics)
   team: false, // names, positions and portraits (teamMembers)
   homeContent: false, // Home texts, sample projects, categories and temporary illustrations
   aboutText: false, // About Company overview; remove overviewNote when confirmed
   cultureStories: false, // Culture texts and photos
+  contactPage: false, // Contact page headings and the map pin position (office.mapQuery)
+  servicesPage: false, // Services texts, workflow steps and photos (serviceSteps, serviceDirections)
 };
+
+// Services page, local prototype. Registry order controls display; the workflow arrows follow it.
+export const serviceSteps = [
+  { id: "request" },
+  { id: "needs" },
+  { id: "selection" },
+  { id: "agreement" },
+  { id: "supply" },
+] as const;
+
+// Directions confirmed in the client brief. The page shows photo placeholders until photos are approved.
+export const serviceDirections = [
+  { id: "tenders" },
+  { id: "chairs" },
+  { id: "accessories" },
+] as const;
+
+export type ServiceStepId = (typeof serviceSteps)[number]["id"];
+export type ServiceDirectionId = (typeof serviceDirections)[number]["id"];
 
 // Invented for the local count-up demo. Replace before publication.
 export const placeholderMetrics = [
@@ -127,4 +164,27 @@ export type CompanyCopy = {
   eyebrow: string;
   illustration: string;
   stories: Record<StoryId, StoryCopy>;
+};
+
+export type ContactPageCopy = {
+  description: string;
+  reachTitle: string;
+  officeTitle: string;
+  directions: string;
+  /** Accessible name of the map iframe. */
+  mapTitle: string;
+  whatsappMessage: (pageUrl: string) => string;
+};
+
+export type ServicesPageCopy = {
+  description: string;
+  lead: string;
+  /** Visible marker: texts and photos are a draft until the client confirms them. */
+  note: string;
+  workflowTitle: string;
+  steps: Record<ServiceStepId, { title: string; text: string }>;
+  directions: Record<ServiceDirectionId, { title: string; text: string }>;
+  /** Caption of an empty photo slot. */
+  photoPlaceholder: string;
+  whatsappMessage: (pageUrl: string) => string;
 };

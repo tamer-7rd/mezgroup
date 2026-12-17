@@ -16,7 +16,7 @@ export default function Page() {
         <Home locale={lang} copy={home} />
       ) : (
         <main className="site-width flex flex-1 flex-col justify-center gap-6 py-16">
-          <h1>{heading}</h1>
+          <h1 className="title-section">{heading}</h1>
           <p className="draft">{copy.draft}</p>
         </main>
       )}

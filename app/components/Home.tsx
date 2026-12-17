@@ -10,7 +10,7 @@ import { FeaturedProjects } from "./sections/home/FeaturedProjects.tsx";
 import { ProductCategories } from "./sections/home/ProductCategories.tsx";
 import { BrandCulture } from "./sections/home/BrandCulture.tsx";
 import { Team } from "./sections/home/Team.tsx";
-import { ContactCTA } from "./sections/home/ContactCTA.tsx";
+import { ContactCTA } from "./sections/shared/ContactCTA.tsx";
 
 export function Home({ locale, copy }: { locale: Locale; copy: HomeContent }) {
   function to(id: PageId) {
@@ -29,7 +29,7 @@ export function Home({ locale, copy }: { locale: Locale; copy: HomeContent }) {
       <ProductCategories {...props} />
       <BrandCulture {...props} />
       <Team {...props} />
-      <ContactCTA {...props} path={`/${locale}`} />
+      <ContactCTA {...copy.contact} message={copy.whatsappMessage} path={`/${locale}`} />
     </main>
   );
 }

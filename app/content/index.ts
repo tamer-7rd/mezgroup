@@ -6,7 +6,7 @@ import { homeCopy } from "./home.ts";
 import {
   cultureStories, teamMembers, type MemberCopy, type MemberId,
   customerSegments, featuredProjects, homeImages, instagram,
-  placeholderMetrics, productCategories, type SiteCopy,
+  placeholderMetrics, productCategories, serviceDirections, serviceSteps, type SiteCopy,
 } from "./shared.ts";
 
 export const content = { az, ru, en } satisfies Record<Locale, SiteCopy>;
@@ -79,3 +79,32 @@ export function getCultureStories(locale: Locale) {
     ...story, ...stories[story.id], eyebrow, illustration,
   }));
 }
+
+/** Contact page: confirmed contacts, office map and the WhatsApp CTA shared with Home. */
+export function getContactContent(locale: Locale) {
+  const site = content[locale];
+  return {
+    ...site.contactPage,
+    title: site.navigation.contact,
+    address: site.address,
+    follow: site.footerFollow,
+    cta: homeCopy[locale].contact,
+  };
+}
+
+export type ContactContent = ReturnType<typeof getContactContent>;
+
+/** Services page: workflow steps and directions in registry order, closed by the Home WhatsApp CTA. */
+export function getServicesContent(locale: Locale) {
+  const site = content[locale];
+  const { steps, directions, ...copy } = site.servicesPage;
+  return {
+    ...copy,
+    title: site.navigation.services,
+    steps: serviceSteps.map((step) => ({ ...step, ...steps[step.id] })),
+    directions: serviceDirections.map((direction) => ({ ...direction, ...directions[direction.id] })),
+    cta: homeCopy[locale].contact,
+  };
+}
+
+export type ServicesContent = ReturnType<typeof getServicesContent>;

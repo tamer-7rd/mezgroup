@@ -286,3 +286,62 @@ test("Reduced motion and narrow company navigation", async ({ page }) => {
   await expect(page).toHaveURL("/ru/team");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+for (const lang of ["az", "ru", "en"] as const) {
+  test(`Contact page renders and hydrates in ${lang}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" || /hydrat/i.test(message.text())) errors.push(message.text());
+    });
+    // Keep the test offline: the Google map frame gets an empty page
+    await page.route(/^https:\/\/maps\.google\.com\//, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+
+    const response = await page.goto(`/${lang}/contact`);
+    expect(response?.status()).toBe(200);
+    const html = await response?.text();
+    expect(html).toContain('class="contact-details"');
+    expect(html).toContain('id="contact-cta"');
+
+    const details = page.locator(".contact-details");
+    await expect(details.locator('a[href="tel:+994502410363"]')).toBeVisible();
+    await expect(details.locator('a[href="mailto:info@mezgroup.az"]')).toBeVisible();
+    // Real WhatsApp messages are never sent: only the link targets are checked
+    await expect(details.locator('a[href^="https://wa.me/994502410363?text="]')).toBeVisible();
+    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
+    await expect(details.locator('a[href^="https://www.google.com/maps/search/?api=1&query="]')).toBeVisible();
+
+    const map = details.locator("iframe");
+    await expect(map).toHaveAttribute("title", /\S/);
+    await expect(map).toHaveAttribute("src", new RegExp(`^https://maps\\.google\\.com/maps\\?q=.+&hl=${lang}&output=embed$`));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const lang of ["az", "ru", "en"] as const) {
+  test(`Services page renders and hydrates in ${lang}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" || /hydrat/i.test(message.text())) errors.push(message.text());
+    });
+
+    const response = await page.goto(`/${lang}/services`);
+    expect(response?.status()).toBe(200);
+    const html = await response?.text();
+    expect(html).toContain('class="workflow-steps"');
+    expect(html).toContain('id="contact-cta"');
+
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".workflow-steps > li")).toHaveCount(5);
+    // One arrow between each pair of steps, hidden from assistive technology
+    await expect(page.locator('.workflow-arrow[aria-hidden="true"]')).toHaveCount(4);
+    await expect(page.locator(".services-directions article")).toHaveCount(3);
+    // Real WhatsApp messages are never sent: only the link target is checked
+    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
+    await expect(page.locator('#contact-cta a[href="tel:+994502410363"]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}

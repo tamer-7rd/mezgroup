@@ -338,20 +338,7 @@
   .team li { display: grid; justify-items: start; gap: 0.6rem; }
   #team .note { margin-top: 2rem; text-align: center; }
 
-  /* 10 · ContactCTA */
-  .contact {
-    display: grid;
-    justify-items: center;
-    gap: 1rem;
-    max-width: 62rem;
-    margin-inline: auto;
-    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
-    background: var(--panel);
-    text-align: center;
-  }
-
-  .contact > p:not(.note) { max-width: 36rem; }
-  .contact .btn { margin-top: 0.75rem; }
+  /* 10 · ContactCTA is shared with Contact, see components.css */
 
   @media (min-width: 48rem) {
     .values p { font-size: 1rem; }

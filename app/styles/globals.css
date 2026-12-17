@@ -2,6 +2,8 @@
 @import "./components.css";
 @import "./home.css";
 @import "./company.css";
+@import "./contact.css";
+@import "./services.css";
 
 /* Montserrat (SIL OFL 1.1, public/fonts/montserrat/OFL.txt), variable weight, self-hosted.
    Files from @fontsource-variable/montserrat 5.3.1; latin-ext covers Azerbaijani (ə, ğ, ş, İ). */

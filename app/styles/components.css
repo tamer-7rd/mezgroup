@@ -426,6 +426,38 @@
     color: var(--canvas);
   }
 
+  /* WhatsApp call to action closing Home and Contact */
+  .contact {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 62rem;
+    margin-inline: auto;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    background: var(--panel);
+    text-align: center;
+  }
+
+  .contact > p:not(.note) { max-width: 36rem; }
+  .contact .btn { margin-top: 0.25rem; }
+
+  .contact-phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .contact-phone:hover { color: var(--accent); }
+  .contact-phone svg { width: 1.15rem; height: 1.15rem; flex: none; }
+
   .draft {
     color: var(--muted);
     border-inline-start: 2px solid var(--accent);
