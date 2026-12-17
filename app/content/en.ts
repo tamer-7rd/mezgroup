@@ -95,6 +95,49 @@ export const en = {
     },
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group services page (${pageUrl}). I’d like to learn more about your services.`,
   },
+  portfolioPage: {
+    description: "MEZ Group portfolio: supply of chairs and furniture accessories for public and private sector tenders, companies and private clients.",
+    overview: [
+      "Our portfolio brings together projects in which MEZ Group supplied chairs and furniture accessories: public and private sector tenders, corporate orders and orders from private clients.",
+      "Every project starts with the purpose of the space. At a workstation, the chair should be easy to adjust; in a meeting room, everyone should fit comfortably around the table; in a hall, there should be room to pass between the rows.",
+    ],
+    note: "This text and the sample projects are preliminary. Real projects, photos and descriptions will be added once the client confirms them.",
+  },
+  productsPage: {
+    description: "MEZ Group products: office, executive and ergonomic chairs and furniture accessories. See the models on our Instagram.",
+    lead: "We offer chairs for offices, executive rooms, meeting rooms and homes, as well as furniture accessories. Explore our product categories below and see specific models on our Instagram.",
+    note: "Category descriptions and photos are a draft and will be updated once agreed with the client.",
+    navLabel: "Product categories",
+    usesTitle: "Where they are used",
+    categories: {
+      office: {
+        eyebrow: "For workstations",
+        text: "Chairs for everyday work. Models with an easily adjustable seat height and backrest suit workstations shared by different people in turn. We select chairs to match the size of the office and the number of workstations.",
+        uses: ["Open-plan offices", "Private offices", "Meeting rooms"],
+      },
+      executive: {
+        eyebrow: "For executive offices",
+        text: "Chairs for executive offices and reception rooms. They stay comfortable through a long working day and complete the look of the room. We help choose an upholstery material and colour that match the existing furniture.",
+        uses: ["Executive offices", "Reception rooms", "Boardrooms"],
+      },
+      ergonomic: {
+        eyebrow: "For long working days",
+        text: "Our posture changes during the day: we lean forward to write and lean back to think. Ergonomic chairs support the lower back and spine through these changes. We choose a model that fits your desk height and the way you work.",
+        uses: ["Office workstations", "Home office", "Long hours at a computer"],
+      },
+      accessories: {
+        eyebrow: "For furniture",
+        text: "Supplying furniture accessories is another line of MEZ Group’s business. We select accessories to match the size and construction of the furniture and the materials and colours in the room.",
+        uses: ["Office furniture", "Home furniture", "Project and tender orders"],
+      },
+    },
+    instagram: {
+      title: "See the models on Instagram",
+      text: "On this website we present our product categories. Photos of specific models, colours and new arrivals are posted on our Instagram. Pick the model you like and message us on WhatsApp.",
+      action: "View on Instagram",
+    },
+    whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group products page (${pageUrl}). I’d like to learn more about your products.`,
+  },
   menu: "Menu",
   closeMenu: "Close menu",
   language: "Choose language",

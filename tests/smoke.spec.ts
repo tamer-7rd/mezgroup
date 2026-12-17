@@ -349,3 +349,33 @@ for (const lang of ["az", "ru", "en"] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const lang of ["az", "ru", "en"] as const) {
+  test(`Portfolio page renders and hydrates in ${lang}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" || /hydrat/i.test(message.text())) errors.push(message.text());
+    });
+
+    const response = await page.goto(`/${lang}/portfolio`);
+    expect(response?.status()).toBe(200);
+    const html = await response?.text();
+    expect(html).toContain('class="company-overview');
+    expect(html).toContain('id="featured-projects"');
+
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator(".company-overview p:not(.draft)").first()).toBeVisible();
+    // Same project module as Home: arrows switch the project, no link back to this page
+    const slider = page.locator("#featured-projects");
+    const title = slider.getByRole("heading", { level: 3 });
+    const initial = await title.textContent();
+    await slider.getByRole("button").nth(1).press("Enter");
+    await expect(title).not.toHaveText(initial ?? "");
+    await slider.getByRole("button").nth(0).press("Enter");
+    await expect(title).toHaveText(initial ?? "");
+    await expect(slider.getByRole("link")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}

@@ -6,7 +6,7 @@ import { SecondHero } from "./sections/home/SecondHero.tsx";
 import { Statistics } from "./sections/shared/Statistics.tsx";
 import { CompanyValues } from "./sections/home/CompanyValues.tsx";
 import { CustomerSegments } from "./sections/home/CustomerSegments.tsx";
-import { FeaturedProjects } from "./sections/home/FeaturedProjects.tsx";
+import { FeaturedProjects } from "./sections/shared/FeaturedProjects.tsx";
 import { ProductCategories } from "./sections/home/ProductCategories.tsx";
 import { BrandCulture } from "./sections/home/BrandCulture.tsx";
 import { Team } from "./sections/home/Team.tsx";
@@ -18,6 +18,7 @@ export function Home({ locale, copy }: { locale: Locale; copy: HomeContent }) {
     return page ? pagePath(locale, page) : `/${locale}`;
   }
   const props = { copy, to };
+  const { action, ...projects } = copy.projects;
   return (
     <main className="home">
       <VideoHero {...props} />
@@ -25,7 +26,12 @@ export function Home({ locale, copy }: { locale: Locale; copy: HomeContent }) {
       <Statistics {...copy.statistics} />
       <CompanyValues {...props} />
       <CustomerSegments {...props} />
-      <FeaturedProjects key={locale} {...props} />
+      <FeaturedProjects
+        key={locale}
+        {...projects}
+        illustration={copy.illustration}
+        action={{ label: action, to: to("portfolio") }}
+      />
       <ProductCategories {...props} />
       <BrandCulture {...props} />
       <Team {...props} />

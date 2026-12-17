@@ -1,0 +1,10 @@
+@layer components {
+  /* Portfolio: the About overview text block, then the Home project module (home.css) */
+  .portfolio-page {
+    flex: 1;
+    padding-bottom: var(--module-gap);
+    overflow-wrap: break-word;
+  }
+
+  .portfolio-page .section { margin-top: var(--module-gap); }
+}

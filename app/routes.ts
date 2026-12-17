@@ -11,6 +11,8 @@ const companyModules: Record<CompanyPageId, string> = {
 const pageModules: Partial<Record<PageId, string>> = {
   services: "components/Services.tsx",
   contact: "components/Contact.tsx",
+  portfolio: "components/Portfolio.tsx",
+  products: "components/Products.tsx",
 };
 
 function pageRoute({ id, segment }: Page, file: string) {

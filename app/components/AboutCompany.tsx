@@ -1,6 +1,6 @@
 import { content, getStatisticsContent } from "../content/index.ts";
 import { usePage } from "../lib/usePage.ts";
-import { CompanyOverview } from "./sections/about/CompanyOverview.tsx";
+import { CompanyOverview } from "./sections/shared/CompanyOverview.tsx";
 import { Statistics } from "./sections/shared/Statistics.tsx";
 
 export default function AboutCompany() {

@@ -23,10 +23,7 @@ export function getHomeContent(locale: Locale) {
       ...copy.segments,
       items: customerSegments.map((segment) => ({ ...segment, ...copy.segments.items[segment.id] })),
     },
-    projects: {
-      ...copy.projects,
-      examples: featuredProjects.map((project) => ({ ...project, title: copy.projects.examples[project.id] })),
-    },
+    projects: { ...copy.projects, examples: getProjectExamples(locale) },
     categories: {
       ...copy.categories,
       items: productCategories.map((category) => ({ ...category, name: copy.categories.items[category.id] })),
@@ -35,6 +32,12 @@ export function getHomeContent(locale: Locale) {
 }
 
 export type HomeContent = ReturnType<typeof getHomeContent>;
+
+/** Sample projects in registry order, shared by Home and Portfolio. */
+function getProjectExamples(locale: Locale) {
+  const { examples } = homeCopy[locale].projects;
+  return featuredProjects.map((project) => ({ ...project, title: examples[project.id] }));
+}
 
 export function getStatisticsContent(locale: Locale) {
   const { title, items, pending } = homeCopy[locale].statistics;
@@ -114,3 +117,40 @@ export function getServicesContent(locale: Locale) {
 }
 
 export type ServicesContent = ReturnType<typeof getServicesContent>;
+
+/** Portfolio page: intro text, then the Home project module without its link to Portfolio. */
+export function getPortfolioContent(locale: Locale) {
+  const site = content[locale];
+  const home = homeCopy[locale];
+  const { title, text, location, note, previous, next } = home.projects;
+  return {
+    ...site.portfolioPage,
+    title: site.navigation.portfolio,
+    illustration: home.illustration,
+    projects: { title, text, location, note, previous, next, examples: getProjectExamples(locale) },
+  };
+}
+
+export type PortfolioContent = ReturnType<typeof getPortfolioContent>;
+
+/**
+ * Products page: categories in registry order with their Home names and photos,
+ * then the Instagram block (models live there, FR-05) and the closing WhatsApp CTA shared with Home.
+ */
+export function getProductsContent(locale: Locale) {
+  const site = content[locale];
+  const home = homeCopy[locale];
+  const { categories, ...copy } = site.productsPage;
+  return {
+    ...copy,
+    title: site.navigation.products,
+    categories: productCategories.map((category) => ({
+      ...category, ...categories[category.id], name: home.categories.items[category.id],
+    })),
+    instagramAccount: instagram,
+    illustration: home.illustration,
+    cta: home.contact,
+  };
+}
+
+export type ProductsContent = ReturnType<typeof getProductsContent>;

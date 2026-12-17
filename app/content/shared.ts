@@ -42,6 +42,8 @@ export type SiteCopy = {
   company: CompanyCopy;
   contactPage: ContactPageCopy;
   servicesPage: ServicesPageCopy;
+  portfolioPage: PortfolioPageCopy;
+  productsPage: ProductsPageCopy;
   menu: string;
   closeMenu: string;
   language: string;
@@ -88,7 +90,7 @@ export const customerSegments = [
  * Client materials the owner has approved. Switch a flag to true only after approval:
  * validate:content refuses to publish a page that still relies on unconfirmed material.
  */
-export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage", boolean> = {
+export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage" | "portfolioPage" | "productsPage", boolean> = {
   metrics: false, // Statistics figures (placeholderMetrics)
   team: false, // names, positions and portraits (teamMembers)
   homeContent: false, // Home texts, sample projects, categories and temporary illustrations
@@ -96,6 +98,8 @@ export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "abou
   cultureStories: false, // Culture texts and photos
   contactPage: false, // Contact page headings and the map pin position (office.mapQuery)
   servicesPage: false, // Services texts, workflow steps and photos (serviceSteps, serviceDirections)
+  portfolioPage: false, // Portfolio intro text; its project module shows the Home sample projects
+  productsPage: false, // Products texts and category photos; category names are shared with Home
 };
 
 // Services page, local prototype. Registry order controls display; the workflow arrows follow it.
@@ -189,5 +193,26 @@ export type ServicesPageCopy = {
   directionsTitle: string;
   directionsText: string;
   directions: Record<ServiceDirectionId, { eyebrow: string; title: string; text: string; action: string }>;
+  whatsappMessage: (pageUrl: string) => string;
+};
+
+export type PortfolioPageCopy = {
+  description: string;
+  overview: readonly string[];
+  /** Visible marker: the text and sample projects are a draft until the client confirms them. */
+  note: string;
+};
+
+/** Products page: categories only (REQUIREMENTS.md FR-05); individual models are shown on Instagram. */
+export type ProductsPageCopy = {
+  description: string;
+  lead: string;
+  /** Visible marker: texts and photos are a draft until the client confirms them. */
+  note: string;
+  /** Accessible name of the in-page category links. */
+  navLabel: string;
+  usesTitle: string;
+  categories: Record<CategoryId, { eyebrow: string; text: string; uses: readonly string[] }>;
+  instagram: { title: string; text: string; action: string };
   whatsappMessage: (pageUrl: string) => string;
 };

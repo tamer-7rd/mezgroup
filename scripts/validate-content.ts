@@ -45,7 +45,7 @@ for (const locale of locales) {
     }
   }
 
-  const { navigation, company, contactPage, servicesPage, ...labels } = content[locale];
+  const { navigation, company, contactPage, servicesPage, portfolioPage, productsPage, ...labels } = content[locale];
   for (const [key, value] of Object.entries(contactPage)) {
     const text = typeof value === "function" ? value("https://example.invalid/" + locale) : value;
     if (typeof text !== "string" || !text.trim()) throw new Error(`${locale}: empty Contact field ${key}`);
@@ -57,6 +57,19 @@ for (const locale of locales) {
     if (strings(text).some((entry) => typeof entry !== "string" || !entry.trim())) {
       throw new Error(`${locale}: empty Services field ${key}`);
     }
+  }
+  if (!portfolioPage.overview.length || strings(portfolioPage).some((entry) => typeof entry !== "string" || !entry.trim())) {
+    throw new Error(`${locale}: missing or empty Portfolio field`);
+  }
+  validateIds(`${locale}.productsPage.categories`, productCategories, productsPage.categories);
+  for (const [key, value] of Object.entries(productsPage)) {
+    const text = typeof value === "function" ? value("https://example.invalid/" + locale) : value;
+    if (strings(text).some((entry) => typeof entry !== "string" || !entry.trim())) {
+      throw new Error(`${locale}: empty Products field ${key}`);
+    }
+  }
+  if (Object.values(productsPage.categories).some((category) => !category.uses.length)) {
+    throw new Error(`${locale}: Products category without uses`);
   }
   validateIds(`${locale}.company.pages`, companyPages, company.pages);
   validateIds(`${locale}.members`, teamMembers, company.members);
@@ -127,10 +140,12 @@ const pageMaterials: Record<PageId, readonly Material[] | "no content yet"> = {
   about: ["aboutText", "metrics"],
   team: ["team"],
   culture: ["cultureStories"],
-  products: "no content yet",
+  // Category names, photos and the closing WhatsApp CTA reuse the Home material.
+  products: ["productsPage", "homeContent"],
   // The closing WhatsApp CTA reuses the Home texts.
   services: ["servicesPage", "homeContent"],
-  portfolio: "no content yet",
+  // The project module shows the Home sample projects.
+  portfolio: ["portfolioPage", "homeContent"],
   // The closing WhatsApp CTA reuses the Home texts.
   contact: ["contactPage", "homeContent"],
 };

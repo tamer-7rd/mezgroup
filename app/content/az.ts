@@ -95,6 +95,49 @@ export const az = {
     },
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının xidmətlər səhifəsindən yazıram (${pageUrl}). Xidmətləriniz haqqında məlumat almaq istərdim.`,
   },
+  portfolioPage: {
+    description: "MEZ Group portfeli: dövlət və özəl sektor tenderləri, şirkətlər və fərdi müştərilər üçün kreslo və mebel aksesuarlarının təchizatı üzrə layihələr.",
+    overview: [
+      "Portfelimizdə MEZ Group-un kreslo və mebel aksesuarları təchiz etdiyi layihələr toplanır. Burada dövlət və özəl sektor tenderləri üzrə təchizatla, şirkətlərin və fərdi müştərilərin sifarişləri ilə tanış ola bilərsiniz.",
+      "Hər layihə məkanın təyinatından başlayır. İş yerində kreslonun asanlıqla tənzimlənməsi, görüş otağında hamının masa ətrafında rahat yerləşməsi, zalda isə sıralar arasında sərbəst keçid önəm daşıyır.",
+    ],
+    note: "Bu mətn və layihə nümunələri ilkindir. Real layihələr, fotolar və təsvirlər müştəri təsdiqindən sonra əlavə olunacaq.",
+  },
+  productsPage: {
+    description: "MEZ Group məhsulları: ofis, rəhbər və erqonomik kreslolar, mebel aksesuarları. Modellərə Instagram səhifəmizdə baxın.",
+    lead: "Ofislər, rəhbər kabinetləri, görüş otaqları və ev üçün kreslolar, həmçinin mebel aksesuarları təklif edirik. Aşağıda məhsul kateqoriyalarımızla tanış ola, konkret modellərə isə Instagram səhifəmizdə baxa bilərsiniz.",
+    note: "Kateqoriyaların təsvirləri və fotolar ilkindir. Müştəri ilə razılaşdırıldıqdan sonra yenilənəcək.",
+    navLabel: "Məhsul kateqoriyaları",
+    usesTitle: "Harada istifadə olunur",
+    categories: {
+      office: {
+        eyebrow: "İş yerləri üçün",
+        text: "Gündəlik iş üçün kreslolar. Oturacağın hündürlüyü və söykənəcəyin vəziyyəti asanlıqla tənzimlənən modellər eyni iş yerindən növbə ilə istifadə edən əməkdaşlar üçün əlverişlidir. Ofisin ölçüsünə və iş yerlərinin sayına uyğun seçim edirik.",
+        uses: ["Açıq ofislər", "Fərdi kabinetlər", "Görüş otaqları"],
+      },
+      executive: {
+        eyebrow: "Rəhbər kabinetləri üçün",
+        text: "Rəhbər kabinetləri və qəbul otaqları üçün kreslolar. Uzun iş günü ərzində rahatlıq yaradır və kabinetin interyerini tamamlayır. Üzlüyün materialını və rəngini mövcud mebelə uyğun seçməyə kömək edirik.",
+        uses: ["Rəhbər kabinetləri", "Qəbul otaqları", "İclas otaqları"],
+      },
+      ergonomic: {
+        eyebrow: "Uzun iş günü üçün",
+        text: "Gün ərzində duruşumuz dəyişir: yazanda irəli əyilir, düşünəndə arxaya söykənirik. Erqonomik kreslolar beli və kürəyi bu dəyişikliklərə uyğun dəstəkləyir. Masanın hündürlüyünü və iş vərdişlərinizi nəzərə alaraq model seçirik.",
+        uses: ["Ofis iş yerləri", "Evdə iş otağı", "Kompüter arxasında uzunmüddətli iş"],
+      },
+      accessories: {
+        eyebrow: "Mebel üçün",
+        text: "Mebel aksesuarlarının təchizatı MEZ Group-un digər fəaliyyət istiqamətidir. Aksesuarları mebelin ölçülərinə və quruluşuna, otaqdakı materiallara və rənglərə uyğun seçirik.",
+        uses: ["Ofis mebeli", "Ev mebeli", "Layihə və tender sifarişləri"],
+      },
+    },
+    instagram: {
+      title: "Modellərə Instagram-da baxın",
+      text: "Saytda məhsul kateqoriyalarını təqdim edirik. Konkret modellərin, rənglərin və yeni məhsulların fotolarını Instagram səhifəmizdə paylaşırıq. Bəyəndiyiniz modeli seçin və WhatsApp vasitəsilə bizə yazın.",
+      action: "Instagram-da baxın",
+    },
+    whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının məhsullar səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
+  },
   menu: "Menyu",
   closeMenu: "Menyunu bağla",
   language: "Dil seçimi",
