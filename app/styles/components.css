@@ -247,10 +247,12 @@
 
   .tag {
     display: inline-block;
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--ink);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
+  }
+
+  @media (min-width: 48rem) {
+    .tag { font-size: 0.8125rem; }
   }
 
   .note {
@@ -379,7 +381,7 @@
   }
 
   .team-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .team-name { margin-top: 0.4rem; font-size: 1rem; font-weight: 600; }
+  .team-name { margin-top: 0.4rem; font-size: 1.125rem; font-weight: 600; }
 
   @media (min-width: 48rem) {
     .stats-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
