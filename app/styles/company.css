@@ -75,6 +75,8 @@
   }
 
   @media (min-width: 48rem) {
+    /* Let each story follow its own image ratio so landscape photos (4:3) are not cropped vertically on tablets */
+    .culture-story { min-height: 0; }
     /* Owner-set ratio, but never taller than the visible window below the header */
     .culture-frame { max-height: var(--screen); }
     .culture-story:nth-child(even) > .photo { order: 2; }

@@ -41,6 +41,8 @@
   }
 
   .rotator img[data-active="true"] { opacity: 1; }
+  /* Portrait crops (art direction) leave the stacked images positioned by the figure */
+  .rotator picture { display: contents; }
 
   .rotator-bars {
     position: absolute;
@@ -107,6 +109,19 @@
     content: "";
   }
 
+  /* The video sits on its first-frame poster and fades in once it actually plays */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+  }
+
+  .hero-video[data-ready="true"] { opacity: 1; }
+
   .hero > .photo::after { background: linear-gradient(180deg, rgb(18 16 14 / 0.2), rgb(18 16 14 / 0.5)); }
   .showcase > .photo::after { background: rgb(18 16 14 / 0.42); }
 
@@ -141,16 +156,28 @@
 
   .hero-action { margin-top: 0.75rem; }
 
-  .hero-scroll {
+  .hero-control {
     position: absolute;
-    right: clamp(0.75rem, 2vw, 1.75rem);
     bottom: clamp(0.75rem, 2vw, 1.75rem);
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    transition: transform 0.25s var(--ease);
+    transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
   }
+
+  .hero-scroll { right: clamp(0.75rem, 2vw, 1.75rem); }
+
+  /* Pause/play for the looping video (WCAG 2.2.2), mirrored opposite the scroll arrow */
+  .hero-toggle {
+    left: clamp(0.75rem, 2vw, 1.75rem);
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .hero-toggle:hover { opacity: 1; }
+  .hero-toggle svg { width: 1rem; height: 1rem; }
 
   .hero-scroll:hover { transform: translateY(0.25rem); }
 

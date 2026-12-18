@@ -12,6 +12,9 @@ export type HomeCopy = {
   /** PLACEHOLDER until the client sends its slogan (brief Q19 lists one, but not its text). */
   tagline: string;
   scrollDown: string;
+  /** Accessible names of the hero video toggle. */
+  videoPause: string;
+  videoPlay: string;
   heroAction: string;
   direction: Story & { action: string };
   statistics: { title: string; items: Record<MetricId, string>; note: string };
@@ -37,6 +40,8 @@ export const homeCopy = {
     slideLabel: "Şəkil {current} / {total}",
     tagline: "Dövlət qurumları, təşkilatlar və fərdi müştərilər üçün mebel, inventar və avadanlıq təchizatı",
     scrollDown: "Növbəti bölməyə keçin",
+    videoPause: "Videonu dayandırın",
+    videoPlay: "Videonu oynadın",
     heroAction: "Haqqımızda daha ətraflı",
     direction: {
       eyebrow: "Əsas fəaliyyət istiqamətimiz",
@@ -169,6 +174,8 @@ export const homeCopy = {
     slideLabel: "Изображение {current} из {total}",
     tagline: "Поставка мебели, инвентаря и оборудования для государственных учреждений, организаций и частных клиентов",
     scrollDown: "Перейти к следующему разделу",
+    videoPause: "Остановить видео",
+    videoPlay: "Воспроизвести видео",
     heroAction: "Подробнее о нас",
     direction: {
       eyebrow: "Основное направление",
@@ -301,6 +308,8 @@ export const homeCopy = {
     slideLabel: "Image {current} of {total}",
     tagline: "Furniture, supplies and equipment for public institutions, organisations and private clients",
     scrollDown: "Go to the next section",
+    videoPause: "Pause video",
+    videoPlay: "Play video",
     heroAction: "Read more about us",
     direction: {
       eyebrow: "Our core focus",

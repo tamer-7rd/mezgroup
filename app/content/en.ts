@@ -16,7 +16,7 @@ export const en = {
     pages: {
       about: { title: "About Company", description: "Founded in 2023, MEZ Group supplies furniture, supplies and equipment to public institutions and organisations." },
       team: { title: "Our Team", description: "Meet the members of the MEZ Group team and learn about their roles." },
-      culture: { title: "MEZ Group Culture", description: "Four stories about space, detail, conversation and comfort — the values behind MEZ Group." },
+      culture: { title: "MEZ Group Culture", description: "Four stories about space, detail, conversation and team — the values behind MEZ Group." },
     },
     overview: [
       "MEZ GROUP LLC was founded in 2023. The company takes part in procurement procedures run by public bodies of the Republic of Azerbaijan, public legal entities and other organisations. We have experience supplying furniture, supplies and equipment for a range of purposes.",
@@ -46,9 +46,9 @@ export const en = {
         title: "Room for conversation", alt: "Chairs along a conference table",
         description: "It’s easier to join a conversation when everyone at the table can see one another. Sometimes all it takes is a slight turn of a chair.",
       },
-      comfort: {
-        title: "Everyday comfort", alt: "Armchair by a living room window",
-        description: "We lean forward to jot down a note and sit back to think. Each change of posture shifts where we feel the support of the backrest.",
+      team: {
+        title: "People behind every project", alt: "The MEZ Group team standing together",
+        description: "Behind every project are people who understand one another and share responsibility for the result. From selection to handover, we work as one team.",
       },
     },
   },

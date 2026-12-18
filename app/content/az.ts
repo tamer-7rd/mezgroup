@@ -16,7 +16,7 @@ export const az = {
     pages: {
       about: { title: "Şirkət haqqında", description: "2023-cü ildə təsis edilmiş MEZ Group dövlət qurumları və təşkilatlar üçün mebel, inventar və avadanlıq təchizatını həyata keçirir." },
       team: { title: "Komandamız", description: "MEZ Group komandasının üzvləri və vəzifələri." },
-      culture: { title: "MEZ Group Mədəniyyəti", description: "Məkan, detallar, ünsiyyət və rahatlıq haqqında dörd hekayə — MEZ Group-un dəyərləri." },
+      culture: { title: "MEZ Group Mədəniyyəti", description: "Məkan, detallar, ünsiyyət və komanda haqqında dörd hekayə — MEZ Group-un dəyərləri." },
     },
     overview: [
       "“MEZ GROUP” MMC 2023-cü ildə təsis edilmişdir. Şirkət Azərbaycan Respublikasının dövlət qurumları, publik hüquqi şəxslər və digər təşkilatlar tərəfindən keçirilən satınalma prosedurlarında iştirak edir; mebel, inventar və müxtəlif təyinatlı avadanlıqların təchizatı sahəsində təcrübəmiz var.",
@@ -46,9 +46,9 @@ export const az = {
         title: "Söhbət üçün yer", alt: "İclas masası boyunca düzülmüş kreslolar",
         description: "Masa arxasında oturanlar bir-birini rahat görəndə söhbətə qoşulmaq asanlaşır. Bəzən bunun üçün kreslonu bir qədər çevirmək kifayətdir.",
       },
-      comfort: {
-        title: "Gündəlik rahatlıq", alt: "Qonaq otağında pəncərə önündə kreslo",
-        description: "Yazı yazanda irəli əyilir, düşünəndə arxaya söykənirik. Gün ərzində duruşumuz dəyişdikcə kreslonun verdiyi dəstəyi də fərqli hiss edirik.",
+      team: {
+        title: "Birlikdə çalışan komanda", alt: "MEZ Group komandası birgə fotoda",
+        description: "Hər layihənin arxasında bir-birini anlayan və işini paylaşan insanlar dayanır. Seçimdən quraşdırmaya qədər nəticəni məhz bu birlik formalaşdırır.",
       },
     },
   },

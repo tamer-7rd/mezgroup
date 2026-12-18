@@ -2,6 +2,9 @@
 export const images = {
   heroBoardroom: { path: "/images/hero/boardroom", width: 2560, height: 1440, widths: [640, 960, 1280, 1920, 2560] },
   heroMobile: { path: "/images/hero/mobile", width: 1280, height: 2276, widths: [640, 960, 1280] },
+  heroPosterDesktop: { path: "/images/hero/poster-desktop", width: 1920, height: 1080, widths: [640, 960, 1280, 1920] },
+  heroPosterTablet: { path: "/images/hero/poster-tablet", width: 1920, height: 2400, widths: [640, 960, 1280, 1920] },
+  heroPosterMobile: { path: "/images/hero/poster-mobile", width: 1920, height: 3413, widths: [640, 960, 1280, 1920] },
   secondHeroMeeting: { path: "/images/second-hero/meeting", width: 2560, height: 1440, widths: [640, 960, 1280, 1920, 2560] },
   secondHeroMobile: { path: "/images/second-hero/mobile", width: 1280, height: 2276, widths: [640, 960, 1280] },
   valuesQuality: { path: "/images/values/quality", width: 1920, height: 2400, widths: [640, 960, 1280, 1920] },
@@ -55,7 +58,7 @@ export const images = {
   cultureSpaces: { path: "/images/culture/spaces", width: 1280, height: 1707, widths: [640, 960, 1280] },
   cultureDetail: { path: "/images/culture/detail", width: 1280, height: 1280, widths: [640, 960, 1280] },
   cultureConversation: { path: "/images/culture/conversation", width: 1280, height: 1707, widths: [640, 960, 1280] },
-  cultureComfort: { path: "/images/culture/comfort", width: 1280, height: 1707, widths: [640, 960, 1280] },
+  cultureTeam: { path: "/images/culture/team", width: 1920, height: 1440, widths: [640, 960, 1280, 1920] },
   teamZaur: { path: "/images/team/zaur", width: 664, height: 830, widths: [640, 664] },
   teamNizami: { path: "/images/team/nizami", width: 752, height: 940, widths: [640, 752] },
   teamXeqani: { path: "/images/team/xeqani", width: 756, height: 945, widths: [640, 756] },

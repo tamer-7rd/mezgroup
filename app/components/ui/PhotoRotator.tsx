@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { imageProps, type ResponsiveImage } from "../../lib/imageSources.ts";
+import { imageProps, imageSources, type ResponsiveImage } from "../../lib/imageSources.ts";
 import { cn } from "../../lib/cn.ts";
 
 /**
  * Cross-fading photo set with bar indicators (after Nowy Styl's rotators).
  * Advances only while on screen and pauses while keyboard focus is inside.
+ * `mobile` (same order as `images`) swaps in portrait crops on phones held upright, as in Photo.
  */
-export function PhotoRotator({ images, indicatorLabel, interval = 3000, sizes = "(max-width: 767px) 100vw, 50vw", className }: {
+export function PhotoRotator({ images, mobile, mobileSizes = "100vw", indicatorLabel, interval = 3000, sizes = "(max-width: 767px) 100vw, 50vw", className }: {
   images: readonly ResponsiveImage[];
+  mobile?: readonly ResponsiveImage[];
+  mobileSizes?: string;
   indicatorLabel: (current: number, total: number) => string;
   interval?: number;
   sizes?: string;
@@ -61,16 +64,31 @@ export function PhotoRotator({ images, indicatorLabel, interval = 3000, sizes = 
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
-      {images.map((src, index) => (
-        <img
-          key={src.path}
-          {...imageProps(src)}
-          sizes={sizes}
-          alt=""
-          loading="lazy"
-          data-active={index === active}
-        />
-      ))}
+      {images.map((src, index) => {
+        const image = (
+          <img
+            key={src.path}
+            {...imageProps(src)}
+            sizes={sizes}
+            alt=""
+            loading="lazy"
+            data-active={index === active}
+          />
+        );
+        const portrait = mobile?.[index];
+        return portrait ? (
+          <picture key={src.path}>
+            <source
+              media="(max-width: 47.99rem) and (orientation: portrait)"
+              srcSet={imageSources(portrait)}
+              sizes={mobileSizes}
+              width={portrait.width}
+              height={portrait.height}
+            />
+            {image}
+          </picture>
+        ) : image;
+      })}
       <div className="rotator-bars">
         {images.map((src, index) => (
           <button

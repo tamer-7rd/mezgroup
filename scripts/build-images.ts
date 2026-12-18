@@ -36,6 +36,10 @@ function build(name: string, source: string, crop?: Crop) {
 
 build("hero/boardroom", "01_Hero/AI_Hero_boardroom.jpg");
 build("hero/mobile", "01_Hero/Vertical/AI_Hero_boardroom_mobile_01.jpg");
+// First frames from `pnpm videos`: posters for the three hero video variants.
+for (const variant of ["desktop", "tablet", "mobile"]) {
+  build("hero/poster-" + variant, `Videos/posters/${variant}.png`);
+}
 build("second-hero/meeting", "02_SecondHero/AI_SecondHero_meeting.jpg");
 build("second-hero/mobile", "02_SecondHero/Vertical/AI_SecondHero_meeting_mobile_01.jpg");
 for (const value of ["quality", "reliability", "service"]) {
@@ -77,7 +81,7 @@ build("brand/wood-leather", "08_BrandCulture/BrandCulture_wood_leather.jpg");
 build("culture/spaces", "01_Hero/AI_Hero_lobby.jpg", [1110, 0, 1620, 2160]);
 build("culture/detail", "08_BrandCulture/BrandCulture_leather_seam.jpg", [300, 0, 1800, 1800]);
 build("culture/conversation", "01_Hero/AI_Hero_conference.jpg", [1110, 0, 1620, 2160]);
-build("culture/comfort", "05_Segments/B2C/AI_B2C_LivingRoom.jpg", [0, 0, 1350, 1800]);
+build("culture/team", "08_BrandCulture/MEZ_Culture_Team_Group.jpg");
 
 // Match the actual filenames, including decomposed accents and the space before .PNG.
 function portrait(name: string, crop: Crop) {

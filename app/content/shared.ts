@@ -68,10 +68,15 @@ export type SiteCopy = {
 
 // Display order and links to the generated image registry.
 export const homeMedia = {
-  hero: images.heroBoardroom,
-  heroMobile: images.heroMobile,
-  secondHero: images.secondHeroMeeting,
-  secondHeroMobile: images.secondHeroMobile,
+  // Built by pnpm videos; each poster is the first frame of its variant.
+  heroVideo: {
+    mobile: { video: "/videos/hero-mobile.mp4", poster: images.heroPosterMobile },
+    tablet: { video: "/videos/hero-tablet.mp4", poster: images.heroPosterTablet },
+    desktop: { video: "/videos/hero-desktop.mp4", poster: images.heroPosterDesktop },
+  },
+  // Cross-fade in SecondHero; the mobile list holds the portrait crops in the same order.
+  secondHero: [images.secondHeroMeeting, images.heroBoardroom],
+  secondHeroMobile: [images.secondHeroMobile, images.heroMobile],
   values: [images.valuesQuality, images.valuesReliability, images.valuesService],
   brand: images.brandWoodLeather,
 } as const;
@@ -169,7 +174,7 @@ export const cultureStories = [
   { id: "spaces", image: images.cultureSpaces, ratio: "3 / 4" },
   { id: "detail", image: images.cultureDetail, ratio: "1 / 1" },
   { id: "conversation", image: images.cultureConversation, ratio: "3 / 4" },
-  { id: "comfort", image: images.cultureComfort, ratio: "3 / 4" },
+  { id: "team", image: images.cultureTeam, ratio: "4 / 3" },
 ] as const;
 
 export type MemberId = (typeof teamMembers)[number]["id"];

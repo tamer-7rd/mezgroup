@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "react-router dev",
     "images": "node scripts/build-images.ts",
+    "videos": "node scripts/build-videos.ts",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "eslint app scripts tests *.ts eslint.config.js",

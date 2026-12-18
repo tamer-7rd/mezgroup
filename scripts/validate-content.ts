@@ -5,7 +5,7 @@ import { homeCopy } from "../app/content/home.ts";
 import { images } from "../app/content/images.ts";
 import { content } from "../app/content/index.ts";
 import {
-  teamMembers, cultureStories, customerSegments, featuredProjects, companyMetrics, productCategories,
+  teamMembers, cultureStories, customerSegments, featuredProjects, companyMetrics, homeMedia, productCategories,
   serviceDirections, serviceSteps, confirmedContent,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
@@ -113,12 +113,12 @@ for (const { level, order, photo } of teamMembers) {
   if (!photo || photo.width * 5 !== photo.height * 4) throw new Error(`Invalid portrait: ${slot}`);
 }
 
-function validateImage(path: string) {
+function validateMedia(path: string) {
   const file = path?.startsWith("/") && !path.includes("..")
     ? statSync(`public${path}`, { throwIfNoEntry: false })
     : undefined;
   if (!file?.isFile() || !file.size) {
-    throw new Error(`Missing or invalid local image: ${path}`);
+    throw new Error(`Missing or invalid local media: ${path}`);
   }
 }
 
@@ -132,9 +132,10 @@ for (const image of Object.values(images)) {
   }
   for (const source of imageSources(image).split(", ")) {
     const [path] = source.split(" ");
-    validateImage(path ?? "");
+    validateMedia(path ?? "");
   }
 }
+for (const { video } of Object.values(homeMedia.heroVideo)) validateMedia(video);
 
 // Release gate: a published page may only use material the owner has confirmed.
 type Material = keyof typeof confirmedContent;
