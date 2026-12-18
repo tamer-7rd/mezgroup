@@ -17,8 +17,8 @@ type Props = {
   examples: readonly ProjectExample[];
   /** Caption on the photo. */
   illustration: string;
-  /** Button under the project passport: Home links to Portfolio, Portfolio itself has none. */
-  action?: { label: string; to: string };
+  /** Button under the project passport: Home links to Portfolio, Portfolio to its tenders on etender.gov.az (external). */
+  action?: { label: string; to: string; external?: boolean };
   /** Auto-advance period in ms. */
   interval?: number;
 };
@@ -98,7 +98,9 @@ export function FeaturedProjects({ title, text, location, note, previous, next, 
             <h3 key={current.id} className="title-section project-title">{current.title}</h3>
           </div>
           <p>{note}</p>
-          {action && <Link className="btn" to={action.to}>{action.label}</Link>}
+          {action && (action.external
+            ? <a className="btn" href={action.to} target="_blank" rel="noopener noreferrer">{action.label}</a>
+            : <Link className="btn" to={action.to}>{action.label}</Link>)}
         </div>
       </div>
     </section>

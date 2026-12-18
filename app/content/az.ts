@@ -103,6 +103,7 @@ export const az = {
       "Hər layihə məkanın təyinatından başlayır. İş yerində kreslonun asanlıqla tənzimlənməsi, görüş otağında hamının masa ətrafında rahat yerləşməsi, zalda isə sıralar arasında sərbəst keçid önəm daşıyır.",
     ],
     note: "Bu mətn və layihə nümunələri ilkindir. Real layihələr, fotolar və təsvirlər müştəri təsdiqindən sonra əlavə olunacaq.",
+    tendersAction: "Bütün tenderlər · etender.gov.az",
   },
   productsPage: {
     description: "MEZ Group məhsulları: ofis, rəhbər və erqonomik kreslolar, mebel aksesuarları. Modellərə Instagram səhifəmizdə baxın.",

@@ -28,3 +28,6 @@ dist/
 # Testing
 playwright-report/
 test-results/
+
+# Source photos (originals stay local; optimized copies live in public/images)
+/MEZ_Photos/

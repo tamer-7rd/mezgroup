@@ -103,6 +103,7 @@ export const en = {
       "Every project starts with the purpose of the space. At a workstation, the chair should be easy to adjust; in a meeting room, everyone should fit comfortably around the table; in a hall, there should be room to pass between the rows.",
     ],
     note: "This text and the sample projects are preliminary. Real projects, photos and descriptions will be added once the client confirms them.",
+    tendersAction: "All tenders · etender.gov.az",
   },
   productsPage: {
     description: "MEZ Group products: office, executive and ergonomic chairs and furniture accessories. See the models on our Instagram.",

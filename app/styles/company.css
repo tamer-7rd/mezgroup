@@ -51,14 +51,14 @@
     justify-items: center;
     gap: 1rem;
     max-width: 40rem;
-    margin: 1rem auto 0;
+    margin: clamp(1rem, 2.5vw, 1.75rem) auto 0;
     text-align: center;
   }
   .company-overview .draft { order: 1; text-align: start; font-size: 0.875rem; }
 
   .company-team { text-align: center; padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: var(--module-gap); }
   .company-team .note { margin-top: 1rem; }
-  .team-hierarchy { display: grid; gap: 2.5rem; margin-top: var(--module-gap); }
+  .team-hierarchy { display: grid; gap: 2.5rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); }
   .team-level {
     display: flex;
     flex-wrap: wrap;

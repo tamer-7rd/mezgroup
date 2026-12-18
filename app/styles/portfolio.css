@@ -8,10 +8,11 @@
   }
 
   .portfolio-page .company-overview { padding-bottom: 0; border-bottom: 0; }
+  .portfolio-page .company-overview div { margin-top: 1rem; }
   .portfolio-page .section { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
 }
 
 @layer components {
   /* Portfolio only: the projects intro sits at the same short gap as the rest of this page (Home keeps --module-gap) */
-  .portfolio-page #featured-projects .section-intro { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+  .portfolio-page #featured-projects .section-intro { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
 }
