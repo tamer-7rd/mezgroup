@@ -6,7 +6,7 @@ import { images } from "../app/content/images.ts";
 import { content } from "../app/content/index.ts";
 import {
   teamMembers, cultureStories, customerSegments, featuredProjects, companyMetrics, homeMedia, productCategories,
-  serviceDirections, serviceSteps, confirmedContent,
+  serviceDirections, serviceSteps, confirmedContent, aboutDirections, supplySteps, aboutClients,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
 
@@ -75,6 +75,9 @@ for (const locale of locales) {
   validateIds(`${locale}.company.pages`, companyPages, company.pages);
   validateIds(`${locale}.members`, teamMembers, company.members);
   validateIds(`${locale}.stories`, cultureStories, company.stories);
+  validateIds(`${locale}.about.directions`, aboutDirections, company.about.directions);
+  validateIds(`${locale}.about.steps`, supplySteps, company.about.steps);
+  validateIds(`${locale}.about.clients`, aboutClients, company.about.clients);
   const required = [
     company.label, company.eyebrow,
     ...companyPages.map(({ id }) => [company.pages[id].title, company.pages[id].description]),
@@ -87,9 +90,9 @@ for (const locale of locales) {
       const story = company.stories[id];
       return [story.title, story.description, story.alt];
     }),
-    company.overview, company.members,
+    company.about, company.members,
   ];
-  if (!company.overview.length || strings(required).some((entry) => typeof entry !== "string" || !entry.trim())) {
+  if (strings(required).some((entry) => typeof entry !== "string" || !entry.trim())) {
     throw new Error(`${locale}: missing or empty company field`);
   }
   if (Object.keys(navigation).length !== ids.size) {

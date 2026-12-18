@@ -4,6 +4,7 @@ import { en } from "./en.ts";
 import { ru } from "./ru.ts";
 import { homeCopy } from "./home.ts";
 import {
+  aboutClients, aboutDirections, aboutMedia, supplySteps,
   cultureStories, teamMembers, type MemberCopy, type MemberId,
   customerSegments, featuredProjects, homeMedia, instagram,
   companyMetrics, productCategories, serviceDirections, serviceSteps, type SiteCopy,
@@ -48,6 +49,26 @@ export function getStatisticsContent(locale: Locale) {
 }
 
 export type StatisticsContent = ReturnType<typeof getStatisticsContent>;
+
+/**
+ * About Company: lead and cover photo, the Statistics shared with Home, supply lines, stages of
+ * supply with the warehouse note, and customer groups, all in registry order.
+ */
+export function getAboutContent(locale: Locale) {
+  const { pages, about } = content[locale].company;
+  const { directions, steps, clients, ...copy } = about;
+  return {
+    ...copy,
+    ...pages.about,
+    cover: aboutMedia.cover,
+    statistics: getStatisticsContent(locale),
+    directions: aboutDirections.map((direction) => ({ ...direction, ...directions[direction.id] })),
+    steps: supplySteps.map((step) => ({ ...step, title: steps[step.id] })),
+    clients: aboutClients.map((client) => ({ ...client, name: clients[client.id] })),
+  };
+}
+
+export type AboutContent = ReturnType<typeof getAboutContent>;
 
 export function getTeamLevels(locale: Locale) {
   const { members } = content[locale].company;

@@ -55,6 +55,56 @@
     text-align: center;
   }
 
+  /* About Company: lead, wide cover photo, Statistics, then modules at the usual rhythm */
+  .about-company { padding-bottom: var(--module-gap); }
+  .about-company .section { margin-top: var(--module-gap); }
+  .about-company .company-overview { padding-bottom: 0; border-bottom: 0; }
+  .about-company .company-overview div { max-width: 46rem; }
+
+  /* .photo resets the margins of .site-width: centre the frame again */
+  .about-cover { margin: clamp(1.75rem, 3.5vw, 3rem) auto 0; aspect-ratio: 16 / 9; }
+  .about-company .stats { border-bottom: 1px solid var(--line); }
+
+  .about-icon { display: block; width: 3rem; aspect-ratio: 1; }
+  .about-icon svg { display: block; width: 100%; height: 100%; }
+
+  .about-directions { display: grid; gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .about-directions li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    background: var(--panel);
+  }
+  .about-directions li .about-icon { margin-bottom: 0.5rem; }
+  .about-directions p { font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
+
+  /* Customers: a ruled list in columns, an accent mark before each group */
+  .about-clients {
+    display: grid;
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+  .about-clients li {
+    display: flex;
+    gap: 0.75rem;
+    padding-block: 1rem 1.15rem;
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .about-clients li::before {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-top: 0.5em;
+    flex: none;
+    background: var(--accent);
+    content: "";
+  }
+
+  .about-action { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); text-align: center; }
+
   .company-team { text-align: center; padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: var(--module-gap); }
   .team-hierarchy { display: grid; gap: 2.5rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); }
   .team-level {
@@ -76,6 +126,13 @@
 
   @media (min-width: 36rem) {
     .team-level li { width: min(28%, 16rem); }
+    .about-directions, .about-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 64rem) {
+    .about-directions, .about-clients { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* The boardroom frame is symmetric: a wider crop keeps the table and chairs in view */
+    .about-cover { aspect-ratio: 21 / 9; }
   }
 
   @media (min-width: 48rem) {

@@ -1,10 +1,21 @@
 import { pagePath, pages } from "../config/pages.ts";
 import { getServicesContent } from "../content/index.ts";
 import { usePage } from "../lib/usePage.ts";
+import type { ComponentType } from "react";
+import type { ServiceStepId } from "../content/shared.ts";
+import { AgreementIcon, RequestIcon, RequirementsIcon, SelectionIcon, SupplyIcon } from "./icons.tsx";
 import { slideLabel } from "./sections/home/shared.ts";
-import { ServiceWorkflow } from "./sections/services/ServiceWorkflow.tsx";
 import { ContactCTA } from "./sections/shared/ContactCTA.tsx";
 import { StorySplits } from "./sections/shared/StorySplits.tsx";
+import { Workflow } from "./sections/shared/Workflow.tsx";
+
+const stepIcons: Record<ServiceStepId, ComponentType> = {
+  request: RequestIcon,
+  needs: RequirementsIcon,
+  selection: SelectionIcon,
+  agreement: AgreementIcon,
+  supply: SupplyIcon,
+};
 
 export default function Services() {
   const { locale, page } = usePage();
@@ -23,7 +34,11 @@ export default function Services() {
           <h1 className="title-section">{copy.title}</h1>
           <p>{copy.lead}</p>
         </header>
-        <ServiceWorkflow title={copy.workflowTitle} steps={copy.steps} />
+        <Workflow
+          titleId="workflow-title"
+          title={copy.workflowTitle}
+          steps={copy.steps.map((step) => ({ ...step, icon: stepIcons[step.id] }))}
+        />
         {/* Same module as Home "Hər məkan üçün doğru həll" */}
         <StorySplits
           id="service-directions"

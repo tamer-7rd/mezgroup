@@ -115,3 +115,99 @@ export function SupplyIcon() {
     </svg>
   );
 }
+
+/* About Company — supply lines and stages of supply, same line pictograms as the Services workflow */
+export function OfficeFurnitureIcon() {
+  return (
+    <svg {...pictogram}>
+      <rect x="15" y="6" width="18" height="12" rx="1.5" />
+      <path d="M24 18v4M4 22h40M7 22v20M41 22v20M27 22v14h14M27 29h14" />
+    </svg>
+  );
+}
+
+export function DurableGoodsIcon() {
+  return (
+    <svg {...pictogram}>
+      <rect x="11" y="5" width="26" height="36" rx="1.5" />
+      <path d="M11 17h26M11 29h26M21 11h6M21 23h6M21 35h6M14 41v3M34 41v3" />
+    </svg>
+  );
+}
+
+export function InstitutionIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M5 17L24 6l19 11zM7 42h34M5 46h38M11 21v17M19 21v17M29 21v17M37 21v17M9 38h30M9 21h30" />
+    </svg>
+  );
+}
+
+export function OfficeEquipmentIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M14 16V6h20v10M14 35H9a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-5" />
+      <rect x="14" y="28" width="20" height="15" rx="1" />
+      <path d="M18 33h12M18 38h8M35 22h2" />
+    </svg>
+  );
+}
+
+export function PurchasingIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M4 7h6l5 23h23l5-16H12" />
+      <circle cx="18" cy="38" r="3" />
+      <circle cx="35" cy="38" r="3" />
+      <path d="M20 22h16" />
+    </svg>
+  );
+}
+
+export function TransportIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M4 11h25v22H4zM29 18h8l7 8v7H29M33 18v8h11" />
+      <circle cx="12" cy="37.5" r="4" />
+      <circle cx="36" cy="37.5" r="4" />
+    </svg>
+  );
+}
+
+export function WarehouseIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M4 18L24 7l20 11v25H4z" />
+      <path d="M12 43V25h24v18M12 31h24M12 37h24" />
+    </svg>
+  );
+}
+
+export function AssemblyIcon() {
+  return (
+    <svg {...pictogram}>
+      <rect x="6" y="26" width="17" height="16" rx="1" />
+      <rect x="25" y="26" width="17" height="16" rx="1" />
+      <rect x="15.5" y="8" width="17" height="16" rx="1" />
+      <path d="M12 26v6h5v-6M31 26v6h5v-6M21.5 8v6h5V8" />
+    </svg>
+  );
+}
+
+export function DeliveryIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M24 44S10 31.5 10 19a14 14 0 0 1 28 0c0 12.5-14 25-14 25z" />
+      <path d="M17 16l7-4 7 4v8l-7 4-7-4zM17 16l7 4 7-4M24 20v8" />
+    </svg>
+  );
+}
+
+export function InstallationIcon() {
+  return (
+    <svg {...pictogram}>
+      <path d="M33 5a10 10 0 0 0-9.4 13.4L6.5 35.5a4 4 0 0 0 5.7 5.7l17.1-17.1A10 10 0 0 0 42.6 13l-6 6-6-1-1-6 6-6A10 10 0 0 0 33 5z" />
+      <circle cx="9.3" cy="38.4" r="0.8" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

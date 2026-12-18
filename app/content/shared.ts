@@ -144,6 +144,38 @@ export const serviceDirections = [
   { id: "accessories", link: "products", images: [images.servicesBlinds, images.servicesEquipment, images.servicesLaboratory] },
 ] as const satisfies readonly { id: string; link: PageId; images: readonly ResponsiveImage[] }[];
 
+// About Company, local prototype. The blocks split the company overview text (reference letters):
+// main supply lines, the stages of supply with the Baku warehouse, and the customer groups.
+export const aboutMedia = { cover: images.heroBoardroom } as const;
+export const aboutDirections = [
+  { id: "officeFurniture" },
+  { id: "durableGoods" },
+  { id: "institutions" },
+  { id: "equipment" },
+] as const;
+export const supplySteps = [
+  { id: "purchasing" },
+  { id: "transport" },
+  { id: "warehousing" },
+  { id: "assembly" },
+  { id: "delivery" },
+  { id: "installation" },
+] as const;
+export const aboutClients = [
+  { id: "ministries" },
+  { id: "accounts" },
+  { id: "appealCourt" },
+  { id: "medicalUniversity" },
+  { id: "academy" },
+  { id: "districts" },
+  { id: "hospitals" },
+  { id: "vocational" },
+] as const;
+
+export type AboutDirectionId = (typeof aboutDirections)[number]["id"];
+export type SupplyStepId = (typeof supplySteps)[number]["id"];
+export type AboutClientId = (typeof aboutClients)[number]["id"];
+
 export type ServiceStepId = (typeof serviceSteps)[number]["id"];
 export type ServiceDirectionId = (typeof serviceDirections)[number]["id"];
 
@@ -192,10 +224,28 @@ export type StoryCopy = { title: string; description: string; alt: string };
 export type CompanyCopy = {
   label: string;
   pages: Record<CompanyPageId, { title: string; description: string }>;
-  overview: readonly string[];
+  about: AboutCopy;
   members: Record<MemberId, MemberCopy>;
   eyebrow: string;
   stories: Record<StoryId, StoryCopy>;
+};
+
+/** About Company: lead under the H1, then supply lines, stages of supply and customer groups. */
+export type AboutCopy = {
+  lead: string;
+  directionsTitle: string;
+  directions: Record<AboutDirectionId, { title: string; text: string }>;
+  /** Link under the supply lines to the Products page. */
+  directionsAction: string;
+  supplyTitle: string;
+  supplyText: string;
+  steps: Record<SupplyStepId, string>;
+  warehouse: { title: string; text: string };
+  clientsTitle: string;
+  clientsText: string;
+  clients: Record<AboutClientId, string>;
+  /** Link under the customers to the Portfolio page. */
+  clientsAction: string;
 };
 
 export type ContactPageCopy = {

@@ -85,8 +85,7 @@ mezgroup/
 │   │   ├── layout/               # Header, BurgerMenu, Footer, AboutLayout, CompanyNavigation
 │   │   ├── ui/                   # reusable primitives
 │   │   └── sections/
-│   │       ├── shared/Statistics.tsx
-│   │       ├── about/CompanyOverview.tsx
+│   │       ├── shared/              # Statistics, CompanyOverview, Workflow, StorySplits, FeaturedProjects, ContactCTA
 │   │       ├── team/TeamHierarchy.tsx
 │   │       ├── culture/CultureStory.tsx
 │   │       └── home/
@@ -158,7 +157,7 @@ mezgroup/
 
 Два layout-маршрута без сегмента сохраняют плоские URL. SiteLayout проверяет язык и конечный ID, рендерит Header, Outlet и Footer. AboutLayout сохраняет CompanyNavigation и передаёт контекст страницы через Outlet. Конечные модули определяют H1 и метаданные. Смена контента следует за URL, включая прямой вход, историю и выбор языка.
 
-Общие данные команды и историй связываются с переводами по ID. Уровни строятся по `level` и `order`, пропорции десктопных изображений Culture задаёт `ratio`. Home и About получают единый набор показателей через `getStatisticsContent`. Общая Statistics использует CountUp и собственный контракт. Стили раздела изолированы в `company.css`.
+Общие данные команды и историй связываются с переводами по ID. Уровни строятся по `level` и `order`, пропорции десктопных изображений Culture задаёт `ratio`. Home и About получают единый набор показателей через `getStatisticsContent`. Общая Statistics использует CountUp и собственный контракт. Стили раздела изолированы в `company.css`. About Company (18.12.2026) собирается через `getAboutContent`: направления, этапы поставки и заказчики связаны с переводами по ID (`aboutDirections`, `supplySteps`, `aboutClients`), иконки выбирает страница. Этапы поставки и процесс Services используют общий модуль `Workflow`, стили которого лежат в `components.css`; при шести шагах и более на десктопе шаги идут двумя рядами по три.
 
 ## 5. Content architecture and dependencies
 
