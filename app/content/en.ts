@@ -178,7 +178,7 @@ export const en = {
     instagram: {
       title: "See the models on Instagram",
       text: "On this website we present our product categories. Photos of specific models, colours and new arrivals are posted on our Instagram. Pick the model you like and message us on WhatsApp.",
-      action: "View on Instagram",
+      action: "Instagram",
     },
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group products page (${pageUrl}). I’d like to learn more about your products.`,
   },

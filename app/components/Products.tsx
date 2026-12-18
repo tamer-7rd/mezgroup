@@ -51,7 +51,7 @@ export default function Products() {
             <p>{copy.instagram.text}</p>
             <a className="btn" href={account.url} target="_blank" rel="noopener noreferrer">
               <InstagramIcon />
-              {copy.instagram.action} · {account.handle}
+              {copy.instagram.action}
             </a>
           </div>
         </section>

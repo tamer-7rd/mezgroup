@@ -305,7 +305,7 @@ for (const lang of ["az", "ru", "en"] as const) {
     expect(html).toContain('id="contact-cta"');
 
     const details = page.locator(".contact-details");
-    await expect(details.locator('a[href="tel:+994502410363"]')).toBeVisible();
+    await expect(details.locator('a[href="tel:+994102284900"]')).toBeVisible();
     await expect(details.locator('a[href="mailto:info@mezgroup.az"]')).toBeVisible();
     // Real WhatsApp messages are never sent: only the link targets are checked
     await expect(details.locator('a[href^="https://wa.me/994502410363?text="]')).toBeVisible();
@@ -345,7 +345,7 @@ for (const lang of ["az", "ru", "en"] as const) {
     await expect(directions.locator("a.btn").first()).toHaveAttribute("href", `/${lang}/portfolio`);
     // Real WhatsApp messages are never sent: only the link target is checked
     await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
-    await expect(page.locator('#contact-cta a[href="tel:+994502410363"]')).toBeVisible();
+    await expect(page.locator('#contact-cta a[href="tel:+994102284900"]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
   });

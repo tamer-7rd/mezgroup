@@ -18,10 +18,14 @@ export function ContactCTA({ title, text, whatsapp, phoneLabel, message, path }:
       <div className="contact">
         <h2 id="contact-title" className="title-section">{title}</h2>
         <p>{text}</p>
-        <a className="contact-phone" href={`tel:${contacts.phone}`}>
-          <PhoneIcon />
-          <span>{phoneLabel} {contacts.phoneDisplay}</span>
-        </a>
+        <div className="contact-phones">
+          {contacts.phones.map((phone) => (
+            <a key={phone.tel} className="contact-phone" href={`tel:${phone.tel}`}>
+              <PhoneIcon />
+              <span>{phoneLabel} {phone.display}</span>
+            </a>
+          ))}
+        </div>
         <WhatsAppLink className="btn btn-whatsapp" message={message} path={path}>
           <WhatsAppIcon />
           {whatsapp}

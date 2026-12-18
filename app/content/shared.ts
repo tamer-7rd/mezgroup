@@ -16,9 +16,12 @@ export const tenders = {
 /** Public company contacts, confirmed by the owner on 2026-12-15. */
 export const contacts = {
   email: "info@mezgroup.az",
-  phone: "+994502410363",
-  phoneDisplay: "+994 50 241 03 63",
-  whatsapp: "994502410363",
+  /** The first number is the main one; WhatsApp is on it. */
+  phones: [
+    { tel: "+994102284900", display: "+994 10 228 49 00" },
+    { tel: "+994102201242", display: "+994 10 220 12 42" },
+  ],
+  whatsapp: "994102284900",
   facebook: "https://www.facebook.com/profile.php?id=61561773832674",
 } as const;
 

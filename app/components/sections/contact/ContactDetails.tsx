@@ -12,10 +12,12 @@ export function ContactDetails({ copy, locale, path }: Props) {
         <div>
           <h2 className="title-card">{copy.reachTitle}</h2>
           <ul>
-            <li><a href={`tel:${contacts.phone}`}>{contacts.phoneDisplay}</a></li>
+            {contacts.phones.map((phone) => (
+              <li key={phone.tel}><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
+            ))}
             <li><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
             <li>
-              <WhatsAppLink message={copy.whatsappMessage} path={path}>WhatsApp {contacts.phoneDisplay}</WhatsAppLink>
+              <WhatsAppLink message={copy.whatsappMessage} path={path}>WhatsApp {contacts.phones[0].display}</WhatsAppLink>
             </li>
           </ul>
         </div>

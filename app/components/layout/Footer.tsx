@@ -56,7 +56,9 @@ export function Footer({ locale, current, copy }: Props) {
             <h2 id="footer-contact-title" className="footer-heading">{copy.navigation.contact}</h2>
             <address className="footer-address">{copy.address}</address>
             <a className="footer-link" href={`mailto:${contacts.email}`}>{contacts.email}</a>
-            <a className="footer-link" href={`tel:${contacts.phone}`}>{contacts.phoneDisplay}</a>
+            {contacts.phones.map((phone) => (
+              <a key={phone.tel} className="footer-link" href={`tel:${phone.tel}`}>{phone.display}</a>
+            ))}
           </section>
           <section className="footer-column" aria-labelledby="footer-follow-title">
             <h2 id="footer-follow-title" className="footer-heading">{copy.footerFollow}</h2>

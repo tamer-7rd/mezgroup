@@ -178,7 +178,7 @@ export const az = {
     instagram: {
       title: "Modellərə Instagram-da baxın",
       text: "Saytda məhsul kateqoriyalarını təqdim edirik. Konkret modellərin, rənglərin və yeni məhsulların fotolarını Instagram səhifəmizdə paylaşırıq. Bəyəndiyiniz modeli seçin və WhatsApp vasitəsilə bizə yazın.",
-      action: "Instagram-da baxın",
+      action: "Instagram",
     },
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının məhsullar səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
   },
