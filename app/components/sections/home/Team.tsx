@@ -4,16 +4,15 @@ import { TeamMember } from "../../ui/TeamMember.tsx";
 import type { SectionProps } from "./shared.ts";
 
 export function Team({ copy, to }: SectionProps) {
-  const { title, members, pending, action } = copy.team;
+  const { title, members, action } = copy.team;
   return (
     <section id="team" aria-labelledby="team-title" className="site-width section">
       <SectionIntro id="team-title" title={title} />
       <ul className="team">
         {members.map(({ id, ...member }) => (
-          <li key={id}><TeamMember {...member} /></li>
+          <li key={id}><TeamMember {...member} sizes="(max-width: 47.99rem) 46vw, min(23vw, 21.375rem)" /></li>
         ))}
       </ul>
-      <p className="note">{pending}</p>
       <div className="mt-8 flex justify-center">
         <Link className="btn" to={to("team")}>{action}</Link>
       </div>

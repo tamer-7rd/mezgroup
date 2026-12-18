@@ -7,7 +7,7 @@ export function VideoHero({ copy, to }: SectionProps) {
   return (
     <section id="video-hero" aria-labelledby="home-title">
       <div className="hero">
-        <Photo src={copy.images.auditorium} label={copy.poster} sizes="100vw" priority />
+        <Photo src={copy.images.hero} mobile={copy.images.heroMobile} priority />
         <div className="hero-copy">
           <h1 id="home-title" className="hero-title">MEZ Group</h1>
           <p className="hero-tag">{copy.tagline}</p>

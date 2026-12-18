@@ -38,7 +38,7 @@
   .company-nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--accent); }
   .company { flex: 1; overflow-wrap: break-word; }
   /* Page intro, same spacing as the Services and Products intros: short top padding,
-     1rem between title, text and draft note; the note goes last */
+     1rem between title and text */
   .company-overview {
     padding-top: clamp(1.25rem, 2.5vw, 2rem);
     padding-bottom: var(--module-gap);
@@ -54,10 +54,8 @@
     margin: clamp(1rem, 2.5vw, 1.75rem) auto 0;
     text-align: center;
   }
-  .company-overview .draft { order: 1; text-align: start; font-size: 0.875rem; }
 
   .company-team { text-align: center; padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: var(--module-gap); }
-  .company-team .note { margin-top: 1rem; }
   .team-hierarchy { display: grid; gap: 2.5rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); }
   .team-level {
     display: flex;
@@ -66,10 +64,10 @@
     gap: clamp(1rem, 3vw, 3rem);
   }
   /* Same card as Home Team, centred under the portrait */
-  .team-level li { display: grid; justify-items: center; gap: 0.6rem; width: min(46%, 16rem); }
+  .team-level li { display: grid; align-content: start; justify-items: center; gap: 0.6rem; width: min(46%, 16rem); }
 
-  .culture-story img { position: absolute; inset: 0; }
-  .culture-frame { display: none; }
+  .culture-story > .photo { aspect-ratio: auto; }
+  .culture-story img { position: absolute; inset: 0; object-position: center bottom; }
   .culture-story .panel { padding: var(--module-gap) var(--gutter); }
 
   @media (min-width: 36rem) {
@@ -78,7 +76,7 @@
 
   @media (min-width: 48rem) {
     /* Owner-set ratio, but never taller than the visible window below the header */
-    .culture-frame { display: block; max-height: var(--screen); }
+    .culture-frame { max-height: var(--screen); }
     .culture-story:nth-child(even) > .photo { order: 2; }
     /* Same values as before up to ~1440px, capped like .panel on wide screens */
     .culture-story .panel { padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 6.5vw, 6rem); }

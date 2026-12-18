@@ -5,7 +5,7 @@ import { ru } from "./ru.ts";
 import { homeCopy } from "./home.ts";
 import {
   cultureStories, teamMembers, type MemberCopy, type MemberId,
-  customerSegments, featuredProjects, homeImages, instagram,
+  customerSegments, featuredProjects, homeMedia, instagram,
   placeholderMetrics, productCategories, serviceDirections, serviceSteps, type SiteCopy,
 } from "./shared.ts";
 
@@ -15,7 +15,7 @@ export function getHomeContent(locale: Locale) {
   const copy = homeCopy[locale];
   return {
     ...copy,
-    images: homeImages,
+    images: homeMedia,
     instagram,
     statistics: getStatisticsContent(locale),
     team: { ...copy.team, members: getHomeTeam(locale) },
@@ -33,7 +33,7 @@ export function getHomeContent(locale: Locale) {
 
 export type HomeContent = ReturnType<typeof getHomeContent>;
 
-/** Sample projects in registry order, shared by Home and Portfolio. */
+/** Projects in registry order, shared by Home and Portfolio. */
 function getProjectExamples(locale: Locale) {
   const { examples } = homeCopy[locale].projects;
   return featuredProjects.map((project) => ({ ...project, title: examples[project.id] }));
@@ -66,7 +66,7 @@ type TeamMember = MemberCopy & {
   id: MemberId;
   level: number;
   order: number;
-  photo: string | null;
+  photo: (typeof teamMembers)[number]["photo"];
   onHome: boolean;
 };
 
@@ -77,9 +77,9 @@ export function getHomeTeam(locale: Locale): TeamMember[] {
 }
 
 export function getCultureStories(locale: Locale) {
-  const { stories, eyebrow, illustration } = content[locale].company;
+  const { stories, eyebrow } = content[locale].company;
   return cultureStories.map((story) => ({
-    ...story, ...stories[story.id], eyebrow, illustration,
+    ...story, ...stories[story.id], eyebrow,
   }));
 }
 
@@ -99,7 +99,7 @@ export type ContactContent = ReturnType<typeof getContactContent>;
 
 /**
  * Services page: workflow steps and directions in registry order. The directions module,
- * its photo captions and the closing WhatsApp CTA share their labels with Home.
+ * its slide labels and the closing WhatsApp CTA share their labels with Home.
  */
 export function getServicesContent(locale: Locale) {
   const site = content[locale];
@@ -110,7 +110,6 @@ export function getServicesContent(locale: Locale) {
     title: site.navigation.services,
     steps: serviceSteps.map((step) => ({ ...step, ...steps[step.id] })),
     directions: serviceDirections.map((direction) => ({ ...direction, ...directions[direction.id] })),
-    illustration: home.illustration,
     slideLabel: home.slideLabel,
     cta: home.contact,
   };
@@ -122,19 +121,18 @@ export type ServicesContent = ReturnType<typeof getServicesContent>;
 export function getPortfolioContent(locale: Locale) {
   const site = content[locale];
   const home = homeCopy[locale];
-  const { title, text, location, note, previous, next } = home.projects;
+  const { title, text, previous, next } = home.projects;
   return {
     ...site.portfolioPage,
     title: site.navigation.portfolio,
-    illustration: home.illustration,
-    projects: { title, text, location, note, previous, next, examples: getProjectExamples(locale) },
+    projects: { title, text, previous, next, examples: getProjectExamples(locale) },
   };
 }
 
 export type PortfolioContent = ReturnType<typeof getPortfolioContent>;
 
 /**
- * Products page: categories in registry order with their Home names and photos,
+ * Products page: categories in registry order with their Home names and dedicated photos,
  * then the Instagram block (models live there, FR-05) and the closing WhatsApp CTA shared with Home.
  */
 export function getProductsContent(locale: Locale) {
@@ -145,10 +143,9 @@ export function getProductsContent(locale: Locale) {
     ...copy,
     title: site.navigation.products,
     categories: productCategories.map((category) => ({
-      ...category, ...categories[category.id], name: home.categories.items[category.id],
+      id: category.id, image: category.productImage, ...categories[category.id], name: home.categories.items[category.id],
     })),
     instagramAccount: instagram,
-    illustration: home.illustration,
     cta: home.contact,
   };
 }

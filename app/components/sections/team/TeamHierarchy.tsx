@@ -9,7 +9,7 @@ export function TeamHierarchy({ levels }: Props) {
         <li key={level}>
           <ul className="team-level">
             {items.map(({ id, ...member }) => (
-              <li key={id}><TeamMember {...member} /></li>
+              <li key={id}><TeamMember {...member} sizes="(max-width: 35.99rem) 42vw, min(26vw, 16rem)" /></li>
             ))}
           </ul>
         </li>

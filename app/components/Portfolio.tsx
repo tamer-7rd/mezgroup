@@ -12,12 +12,11 @@ export default function Portfolio() {
       <title>{`${copy.title} | MEZ Group`}</title>
       <meta name="description" content={copy.description} />
       <main className="portfolio-page">
-        <CompanyOverview title={copy.title} paragraphs={copy.overview} note={copy.note} />
+        <CompanyOverview title={copy.title} paragraphs={copy.overview} />
         {/* Same module as Home "Seçilmiş layihələr"; its button leads to the company tenders on etender.gov.az */}
         <FeaturedProjects
           key={locale}
           {...copy.projects}
-          illustration={copy.illustration}
           action={{ label: copy.tendersAction, to: tenders.url, external: true }}
         />
       </main>

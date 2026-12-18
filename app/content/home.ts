@@ -6,8 +6,6 @@ type Story = { eyebrow: string; title: string; text: string };
 type Four<T> = readonly [T, T, T, T];
 
 export type HomeCopy = {
-  poster: string;
-  illustration: string;
   /** Accessible name of a slide indicator; `{current}` and `{total}` are replaced. */
   slideLabel: string;
   /** PLACEHOLDER until the client sends its slogan (brief Q19 lists one, but not its text). */
@@ -21,24 +19,20 @@ export type HomeCopy = {
   projects: {
     title: string;
     text: string;
-    location: string;
     examples: Record<ProjectId, string>;
-    note: string;
     previous: string;
     next: string;
     action: string;
   };
   categories: { title: string; action: string; items: Record<CategoryId, string> };
   culture: { title: string; text: string; action: string };
-  team: { title: string; pending: string; action: string };
+  team: { title: string; action: string };
   contact: { title: string; text: string; whatsapp: string; phoneLabel: string };
   whatsappMessage: (pageUrl: string) => string;
 };
 
 export const homeCopy = {
   az: {
-    poster: "Video üçün müvəqqəti təsvir",
-    illustration: "İllüstrativ görüntü",
     slideLabel: "Şəkil {current} / {total}",
     tagline: "Tenderlər və fərdi sifarişlər üçün kreslo və mebel aksesuarları",
     scrollDown: "Növbəti bölməyə keçin",
@@ -92,14 +86,19 @@ export const homeCopy = {
     },
     projects: {
       title: "Seçilmiş layihələr",
-      text: "Mebel təchiz etdiyimiz məkanlardan nümunələr.",
-      location: "Lokasiya: —",
+      text: "Dövlət qurumları, elm və təhsil müəssisələri.",
       examples: {
-        auditorium: "Auditoriya",
-        meetingRoom: "Görüş otağı",
-        workspace: "Fərdi iş məkanı",
+        justice: "Azərbaycan Respublikası Ədliyyə Nazirliyi",
+        accounts: "Azərbaycan Respublikası Hesablama Palatası",
+        transport: "Azərbaycan Respublikası Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi",
+        defense: "Azərbaycan Respublikası Müdafiə Sənayesi Nazirliyi",
+        energy: "Azərbaycan Respublikası Energetika Nazirliyi",
+        diaspora: "Azərbaycan Respublikası Diasporla İş üzrə Dövlət Komitəsi",
+        medicine: "Azərbaycan Tibb Universiteti",
+        sciences: "Azərbaycan Milli Elmlər Akademiyasının elmi-tədqiqat institutları",
+        administration: "Prezident yanında Dövlət İdarəçilik Akademiyası",
+        appeal: "Bakı Apellyasiya Məhkəməsi",
       },
-      note: "Nümunəvi məkan. Layihə məlumatları təsdiqdən sonra əlavə olunacaq.",
       previous: "Əvvəlki nümunə",
       next: "Növbəti nümunə",
       action: "Bütün layihələr",
@@ -108,10 +107,14 @@ export const homeCopy = {
       title: "Məhsul çeşidləri",
       action: "Kateqoriyaya baxın",
       items: {
-        office: "Ofis kresloları",
-        executive: "Rəhbər kresloları",
-        ergonomic: "Erqonomik kreslolar",
-        accessories: "Mebel aksesuarları",
+        officeFurniture: "Ofis mebelləri və işçi masaları",
+        seating: "Kreslo və oturacaqlar",
+        cabinets: "Sənəd və metal dolablar",
+        medical: "Tibbi mebel və inventar",
+        classroom: "Sinif mebeli və inventar",
+        laboratory: "Laboratoriya mebeli",
+        blinds: "Jalüz və digər inventar",
+        equipment: "Müxtəlif avadanlıq və bərk inventar",
       },
     },
     culture: {
@@ -121,7 +124,6 @@ export const homeCopy = {
     },
     team: {
       title: "Komandamızla tanış olun",
-      pending: "Komanda məlumatları təsdiqdən sonra əlavə olunacaq.",
       action: "Komandamız",
     },
     contact: {
@@ -133,8 +135,6 @@ export const homeCopy = {
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının ana səhifəsindən yazıram (${pageUrl}). Məhsullarınız haqqında məlumat almaq istərdim.`,
   },
   ru: {
-    poster: "Временный постер для видео",
-    illustration: "Иллюстративное фото",
     slideLabel: "Изображение {current} из {total}",
     tagline: "Кресла и мебельные аксессуары для тендеров и индивидуальных заказов",
     scrollDown: "Перейти к следующему разделу",
@@ -188,14 +188,19 @@ export const homeCopy = {
     },
     projects: {
       title: "Избранные проекты",
-      text: "Примеры пространств, для которых мы поставляем мебель.",
-      location: "Локация: —",
+      text: "Государственные органы, научные и образовательные учреждения.",
       examples: {
-        auditorium: "Аудитория",
-        meetingRoom: "Переговорная",
-        workspace: "Личное рабочее пространство",
+        justice: "Министерство юстиции Азербайджанской Республики",
+        accounts: "Счётная палата Азербайджанской Республики",
+        transport: "Министерство цифрового развития и транспорта Азербайджанской Республики",
+        defense: "Министерство оборонной промышленности Азербайджанской Республики",
+        energy: "Министерство энергетики Азербайджанской Республики",
+        diaspora: "Государственный комитет Азербайджанской Республики по работе с диаспорой",
+        medicine: "Азербайджанский медицинский университет",
+        sciences: "Научно-исследовательские институты Национальной академии наук Азербайджана",
+        administration: "Академия государственного управления при Президенте Азербайджанской Республики",
+        appeal: "Бакинский апелляционный суд",
       },
-      note: "Иллюстрация пространства. Данные проекта появятся после подтверждения.",
       previous: "Предыдущий пример",
       next: "Следующий пример",
       action: "Все проекты",
@@ -204,10 +209,14 @@ export const homeCopy = {
       title: "Ассортимент",
       action: "Смотреть категорию",
       items: {
-        office: "Офисные кресла",
-        executive: "Кресла руководителя",
-        ergonomic: "Эргономичные кресла",
-        accessories: "Мебельные аксессуары",
+        officeFurniture: "Офисная мебель и рабочие столы",
+        seating: "Кресла и стулья",
+        cabinets: "Шкафы для документов и металлические шкафы",
+        medical: "Медицинская мебель и инвентарь",
+        classroom: "Мебель и инвентарь для классов",
+        laboratory: "Лабораторная мебель",
+        blinds: "Жалюзи и другой инвентарь",
+        equipment: "Разное оборудование и твёрдый инвентарь",
       },
     },
     culture: {
@@ -217,7 +226,6 @@ export const homeCopy = {
     },
     team: {
       title: "Познакомьтесь с нашей командой",
-      pending: "Информация о команде появится после подтверждения.",
       action: "Наша команда",
     },
     contact: {
@@ -229,8 +237,6 @@ export const homeCopy = {
     whatsappMessage: (pageUrl) => `Здравствуйте! Пишу с главной страницы сайта MEZ Group (${pageUrl}). Хотелось бы узнать больше о вашей продукции.`,
   },
   en: {
-    poster: "Temporary video poster",
-    illustration: "Illustrative photography",
     slideLabel: "Image {current} of {total}",
     tagline: "Chairs and furniture accessories for tenders and custom orders",
     scrollDown: "Go to the next section",
@@ -284,14 +290,19 @@ export const homeCopy = {
     },
     projects: {
       title: "Featured projects",
-      text: "Examples of spaces we supply furniture for.",
-      location: "Location: —",
+      text: "Government bodies, research and educational institutions.",
       examples: {
-        auditorium: "Auditorium",
-        meetingRoom: "Meeting room",
-        workspace: "Personal workspace",
+        justice: "Ministry of Justice of the Republic of Azerbaijan",
+        accounts: "Chamber of Accounts of the Republic of Azerbaijan",
+        transport: "Ministry of Digital Development and Transport of the Republic of Azerbaijan",
+        defense: "Ministry of Defense Industry of the Republic of Azerbaijan",
+        energy: "Ministry of Energy of the Republic of Azerbaijan",
+        diaspora: "State Committee on Work with Diaspora of the Republic of Azerbaijan",
+        medicine: "Azerbaijan Medical University",
+        sciences: "Research Institutes of the Azerbaijan National Academy of Sciences",
+        administration: "Academy of Public Administration under the President of the Republic of Azerbaijan",
+        appeal: "Baku Court of Appeal",
       },
-      note: "Illustrative setting. Project details will be added once confirmed.",
       previous: "Previous example",
       next: "Next example",
       action: "All projects",
@@ -300,10 +311,14 @@ export const homeCopy = {
       title: "Product range",
       action: "View category",
       items: {
-        office: "Office chairs",
-        executive: "Executive chairs",
-        ergonomic: "Ergonomic chairs",
-        accessories: "Furniture accessories",
+        officeFurniture: "Office furniture and desks",
+        seating: "Chairs and seating",
+        cabinets: "Filing cabinets and metal cabinets",
+        medical: "Medical furniture and equipment",
+        classroom: "Classroom furniture and equipment",
+        laboratory: "Laboratory furniture",
+        blinds: "Blinds and other fittings",
+        equipment: "General equipment and durable goods",
       },
     },
     culture: {
@@ -313,7 +328,6 @@ export const homeCopy = {
     },
     team: {
       title: "Meet our team",
-      pending: "Team information will be added once confirmed.",
       action: "Our Team",
     },
     contact: {

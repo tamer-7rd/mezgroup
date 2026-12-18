@@ -34,6 +34,13 @@
   .contact-info a { transition: color 0.2s var(--ease); }
   .contact-info a:hover { color: var(--accent); }
 
+  /* Social links: accent colour and underline, like the map link */
+  .contact-info .contact-social {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
   .contact-directions {
     display: inline-block;
     margin-top: 0.5rem;

@@ -27,8 +27,8 @@ export function ContactDetails({ copy, locale, path }: Props) {
         <div>
           <h2 className="title-card">{copy.follow}</h2>
           <ul>
-            <li><a href={contacts.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href={instagram.url} target="_blank" rel="noopener noreferrer">Instagram {instagram.handle}</a></li>
+            <li><a className="contact-social" href={contacts.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a className="contact-social" href={instagram.url} target="_blank" rel="noopener noreferrer">Instagram</a></li>
           </ul>
         </div>
       </div>

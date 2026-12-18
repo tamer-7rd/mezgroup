@@ -1,14 +1,13 @@
-import { LogoMark } from "../layout/Logo.tsx";
+import { imageProps, type ResponsiveImage } from "../../lib/imageSources.ts";
 
-export type TeamMemberProps = { photo: string | null; name: string; position: string; alt?: string };
+export type TeamMemberProps = { photo: ResponsiveImage; name: string; position: string; alt: string };
 
-/** Portrait, name and position; shared by Home Team and Our Team. */
-export function TeamMember({ photo, name, position, alt }: TeamMemberProps) {
+/** Portrait, name and position shared by Home Team and Our Team. */
+export function TeamMember({ photo, name, position, alt, sizes }: TeamMemberProps & { sizes: string }) {
   return (
     <>
       <div className="team-portrait">
-        {/* validate:content requires alt in every language once a photo is set */}
-        {photo ? <img src={photo} alt={alt ?? ""} loading="lazy" /> : <LogoMark />}
+        <img {...imageProps(photo)} sizes={sizes} alt={alt} loading="lazy" />
       </div>
       <p className="team-name">{name}</p>
       <span className="tag">{position}</span>

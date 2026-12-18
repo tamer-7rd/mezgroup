@@ -29,7 +29,6 @@ export function Home({ locale, copy }: { locale: Locale; copy: HomeContent }) {
       <FeaturedProjects
         key={locale}
         {...projects}
-        illustration={copy.illustration}
         action={{ label: action, to: to("portfolio") }}
       />
       <ProductCategories {...props} />

@@ -79,7 +79,7 @@ export function Footer({ locale, current, copy }: Props) {
       </div>
       <div className="site-width site-footer-base">
         <p>© 2026 MEZ Group</p>
-        <p>
+        <p className="footer-credits">
           {copy.credits}{" "}
           <a className="footer-credit" href={developer.url} target="_blank" rel="noopener noreferrer">{developer.name}</a>
         </p>

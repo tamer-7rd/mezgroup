@@ -15,7 +15,7 @@ export const en = {
     label: "About MEZ Group",
     pages: {
       about: { title: "About Company", description: "MEZ Group supplies chairs and furniture accessories to public organisations, businesses and individuals." },
-      team: { title: "Our Team", description: "A sample outline of the MEZ Group team with spaces for portraits and roles." },
+      team: { title: "Our Team", description: "Meet the members of the MEZ Group team and learn about their roles." },
       culture: { title: "MEZ Group Culture", description: "Four draft stories about space, detail, conversation and comfort." },
     },
     overview: [
@@ -26,33 +26,29 @@ export const en = {
       "We also handle individual orders. When choosing a chair for a home office, it helps to start with the desk you already use. The height of the desktop, the space underneath it and how you rest your arms as you work can all narrow down the options.",
       "MEZ Group also supplies furniture accessories. Choosing the right pieces involves checking the dimensions and construction of the furniture and considering how the materials and finishes look together in the room.",
     ],
-    overviewNote: "This text is temporary and will be updated with the client’s copy.",
-    teamNote: "This is a sample structure. Portraits and roles will be added once confirmed.",
     members: {
-      member01: { name: "Full name", position: "Position 01" },
-      member02: { name: "Full name", position: "Position 02" },
-      member03: { name: "Full name", position: "Position 03" },
-      member04: { name: "Full name", position: "Position 04" },
-      member05: { name: "Full name", position: "Position 05" },
-      member06: { name: "Full name", position: "Position 06" },
+      member01: { name: "Zaur Bayramalıyev", position: "Director", alt: "Zaur Bayramalıyev — Director" },
+      member02: { name: "Nizami Baqiyev", position: "Head of Production", alt: "Nizami Baqiyev — Head of Production" },
+      member03: { name: "Xəqani Məmmədov", position: "Head of Metal Workshop", alt: "Xəqani Məmmədov — Head of Metal Workshop" },
+      member04: { name: "Renat Ləzimov", position: "Pricing Specialist", alt: "Renat Ləzimov — Pricing Specialist" },
+      member05: { name: "Sevinc Gəncəliyeva", position: "Accountant", alt: "Sevinc Gəncəliyeva — Accountant" },
     },
     eyebrow: "MEZ Group is",
-    illustration: "Draft text and sample image",
     stories: {
       spaces: {
-        title: "A sense of space", alt: "Rows of seats in an auditorium",
+        title: "A sense of space", alt: "Sofa and coffee table in a lobby",
         description: "As we look for a seat in an auditorium, we notice the aisles between the rows. Once we sit down, what matters is how clearly we can see the stage.",
       },
       detail: {
-        title: "Attention to detail", alt: "Furniture materials seen up close",
+        title: "Attention to detail", alt: "Close-up of stitching on leather upholstery",
         description: "You can see the colour of a chair from across the room. Only up close do you notice the weave of the fabric and the line of stitching along the edge.",
       },
       conversation: {
-        title: "Room for conversation", alt: "Chairs around a meeting table",
+        title: "Room for conversation", alt: "Chairs along a conference table",
         description: "It’s easier to join a conversation when everyone at the table can see one another. Sometimes all it takes is a slight turn of a chair.",
       },
       comfort: {
-        title: "Everyday comfort", alt: "Office chair",
+        title: "Everyday comfort", alt: "Armchair by a living room window",
         description: "We lean forward to jot down a note and sit back to think. Each change of posture shifts where we feel the support of the backrest.",
       },
     },
@@ -68,7 +64,6 @@ export const en = {
   servicesPage: {
     description: "MEZ Group services: tender projects, chair sales and supply of furniture accessories. How we work, from your request to delivery.",
     lead: "We help you choose and source chairs and furniture accessories, from your first request to the handover of the order.",
-    note: "These texts and the workflow are preliminary and will be updated once agreed with the client.",
     workflowTitle: "How we work",
     steps: {
       request: { title: "Request", text: "You contact us on WhatsApp or by phone." },
@@ -77,7 +72,6 @@ export const en = {
       agreement: { title: "Agreement", text: "We agree on the scope, timing and terms of the order." },
       supply: { title: "Supply", text: "We hand over the agreed products to the customer." },
     },
-    navLabel: "Service directions",
     directionsTitle: "What we offer",
     directionsText: "Tender projects, chair sales and supply of furniture accessories.",
     directions: {
@@ -102,35 +96,52 @@ export const en = {
       "Our portfolio brings together projects in which MEZ Group supplied chairs and furniture accessories: public and private sector tenders, corporate orders and orders from private clients.",
       "Every project starts with the purpose of the space. At a workstation, the chair should be easy to adjust; in a meeting room, everyone should fit comfortably around the table; in a hall, there should be room to pass between the rows.",
     ],
-    note: "This text and the sample projects are preliminary. Real projects, photos and descriptions will be added once the client confirms them.",
     tendersAction: "All tenders · etender.gov.az",
   },
   productsPage: {
     description: "MEZ Group products: office, executive and ergonomic chairs and furniture accessories. See the models on our Instagram.",
     lead: "We offer chairs for offices, executive rooms, meeting rooms and homes, as well as furniture accessories. Explore our product categories below and see specific models on our Instagram.",
-    note: "Category descriptions and photos are a draft and will be updated once agreed with the client.",
-    navLabel: "Product categories",
     usesTitle: "Where they are used",
     categories: {
-      office: {
-        eyebrow: "For workstations",
-        text: "Chairs for everyday work. Models with an easily adjustable seat height and backrest suit workstations shared by different people in turn. We select chairs to match the size of the office and the number of workstations.",
+      officeFurniture: {
+        eyebrow: "Workspaces",
+        text: "Desks and furniture for individual work and team meetings.",
         uses: ["Open-plan offices", "Private offices", "Meeting rooms"],
       },
-      executive: {
-        eyebrow: "For executive offices",
-        text: "Chairs for executive offices and reception rooms. They stay comfortable through a long working day and complete the look of the room. We help choose an upholstery material and colour that match the existing furniture.",
-        uses: ["Executive offices", "Reception rooms", "Boardrooms"],
+      seating: {
+        eyebrow: "Work and rest",
+        text: "Seating for desk work, meetings and waiting areas.",
+        uses: ["Offices", "Meeting rooms", "Waiting rooms"],
       },
-      ergonomic: {
-        eyebrow: "For long working days",
-        text: "Our posture changes during the day: we lean forward to write and lean back to think. Ergonomic chairs support the lower back and spine through these changes. We choose a model that fits your desk height and the way you work.",
-        uses: ["Office workstations", "Home office", "Long hours at a computer"],
+      cabinets: {
+        eyebrow: "Storage",
+        text: "Cabinets for documents and work supplies.",
+        uses: ["Archives", "Offices", "Storerooms"],
       },
-      accessories: {
-        eyebrow: "For furniture",
-        text: "Supplying furniture accessories is another line of MEZ Group’s business. We select accessories to match the size and construction of the furniture and the materials and colours in the room.",
-        uses: ["Office furniture", "Home furniture", "Project and tender orders"],
+      medical: {
+        eyebrow: "Healthcare",
+        text: "Furniture and equipment for consultations, examinations and patient care.",
+        uses: ["Examination rooms", "Treatment rooms", "Hospital wards"],
+      },
+      classroom: {
+        eyebrow: "Education",
+        text: "Desks, chairs and supplies for lessons and group activities.",
+        uses: ["Classrooms", "Lecture halls", "Training rooms"],
+      },
+      laboratory: {
+        eyebrow: "Practical work",
+        text: "Work surfaces for experiments and cabinets for storing instruments.",
+        uses: ["Teaching laboratories", "Research laboratories"],
+      },
+      blinds: {
+        eyebrow: "Natural light",
+        text: "Blinds to control daylight and other fittings for shared spaces.",
+        uses: ["Offices", "Classrooms", "Conference rooms"],
+      },
+      equipment: {
+        eyebrow: "Utility spaces",
+        text: "Equipment and furnishings for work areas and support rooms.",
+        uses: ["Administrative buildings", "Storerooms", "Utility rooms"],
       },
     },
     instagram: {

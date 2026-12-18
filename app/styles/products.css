@@ -16,8 +16,7 @@
     text-align: center;
   }
 
-  .products-intro p:not(.draft) { max-width: 40rem; }
-  .products-intro .draft { max-width: 40rem; text-align: start; font-size: 0.875rem; }
+  .products-intro p { max-width: 40rem; }
 
   .product-uses { display: grid; gap: 0.6rem; }
 
@@ -67,7 +66,7 @@
 
   .products-instagram-icon svg { width: 1.5rem; height: 1.5rem; }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .product-category:nth-child(even) > .photo { order: 2; }
   }
 }

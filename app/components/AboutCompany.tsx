@@ -11,7 +11,7 @@ export default function AboutCompany() {
     <>
       <title>{`${title} | MEZ Group`}</title>
       <meta name="description" content={description} />
-      <CompanyOverview title={title} paragraphs={company.overview} note={company.overviewNote} />
+      <CompanyOverview title={title} paragraphs={company.overview} />
       <Statistics {...getStatisticsContent(locale)} />
     </>
   );

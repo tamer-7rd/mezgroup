@@ -2,10 +2,9 @@ import { PhotoRotator } from "../../ui/PhotoRotator.tsx";
 import { slideLabel, type SectionProps } from "./shared.ts";
 
 export function CompanyValues({ copy }: SectionProps) {
-  const { materials, meeting, chair } = copy.images;
   return (
     <section id="company-values" aria-labelledby="values-title" className="split split-screen">
-      <PhotoRotator images={[materials, meeting, chair]} label={copy.illustration} indicatorLabel={slideLabel(copy)} />
+      <PhotoRotator images={copy.images.values} sizes="(max-width: 47.99rem) 100vw, max(50vw, 80svh)" indicatorLabel={slideLabel(copy)} />
       <div className="panel">
         <h2 id="values-title" className="title-section">{copy.values.title}</h2>
         <ul className="values">

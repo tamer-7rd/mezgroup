@@ -41,7 +41,6 @@
   }
 
   .rotator img[data-active="true"] { opacity: 1; }
-  .rotator figcaption { top: 0.75rem; bottom: auto; }
 
   .rotator-bars {
     position: absolute;
@@ -186,13 +185,27 @@
   }
 
   .project-photos img[data-active="true"] { opacity: 1; }
-  .project-title { animation: project-fade 0.8s var(--ease); }
+  /* Stacking all names reserves the tallest title when the slide changes. */
+  .project-titles { display: grid; width: 100%; align-items: center; }
+  .project-title {
+    grid-area: 1 / 1;
+    font-size: clamp(1.25rem, 2.35vw, 2.125rem);
+    overflow-wrap: anywhere;
+  }
+  .project-title[aria-hidden="true"] { visibility: hidden; }
+  .project-title[aria-hidden="false"] { animation: project-fade 0.8s var(--ease); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-title[aria-hidden="false"] { animation: none; }
+  }
 
   @keyframes project-fade {
     from { opacity: 0; }
   }
 
-  .project { display: grid; }
+  .project { display: grid; background: var(--panel); }
+  /* Vertical drags scroll the page; horizontal swipes change the project */
+  .project-photos { width: 100%; align-self: center; touch-action: pan-y; }
 
   .project-passport {
     display: grid;
@@ -204,7 +217,7 @@
     background: var(--panel);
   }
 
-  .project-passport > p:not(.eyebrow) { max-width: 28rem; }
+  .project-passport > p { max-width: 28rem; }
   .project-passport .btn { margin-top: 0.5rem; }
 
   .project-nav {
@@ -216,6 +229,7 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .project-nav span { min-width: 4em; text-align: center; }
   .project-nav button {
     display: grid;
     place-items: center;
@@ -360,8 +374,7 @@
     gap: 2rem 1rem;
   }
 
-  .team li { display: grid; justify-items: start; gap: 0.6rem; }
-  #team .note { margin-top: 2rem; text-align: center; }
+  .team li { display: grid; align-content: start; justify-items: start; gap: 0.6rem; }
 
   /* 10 · ContactCTA is shared with Contact, see components.css */
 

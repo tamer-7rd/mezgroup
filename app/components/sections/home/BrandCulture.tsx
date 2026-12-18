@@ -6,7 +6,7 @@ export function BrandCulture({ copy, to }: SectionProps) {
   const { title, text, action } = copy.culture;
   return (
     <section id="brand-culture" aria-labelledby="culture-title" className="section split">
-      <Photo src={copy.images.materials} label={copy.illustration} className="photo-mono" />
+      <Photo src={copy.images.brand} className="photo-mono" />
       <div className="panel">
         <h2 id="culture-title" className="title-section">{title}</h2>
         <p>{text}</p>

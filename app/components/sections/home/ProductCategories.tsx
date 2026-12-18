@@ -221,7 +221,7 @@ export function ProductCategories({ copy, to }: SectionProps) {
         {items.map(({ id, name, image }) => (
           <li key={id}>
             <Link className="category" to={to("products")} draggable={false}>
-              <Photo src={image} label={copy.illustration} sizes="(max-width: 767px) 80vw, 40vw" />
+              <Photo src={image} sizes="(max-width: 47.99rem) min(70vw, 22rem), min(36vw, 36rem)" />
               <span className="category-copy">
                 <h3 className="title-card">{name}</h3>
                 <span className="btn btn-light">{action}</span>

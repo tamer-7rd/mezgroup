@@ -15,8 +15,7 @@
     text-align: center;
   }
 
-  .services-intro p:not(.draft) { max-width: 40rem; }
-  .services-intro .draft { max-width: 40rem; text-align: start; font-size: 0.875rem; }
+  .services-intro p { max-width: 40rem; }
 
   /* Workflow — grey panel like the Nowy Styl service lists, steps linked by orange arrows.
      Mobile and tablet: a vertical list, icon left of the text, arrows pointing down */

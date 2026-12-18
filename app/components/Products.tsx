@@ -18,14 +18,6 @@ export default function Products() {
         <header className="products-intro site-width">
           <h1 className="title-section">{copy.title}</h1>
           <p>{copy.lead}</p>
-          <nav aria-label={copy.navLabel}>
-            <ul className="page-index">
-              {copy.categories.map(({ id, name }) => (
-                <li key={id}><a className="tag" href={`#product-${id}`}>{name}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <p className="draft">{copy.note}</p>
         </header>
 
         <div className="section">
@@ -36,7 +28,7 @@ export default function Products() {
               aria-labelledby={`product-${category.id}-title`}
               className="split product-category"
             >
-              <Photo src={category.image} label={copy.illustration} priority={index === 0} />
+              <Photo src={category.image} sizes="(max-width: 63.99rem) 100vw, 50vw" priority={index === 0} />
               <div className="panel">
                 <p className="eyebrow">{category.eyebrow}</p>
                 <h2 id={`product-${category.id}-title`} className="title-section">{category.name}</h2>

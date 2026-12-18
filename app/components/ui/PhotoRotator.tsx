@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { imageSources } from "../../lib/imageSources.ts";
+import { imageProps, type ResponsiveImage } from "../../lib/imageSources.ts";
 import { cn } from "../../lib/cn.ts";
 
 /**
  * Cross-fading photo set with bar indicators (after Nowy Styl's rotators).
  * Advances only while on screen and pauses while keyboard focus is inside.
  */
-export function PhotoRotator({ images, label, indicatorLabel, interval = 3000, sizes = "(max-width: 767px) 100vw, 50vw", className }: {
-  images: readonly string[];
-  label: string;
+export function PhotoRotator({ images, indicatorLabel, interval = 3000, sizes = "(max-width: 767px) 100vw, 50vw", className }: {
+  images: readonly ResponsiveImage[];
   indicatorLabel: (current: number, total: number) => string;
   interval?: number;
   sizes?: string;
@@ -64,22 +63,18 @@ export function PhotoRotator({ images, label, indicatorLabel, interval = 3000, s
     >
       {images.map((src, index) => (
         <img
-          key={src}
-          src={src}
-          srcSet={imageSources(src)}
+          key={src.path}
+          {...imageProps(src)}
           sizes={sizes}
           alt=""
           loading="lazy"
-          width={960}
-          height={476}
           data-active={index === active}
         />
       ))}
-      <figcaption>{label}</figcaption>
       <div className="rotator-bars">
         {images.map((src, index) => (
           <button
-            key={src}
+            key={src.path}
             type="button"
             aria-label={indicatorLabel(index + 1, count)}
             aria-current={index === active}

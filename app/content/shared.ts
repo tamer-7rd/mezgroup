@@ -1,3 +1,5 @@
+import { images } from "./images.ts";
+import type { ResponsiveImage } from "../lib/imageSources.ts";
 import type { CompanyPageId, PageId } from "../config/pages.ts";
 
 /** Confirmed in the client brief (REQUIREMENTS.md §7). */
@@ -64,31 +66,44 @@ export type SiteCopy = {
   credits: string;
 };
 
-// Temporary Home illustrations and sample data. Registry order controls display.
-export const homeImages = {
-  auditorium: "/images/home/auditorium.webp",
-  chair: "/images/home/chair.webp",
-  meeting: "/images/home/meeting.webp",
-  materials: "/images/home/materials.webp",
+// Display order and links to the generated image registry.
+export const homeMedia = {
+  hero: images.heroBoardroom,
+  heroMobile: images.heroMobile,
+  secondHero: images.secondHeroMeeting,
+  secondHeroMobile: images.secondHeroMobile,
+  values: [images.valuesQuality, images.valuesReliability, images.valuesService],
+  brand: images.brandWoodLeather,
 } as const;
 
 export const featuredProjects = [
-  { id: "auditorium", image: homeImages.auditorium },
-  { id: "meetingRoom", image: homeImages.meeting },
-  { id: "workspace", image: homeImages.chair },
+  { id: "justice", image: images.projectsJustice },
+  { id: "accounts", image: images.projectsAccounts },
+  { id: "transport", image: images.projectsTransport },
+  { id: "defense", image: images.projectsDefense },
+  { id: "energy", image: images.projectsEnergy },
+  { id: "diaspora", image: images.projectsDiaspora },
+  { id: "medicine", image: images.projectsMedicine },
+  { id: "sciences", image: images.projectsSciences },
+  { id: "administration", image: images.projectsAdministration },
+  { id: "appeal", image: images.projectsAppeal },
 ] as const;
 
 export const productCategories = [
-  { id: "office", image: homeImages.meeting },
-  { id: "executive", image: homeImages.chair },
-  { id: "ergonomic", image: homeImages.auditorium },
-  { id: "accessories", image: homeImages.materials },
+  { id: "officeFurniture", image: images.categoriesOfficeFurniture, productImage: images.productsOfficeFurniture },
+  { id: "seating", image: images.categoriesSeating, productImage: images.productsSeating },
+  { id: "cabinets", image: images.categoriesCabinets, productImage: images.productsCabinets },
+  { id: "medical", image: images.categoriesMedical, productImage: images.productsMedical },
+  { id: "classroom", image: images.categoriesClassroom, productImage: images.productsClassroom },
+  { id: "laboratory", image: images.categoriesLaboratory, productImage: images.productsLaboratory },
+  { id: "blinds", image: images.categoriesBlinds, productImage: images.productsBlinds },
+  { id: "equipment", image: images.categoriesEquipment, productImage: images.productsEquipment },
 ] as const;
 
 export const customerSegments = [
-  { id: "b2g", images: [homeImages.auditorium, homeImages.meeting, homeImages.materials] },
-  { id: "b2b", images: [homeImages.meeting, homeImages.chair, homeImages.auditorium] },
-  { id: "b2c", images: [homeImages.chair, homeImages.materials, homeImages.meeting] },
+  { id: "b2g", images: [images.segmentsB2g1, images.segmentsB2g2, images.segmentsB2g3] },
+  { id: "b2b", images: [images.segmentsB2b1, images.segmentsB2b2, images.segmentsB2b3] },
+  { id: "b2c", images: [images.segmentsB2c1, images.segmentsB2c2, images.segmentsB2c3] },
 ] as const;
 
 /**
@@ -97,13 +112,13 @@ export const customerSegments = [
  */
 export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage" | "portfolioPage" | "productsPage", boolean> = {
   metrics: false, // Statistics figures (placeholderMetrics)
-  team: false, // names, positions and portraits (teamMembers)
-  homeContent: false, // Home texts, sample projects, categories and temporary illustrations
-  aboutText: false, // About Company overview; remove overviewNote when confirmed
+  team: true, // names, positions and portraits (teamMembers)
+  homeContent: false, // Home texts, projects and categories
+  aboutText: false, // About Company overview
   cultureStories: false, // Culture texts and photos
   contactPage: false, // Contact page headings and the map pin position (office.mapQuery)
   servicesPage: false, // Services texts, workflow steps and photos (serviceSteps, serviceDirections)
-  portfolioPage: false, // Portfolio intro text; its project module shows the Home sample projects
+  portfolioPage: false, // Portfolio intro text; its project module shows the Home projects
   productsPage: false, // Products texts and category photos; category names are shared with Home
 };
 
@@ -117,14 +132,11 @@ export const serviceSteps = [
 ] as const;
 
 // Directions confirmed in the client brief, shown like the Home segments module.
-// Temporary Home illustrations until the client sends service photos; `link` is the page the button opens.
-// Each block starts with a different photo and uses a different set than the Home segment
-// in the same position, so the module does not read as a copy of Home.
 export const serviceDirections = [
-  { id: "tenders", link: "portfolio", images: [homeImages.meeting, homeImages.auditorium, homeImages.chair] },
-  { id: "chairs", link: "products", images: [homeImages.chair, homeImages.auditorium, homeImages.materials] },
-  { id: "accessories", link: "products", images: [homeImages.materials, homeImages.meeting, homeImages.auditorium] },
-] as const satisfies readonly { id: string; link: PageId; images: readonly string[] }[];
+  { id: "tenders", link: "portfolio", images: [images.servicesLargeRoom, images.servicesClassroom, images.servicesMedical] },
+  { id: "chairs", link: "products", images: [images.servicesSeating, images.servicesOfficeFurniture, images.servicesCabinets] },
+  { id: "accessories", link: "products", images: [images.servicesBlinds, images.servicesEquipment, images.servicesLaboratory] },
+] as const satisfies readonly { id: string; link: PageId; images: readonly ResponsiveImage[] }[];
 
 export type ServiceStepId = (typeof serviceSteps)[number]["id"];
 export type ServiceDirectionId = (typeof serviceDirections)[number]["id"];
@@ -142,39 +154,33 @@ export type CategoryId = (typeof productCategories)[number]["id"];
 export type SegmentId = (typeof customerSegments)[number]["id"];
 export type MetricId = (typeof placeholderMetrics)[number]["id"];
 
-// Local prototype only. Replace the empty portraits and sample structure together.
 // `onHome` picks who also appears in the Home Team section (registry order).
 export const teamMembers = [
-  { id: "member01", level: 1, order: 1, photo: null, onHome: true },
-  { id: "member02", level: 2, order: 1, photo: null, onHome: true },
-  { id: "member03", level: 2, order: 2, photo: null, onHome: true },
-  { id: "member04", level: 3, order: 1, photo: null, onHome: true },
-  { id: "member05", level: 3, order: 2, photo: null, onHome: false },
-  { id: "member06", level: 3, order: 3, photo: null, onHome: false },
+  { id: "member01", level: 1, order: 1, photo: images.teamZaur, onHome: true },
+  { id: "member02", level: 2, order: 1, photo: images.teamNizami, onHome: true },
+  { id: "member03", level: 2, order: 2, photo: images.teamXeqani, onHome: true },
+  { id: "member04", level: 3, order: 1, photo: images.teamRenat, onHome: true },
+  { id: "member05", level: 3, order: 2, photo: images.teamSevinc, onHome: false },
 ] as const;
 
 export const cultureStories = [
-  { id: "spaces", image: homeImages.auditorium, ratio: "3 / 4" },
-  { id: "detail", image: homeImages.materials, ratio: "1 / 1" },
-  { id: "conversation", image: homeImages.meeting, ratio: "3 / 4" },
-  { id: "comfort", image: homeImages.chair, ratio: "3 / 4" },
+  { id: "spaces", image: images.cultureSpaces, ratio: "3 / 4" },
+  { id: "detail", image: images.cultureDetail, ratio: "1 / 1" },
+  { id: "conversation", image: images.cultureConversation, ratio: "3 / 4" },
+  { id: "comfort", image: images.cultureComfort, ratio: "3 / 4" },
 ] as const;
 
 export type MemberId = (typeof teamMembers)[number]["id"];
 export type StoryId = (typeof cultureStories)[number]["id"];
-export type MemberCopy = { name: string; position: string; alt?: string };
+export type MemberCopy = { name: string; position: string; alt: string };
 export type StoryCopy = { title: string; description: string; alt: string };
 
 export type CompanyCopy = {
   label: string;
   pages: Record<CompanyPageId, { title: string; description: string }>;
   overview: readonly string[];
-  /** Visible marker: the overview is a draft until the client sends the final text. */
-  overviewNote: string;
-  teamNote: string;
   members: Record<MemberId, MemberCopy>;
   eyebrow: string;
-  illustration: string;
   stories: Record<StoryId, StoryCopy>;
 };
 
@@ -191,12 +197,8 @@ export type ContactPageCopy = {
 export type ServicesPageCopy = {
   description: string;
   lead: string;
-  /** Visible marker: texts and photos are a draft until the client confirms them. */
-  note: string;
   workflowTitle: string;
   steps: Record<ServiceStepId, { title: string; text: string }>;
-  /** Accessible name of the direction tags under the intro. */
-  navLabel: string;
   directionsTitle: string;
   directionsText: string;
   directions: Record<ServiceDirectionId, { eyebrow: string; title: string; text: string; action: string }>;
@@ -206,8 +208,6 @@ export type ServicesPageCopy = {
 export type PortfolioPageCopy = {
   description: string;
   overview: readonly string[];
-  /** Visible marker: the text and sample projects are a draft until the client confirms them. */
-  note: string;
   /** Button under the projects to the company's tenders on etender.gov.az. */
   tendersAction: string;
 };
@@ -216,10 +216,6 @@ export type PortfolioPageCopy = {
 export type ProductsPageCopy = {
   description: string;
   lead: string;
-  /** Visible marker: texts and photos are a draft until the client confirms them. */
-  note: string;
-  /** Accessible name of the in-page category links. */
-  navLabel: string;
   usesTitle: string;
   categories: Record<CategoryId, { eyebrow: string; text: string; uses: readonly string[] }>;
   instagram: { title: string; text: string; action: string };

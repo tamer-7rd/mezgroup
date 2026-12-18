@@ -10,7 +10,6 @@ export function CustomerSegments({ copy, to }: SectionProps) {
       title={title}
       text={text}
       stories={items.map((item) => ({ ...item, action: { label: action, to: to("services") } }))}
-      illustration={copy.illustration}
       indicatorLabel={slideLabel(copy)}
     />
   );

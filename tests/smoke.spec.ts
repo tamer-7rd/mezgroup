@@ -205,8 +205,8 @@ test.describe("Company section", () => {
         await expect(page.locator(`footer a[href="/${lang}/team"], #site-menu a[href="/${lang}/team"]`)).toHaveCount(2);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         if (path === "team") {
-          expect(await page.locator(".team-level").evaluateAll((rows) => rows.map((row) => row.children.length))).toEqual([1, 2, 3]);
-          await expect(page.locator(".team-portrait .logo-mark")).toHaveCount(6);
+          expect(await page.locator(".team-level").evaluateAll((rows) => rows.map((row) => row.children.length))).toEqual([1, 2, 2]);
+          await expect(page.locator('.team-portrait img[alt*=" — "]')).toHaveCount(5);
           // Our Team has its own menu and Footer links, marked as the current page; About is not
           await expect(page.locator('#site-menu a[aria-current="page"], footer a[aria-current="page"]')).toHaveCount(2);
           await expect(page.locator('#site-menu a[aria-current="page"]')).toHaveAttribute("href", `/${lang}/team`);
@@ -366,7 +366,7 @@ for (const lang of ["az", "ru", "en"] as const) {
     expect(html).toContain('id="featured-projects"');
 
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator(".company-overview p:not(.draft)").first()).toBeVisible();
+    await expect(page.locator(".company-overview p").first()).toBeVisible();
     // Same project module as Home: arrows switch the project, no link back to this page
     const slider = page.locator("#featured-projects");
     const title = slider.getByRole("heading", { level: 3 });
@@ -375,7 +375,7 @@ for (const lang of ["az", "ru", "en"] as const) {
     await expect(title).not.toHaveText(initial ?? "");
     await slider.getByRole("button").nth(0).press("Enter");
     await expect(title).toHaveText(initial ?? "");
-    await expect(slider.getByRole("link")).toHaveCount(0);
+    await expect(slider.getByRole("link")).toHaveAttribute("href", /^https:\/\/www\.etender\.gov\.az\//);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
   });

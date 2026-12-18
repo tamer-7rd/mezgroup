@@ -1,22 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Arrow } from "../../ui/Arrow.tsx";
-import { imageSources } from "../../../lib/imageSources.ts";
+import { imageProps, type ResponsiveImage } from "../../../lib/imageSources.ts";
 import { SectionIntro } from "../../ui/SectionIntro.tsx";
 
-export type ProjectExample = { id: string; image: string; title: string };
+export type ProjectExample = { id: string; image: ResponsiveImage; title: string };
 
 type Props = {
   title: string;
   text: string;
-  location: string;
-  note: string;
   /** Accessible names of the arrow buttons. */
   previous: string;
   next: string;
   examples: readonly ProjectExample[];
-  /** Caption on the photo. */
-  illustration: string;
   /** Button under the project passport: Home links to Portfolio, Portfolio to its tenders on etender.gov.az (external). */
   action?: { label: string; to: string; external?: boolean };
   /** Auto-advance period in ms. */
@@ -26,16 +22,18 @@ type Props = {
 /**
  * Project slider: photo and passport side by side (Home "Seçilmiş layihələr", Portfolio).
  * Cross-fades to the next project every `interval` ms while on screen; pauses while keyboard focus is inside,
- * and stops once the visitor uses an arrow.
+ * and stops once the visitor uses an arrow or swipes the photo on a touch screen.
  */
-export function FeaturedProjects({ title, text, location, note, previous, next, examples, illustration, action, interval = 3000 }: Props) {
+export function FeaturedProjects({ title, text, previous, next, examples, action, interval = 3000 }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [target, setTarget] = useState(0);
   const [onScreen, setOnScreen] = useState(false);
   const [paused, setPaused] = useState(false);
   // Once the visitor uses an arrow, autoplay stops for good so they can read at their own pace;
   // from then on the title is announced to screen readers (never on automatic changes)
   const [manual, setManual] = useState(false);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const count = examples.length;
   const current = examples[index];
 
@@ -48,16 +46,31 @@ export function FeaturedProjects({ title, text, location, note, previous, next, 
   }, []);
 
   useEffect(() => {
-    if (manual || !onScreen || paused || count < 2) return;
-    const timer = window.setTimeout(() => setIndex((active) => (active + 1) % count), interval);
+    if (manual || !onScreen || paused || target !== index || count < 2) return;
+    const timer = window.setTimeout(() => setTarget((index + 1) % count), interval);
     return () => window.clearTimeout(timer);
-  }, [index, manual, onScreen, paused, count, interval]);
+  }, [index, target, manual, onScreen, paused, count, interval]);
+
+  useEffect(() => {
+    if (target === index) return;
+    const image = root.current?.querySelectorAll<HTMLImageElement>(".project-photos img")[target];
+    if (!image) return;
+
+    // Home is far below the fold: if its lazy image is still arriving, keep
+    // the current slide until the replacement can actually be painted.
+    let cancelled = false;
+    void image.decode().then(
+      () => { if (!cancelled) setIndex(target); },
+      () => { if (!cancelled) setTarget(index); },
+    );
+    return () => { cancelled = true; };
+  }, [index, target]);
 
   if (!current) return null;
 
   function move(offset: number) {
     setManual(true);
-    setIndex((active) => (active + offset + count) % count);
+    setTarget((pending) => (pending + offset + count) % count);
   }
 
   return (
@@ -71,21 +84,35 @@ export function FeaturedProjects({ title, text, location, note, previous, next, 
           if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
         }}
       >
-        <figure className="photo project-photos">
+        <figure
+          className="photo project-photos"
+          onTouchStart={(event) => {
+            const touch = event.touches[0];
+            swipeStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+          }}
+          onTouchEnd={(event) => {
+            const start = swipeStart.current;
+            const touch = event.changedTouches[0];
+            swipeStart.current = null;
+            if (!start || !touch || count < 2) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            // Horizontal swipe only; vertical movement stays a normal page scroll
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            move(dx < 0 ? 1 : -1);
+          }}
+          onTouchCancel={() => { swipeStart.current = null; }}
+        >
           {examples.map((example, i) => (
             <img
               key={example.id}
-              src={example.image}
-              srcSet={imageSources(example.image)}
+              {...imageProps(example.image)}
               sizes="(max-width: 767px) 100vw, 60vw"
               alt=""
-              loading="lazy"
-              width={960}
-              height={476}
+              loading={i === target && target !== index ? "eager" : "lazy"}
               data-active={i === index}
             />
           ))}
-          <figcaption>{illustration}</figcaption>
         </figure>
         <div className="project-passport">
           <div className="project-nav">
@@ -93,11 +120,13 @@ export function FeaturedProjects({ title, text, location, note, previous, next, 
             <span aria-hidden="true">{index + 1} / {count}</span>
             <button type="button" aria-label={next} onClick={() => move(1)}><Arrow /></button>
           </div>
-          <p className="eyebrow">{location}</p>
-          <div aria-live={manual ? "polite" : "off"} aria-atomic="true">
-            <h3 key={current.id} className="title-section project-title">{current.title}</h3>
+          <div className="project-titles" aria-live={manual ? "polite" : "off"} aria-atomic="true">
+            {examples.map((example) => (
+              <h3 key={example.id} className="title-section project-title" aria-hidden={example !== current}>
+                {example.title}
+              </h3>
+            ))}
           </div>
-          <p>{note}</p>
           {action && (action.external
             ? <a className="btn" href={action.to} target="_blank" rel="noopener noreferrer">{action.label}</a>
             : <Link className="btn" to={action.to}>{action.label}</Link>)}

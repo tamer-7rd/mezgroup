@@ -18,6 +18,12 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex" />
         <link rel="icon" href="data:," />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous"
+          href="/fonts/montserrat/montserrat-latin-wght-normal.woff2" />
+        {locale !== "en" && (
+          <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous"
+            href={`/fonts/montserrat/montserrat-${locale === "ru" ? "cyrillic" : "latin-ext"}-wght-normal.woff2`} />
+        )}
         <Links />
       </head>
       <body>

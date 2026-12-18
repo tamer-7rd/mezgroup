@@ -2,10 +2,11 @@ import { statSync } from "node:fs";
 import { locales } from "../app/config/locales.ts";
 import { companyPages, pages, type PageId } from "../app/config/pages.ts";
 import { homeCopy } from "../app/content/home.ts";
+import { images } from "../app/content/images.ts";
 import { content } from "../app/content/index.ts";
 import {
-  teamMembers, cultureStories, customerSegments, featuredProjects, homeImages, placeholderMetrics, productCategories,
-  serviceDirections, serviceSteps, type MemberCopy, confirmedContent,
+  teamMembers, cultureStories, customerSegments, featuredProjects, placeholderMetrics, productCategories,
+  serviceDirections, serviceSteps, confirmedContent,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
 
@@ -75,12 +76,12 @@ for (const locale of locales) {
   validateIds(`${locale}.members`, teamMembers, company.members);
   validateIds(`${locale}.stories`, cultureStories, company.stories);
   const required = [
-    company.label, company.overviewNote, company.teamNote, company.illustration, company.eyebrow,
+    company.label, company.eyebrow,
     ...companyPages.map(({ id }) => [company.pages[id].title, company.pages[id].description]),
-    // A real portrait needs localized alt text; empty slots show the LogoMark instead.
-    ...teamMembers.map(({ id, photo }) => {
-      const member: MemberCopy = company.members[id];
-      return photo === null ? [member.name, member.position] : [member.name, member.position, member.alt];
+    ...teamMembers.map(({ id }) => {
+      const { name, position, alt } = company.members[id];
+      if (alt !== `${name} — ${position}`) throw new Error(`${locale}: incorrect portrait alt for ${id}`);
+      return [name, position, alt];
     }),
     ...cultureStories.map(({ id }) => {
       const story = company.stories[id];
@@ -109,7 +110,7 @@ for (const { level, order, photo } of teamMembers) {
     throw new Error(`Invalid or duplicate team position: ${slot}`);
   }
   positions.add(slot);
-  if (photo !== null) validateImage(photo);
+  if (!photo || photo.width * 5 !== photo.height * 4) throw new Error(`Invalid portrait: ${slot}`);
 }
 
 function validateImage(path: string) {
@@ -125,8 +126,10 @@ for (const story of cultureStories) {
   if (!/^([1-9]\d*) \/ ([1-9]\d*)$/.test(story.ratio)) throw new Error(`Invalid image ratio: ${story.id}`);
 }
 
-const images = new Set([...Object.values(homeImages), ...cultureStories.map((story) => story.image)]);
-for (const image of images) {
+for (const image of Object.values(images)) {
+  if (!image.widths.length || image.widths.at(-1) !== image.width || image.height <= 0) {
+    throw new Error(`Invalid responsive image: ${image.path}`);
+  }
   for (const source of imageSources(image).split(", ")) {
     const [path] = source.split(" ");
     validateImage(path ?? "");
@@ -140,11 +143,11 @@ const pageMaterials: Record<PageId, readonly Material[] | "no content yet"> = {
   about: ["aboutText", "metrics"],
   team: ["team"],
   culture: ["cultureStories"],
-  // Category names, photos and the closing WhatsApp CTA reuse the Home material.
+  // Category names and the closing WhatsApp CTA reuse the Home material.
   products: ["productsPage", "homeContent"],
   // The closing WhatsApp CTA reuses the Home texts.
   services: ["servicesPage", "homeContent"],
-  // The project module shows the Home sample projects.
+  // The project module shows the Home projects.
   portfolio: ["portfolioPage", "homeContent"],
   // The closing WhatsApp CTA reuses the Home texts.
   contact: ["contactPage", "homeContent"],
@@ -153,7 +156,6 @@ const blocked = pages.filter((page) => page.published).flatMap((page) => {
   const needs = pageMaterials[page.id];
   if (needs === "no content yet") return [`${page.id}: ${needs}`];
   const missing: string[] = needs.filter((material) => !confirmedContent[material]);
-  if (needs.includes("team") && teamMembers.some((member) => member.photo === null)) missing.push("team portraits");
   return missing.length ? [`${page.id}: unconfirmed ${missing.join(", ")}`] : [];
 });
 if (blocked.length) throw new Error(`Published pages use placeholder content:\n${blocked.join("\n")}`);
