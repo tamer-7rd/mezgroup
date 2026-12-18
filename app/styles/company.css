@@ -68,6 +68,10 @@
 
   .culture-story > .photo { aspect-ratio: auto; }
   .culture-story img { position: absolute; inset: 0; object-position: center bottom; }
+  /* Slideshow (CultureStory): the next interior fades in on top; the previous one
+     disappears only afterwards, so the frame never dips to the background mid-fade */
+  .culture-story img[data-active] { opacity: 0; transition: opacity 0s linear 1s; }
+  .culture-story img[data-active="true"] { z-index: 1; opacity: 1; transition: opacity 1s var(--ease); }
   .culture-story .panel { padding: var(--module-gap) var(--gutter); }
 
   @media (min-width: 36rem) {
@@ -75,7 +79,7 @@
   }
 
   @media (min-width: 48rem) {
-    /* Let each story follow its own image ratio so landscape photos (4:3) are not cropped vertically on tablets */
+    /* Let each story follow its own image ratio so square (1:1) group frames are not cropped horizontally on tablets */
     .culture-story { min-height: 0; }
     /* Owner-set ratio, but never taller than the visible window below the header */
     .culture-frame { max-height: var(--screen); }

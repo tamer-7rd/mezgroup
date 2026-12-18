@@ -4,6 +4,12 @@
     margin-inline: auto;
   }
 
+  /* Header and Footer run edge to edge at every width (Nowy Styl), only the gutter stays */
+  .site-edge {
+    width: calc(100% - 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
   /* Header — burger left, logo centre, languages right */
   .site-header {
     position: sticky;
@@ -107,7 +113,7 @@
   /* Dim layer travels with the panel (Nowy Styl moves the whole menu layer) */
   .menu-backdrop {
     right: 0;
-    background: rgb(23 25 28 / 0.4);
+    background: var(--dim);
     opacity: 0;
     transform: translateX(-100%);
     transition: transform 0.5s var(--ease), opacity 0.5s var(--ease), visibility 0s linear 0.5s;
@@ -290,9 +296,12 @@
     gap: 2.5rem 1.5rem;
   }
 
+  /* dt comes first in the HTML, the figure is shown above it. In column-reverse "end" is the top:
+     figures in a row share one line even when a label wraps (two-column phones) */
   .stats-list div {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
     align-items: center;
     gap: 0.6rem;
   }
@@ -303,6 +312,40 @@
     line-height: 1;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* After the count (CountUp sets data-count) the suffix rises in. Then, for as long as the
+     figure is shown, a soft accent highlight glides across the digits, rests, and comes again;
+     the figures take turns, so the light travels along the row. Off under reduced motion. */
+  .stats-list dd[data-count] .count-suffix {
+    display: inline-block;
+    opacity: 0;
+    translate: 0 0.3em;
+  }
+
+  .stats-list dd[data-count="done"] .count-suffix {
+    opacity: 1;
+    translate: none;
+    transition: opacity 0.5s var(--ease), translate 0.5s var(--ease);
+  }
+
+  .stats-list dd[data-count="done"] .count-value {
+    background: linear-gradient(100deg, var(--ink) 36%, var(--accent) 50%, var(--ink) 64%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: count-sweep 3s ease-in-out infinite;
+    animation-delay: var(--sweep-delay, 0.15s);
+  }
+
+  .stats-list div:nth-child(2) { --sweep-delay: 0.45s; }
+  .stats-list div:nth-child(3) { --sweep-delay: 0.75s; }
+  .stats-list div:nth-child(4) { --sweep-delay: 1.05s; }
+
+  /* 1.6s glide, then the digits rest in ink; the restart is invisible (ink at both ends) */
+  @keyframes count-sweep {
+    0% { background-position: 100% 0; }
+    54%, 100% { background-position: 0 0; }
   }
 
   .stats-list dt { font-size: 0.9375rem; }

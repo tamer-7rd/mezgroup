@@ -170,11 +170,18 @@ export const teamMembers = [
   { id: "member05", level: 3, order: 2, photo: images.teamSevinc, onHome: false },
 ] as const;
 
+// A story with several images cross-fades through them; the first carries the story's alt text.
 export const cultureStories = [
-  { id: "spaces", image: images.cultureSpaces, ratio: "3 / 4" },
-  { id: "detail", image: images.cultureDetail, ratio: "1 / 1" },
-  { id: "conversation", image: images.cultureConversation, ratio: "3 / 4" },
-  { id: "team", image: images.cultureTeam, ratio: "4 / 3" },
+  {
+    id: "spaces", ratio: "3 / 4",
+    images: [
+      images.cultureSpaces, images.cultureSpacesLounge, images.cultureSpacesExecutive,
+      images.cultureSpacesLivingRoom, images.cultureSpacesReception, images.cultureSpacesHearingHall,
+    ],
+  },
+  { id: "detail", images: [images.cultureDetail], ratio: "1 / 1" },
+  { id: "conversation", images: [images.cultureConversation], ratio: "3 / 4" },
+  { id: "team", images: [images.cultureTeam], ratio: "1 / 1" },
 ] as const;
 
 export type MemberId = (typeof teamMembers)[number]["id"];

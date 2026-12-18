@@ -32,7 +32,7 @@ export const az = {
       member04: { name: "Renat Ləzimov", position: "Qiymət təklifləri üzrə mütəxəssis", alt: "Renat Ləzimov — Qiymət təklifləri üzrə mütəxəssis" },
       member05: { name: "Sevinc Gəncəliyeva", position: "Mühasib", alt: "Sevinc Gəncəliyeva — Mühasib" },
     },
-    eyebrow: "MEZ Group üçün",
+    eyebrow: "MEZ Group-da",
     stories: {
       spaces: {
         title: "Məkan hissi", alt: "Foyedə divan və alçaq masa",

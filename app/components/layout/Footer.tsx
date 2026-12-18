@@ -25,7 +25,7 @@ type Props = {
 export function Footer({ locale, current, copy }: Props) {
   return (
     <footer className="site-footer">
-      <div className="site-width grid gap-8 py-9 md:py-12 lg:grid-cols-[auto_1fr] lg:gap-12 xl:gap-20">
+      <div className="site-edge grid gap-8 py-9 md:py-12 lg:grid-cols-[auto_1fr] lg:gap-12 xl:gap-20">
         <Link to={`/${locale}`} className="self-start justify-self-start" aria-label={`MEZ Group — ${copy.navigation.home}`}>
           <Logo />
         </Link>
@@ -77,7 +77,7 @@ export function Footer({ locale, current, copy }: Props) {
           </section>
         </div>
       </div>
-      <div className="site-width site-footer-base">
+      <div className="site-edge site-footer-base">
         <p>© 2026 MEZ Group</p>
         <p className="footer-credits">
           {copy.credits}{" "}

@@ -79,9 +79,19 @@ Object.entries(groups).forEach(([name, file], index) => {
 build("services/large-room", "02_SecondHero/AI_SecondHero_large_room.jpg");
 build("brand/wood-leather", "08_BrandCulture/BrandCulture_wood_leather.jpg");
 build("culture/spaces", "01_Hero/AI_Hero_lobby.jpg", [1110, 0, 1620, 2160]);
+// The "spaces" story cross-fades through more interiors, cropped 3:4 like the lobby frame.
+for (const [name, source, left] of [
+  ["lounge", "05_Segments/B2B/AI_B2B_CorporateLounge.jpg", 791],
+  ["executive", "05_Segments/B2G/AI_B2G_ExecutiveOffice.jpg", 525],
+  ["living-room", "05_Segments/B2C/AI_B2C_LivingRoom.jpg", 500],
+  ["reception", "05_Segments/B2G/AI_B2G_Reception.jpg", 525],
+  ["hearing-hall", "05_Segments/B2G/AI_B2G_HearingHall.jpg", 525],
+] as const) {
+  build("culture/spaces-" + name, source, [left, 0, 1350, 1800]);
+}
 build("culture/detail", "08_BrandCulture/BrandCulture_leather_seam.jpg", [300, 0, 1800, 1800]);
 build("culture/conversation", "01_Hero/AI_Hero_conference.jpg", [1110, 0, 1620, 2160]);
-build("culture/team", "08_BrandCulture/MEZ_Culture_Team_Group.jpg");
+build("culture/team", "08_BrandCulture/MEZ_Culture_Team_Group.jpg", [276, 0, 1968, 1968]);
 
 // Match the actual filenames, including decomposed accents and the space before .PNG.
 function portrait(name: string, crop: Crop) {

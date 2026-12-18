@@ -122,7 +122,8 @@
 
   .hero-video[data-ready="true"] { opacity: 1; }
 
-  .hero > .photo::after { background: linear-gradient(180deg, rgb(18 16 14 / 0.2), rgb(18 16 14 / 0.5)); }
+  /* The video looks as it does under the open burger menu: the menu's dim layer twice (~64%) */
+  .hero > .photo::after { background: linear-gradient(var(--dim), var(--dim)) var(--dim); }
   .showcase > .photo::after { background: rgb(18 16 14 / 0.42); }
 
   .hero-copy {

@@ -52,7 +52,8 @@
   --line: var(--color-line);
   --panel: var(--color-panel);
   --accent: var(--color-accent);
-  --header-height: 4rem;
+  /* Compact bar like Nowy Styl (55px); a touch taller on desktop for the logo */
+  --header-height: 3.5rem;
   /* Side gutter shared by header, text blocks and full-bleed panels */
   /* Vertical rhythm between modules, measured from the Nowy Styl reference (~64px at 1440) */
   --module-gap: clamp(2.5rem, 4.5vw, 4rem);
@@ -60,10 +61,12 @@
   /* Visible viewport below the sticky header */
   --screen: calc(100svh - var(--header-height));
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Dim layer shared by the open burger menu and the hero video */
+  --dim: rgb(23 25 28 / 0.4);
 }
 
 @media (min-width: 48rem) {
-  :root { --header-height: 4.75rem; }
+  :root { --header-height: 3.75rem; }
 }
 
 @layer base {

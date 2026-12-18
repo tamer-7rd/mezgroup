@@ -1,9 +1,10 @@
 import "./styles/globals.css";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Links, Outlet, Scripts, ScrollRestoration, useLocation, useMatches, useRouteError } from "react-router";
 import { defaultLocale, isLocale } from "./config/locales.ts";
 import { content } from "./content/index.ts";
 import { ErrorPage } from "./routes/not-found.tsx";
+import { smoothWheelScroll } from "./lib/smoothScroll.ts";
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -40,6 +41,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => smoothWheelScroll(), []);
   return <Outlet />;
 }
 

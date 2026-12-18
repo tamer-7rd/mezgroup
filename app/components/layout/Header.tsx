@@ -86,7 +86,7 @@ export function Header({ locale, page, copy }: Props) {
         if (menuOpen && event.key === "Escape") closeMenu();
       }}
     >
-      <div className="site-width site-header-bar">
+      <div className="site-edge site-header-bar">
         <BurgerMenu
           locale={locale}
           current={page.id}
