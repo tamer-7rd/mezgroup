@@ -105,7 +105,7 @@ export function VideoHero({ copy, to }: SectionProps) {
           />
         </div>
         <div className="hero-copy">
-          <h1 id="home-title" className="hero-title">MEZ Group</h1>
+          <h1 id="home-title" className="hero-title">{copy.heroTitle}</h1>
           <p className="hero-tag">{copy.tagline}</p>
           <Link className="btn btn-light hero-action" to={to("about")}>{copy.heroAction}</Link>
         </div>

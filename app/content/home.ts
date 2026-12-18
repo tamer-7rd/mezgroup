@@ -9,7 +9,9 @@ type Four<T> = readonly [T, T, T, T];
 export type HomeCopy = {
   /** Accessible name of a slide indicator; `{current}` and `{total}` are replaced. */
   slideLabel: string;
-  /** PLACEHOLDER until the client sends its slogan (brief Q19 lists one, but not its text). */
+  /** VideoHero headline. PLACEHOLDER until the client sends its slogan (brief Q19 lists one, but not its text). */
+  heroTitle: string;
+  /** VideoHero lead paragraph under the headline. */
   tagline: string;
   scrollDown: string;
   /** Accessible names of the hero video toggle. */
@@ -38,7 +40,8 @@ export type HomeCopy = {
 export const homeCopy = {
   az: {
     slideLabel: "Şəkil {current} / {total}",
-    tagline: "Dövlət qurumları, təşkilatlar və fərdi müştərilər üçün mebel, inventar və avadanlıq təchizatı",
+    heroTitle: "Məkanınızı birlikdə təchiz edək",
+    tagline: "Ofis, təhsil, tibb və laboratoriya məkanları üçün mebel, inventar və avadanlıq təqdim edirik. Dövlət qurumları, təşkilatlar və fərdi müştərilərlə işləyir, məhsul seçimindən çatdırılma və quraşdırmaya qədər bütün mərhələləri öz üzərimizə götürürük.",
     scrollDown: "Növbəti bölməyə keçin",
     videoPause: "Videonu dayandırın",
     videoPlay: "Videonu oynadın",
@@ -172,7 +175,8 @@ export const homeCopy = {
   },
   ru: {
     slideLabel: "Изображение {current} из {total}",
-    tagline: "Поставка мебели, инвентаря и оборудования для государственных учреждений, организаций и частных клиентов",
+    heroTitle: "Обустроим ваше пространство вместе",
+    tagline: "Поставляем мебель, инвентарь и оборудование для офисных, учебных, медицинских и лабораторных помещений. Работаем с государственными учреждениями, организациями и частными клиентами. Берём на себя все этапы от подбора продукции до доставки и монтажа.",
     scrollDown: "Перейти к следующему разделу",
     videoPause: "Остановить видео",
     videoPlay: "Воспроизвести видео",
@@ -306,7 +310,8 @@ export const homeCopy = {
   },
   en: {
     slideLabel: "Image {current} of {total}",
-    tagline: "Furniture, supplies and equipment for public institutions, organisations and private clients",
+    heroTitle: "Let’s furnish your space together",
+    tagline: "We provide furniture, supplies and equipment for office, educational, medical and laboratory spaces. Working with public institutions, organisations and private clients, we handle every stage from product selection to delivery and installation.",
     scrollDown: "Go to the next section",
     videoPause: "Pause video",
     videoPlay: "Play video",
