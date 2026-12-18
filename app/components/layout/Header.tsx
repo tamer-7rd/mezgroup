@@ -15,8 +15,42 @@ type Props = {
 
 export function Header({ locale, page, copy }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const header = useRef<HTMLElement>(null);
   const menuTrigger = useRef<HTMLButtonElement>(null);
+
+  // Hide on scroll down, reveal on scroll up; stays put while the menu is open
+  useEffect(() => {
+    const element = header.current;
+    if (menuOpen || !element) return;
+
+    let lastY = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+
+      if (y <= element.offsetHeight) setHidden(false);
+      // Ignore small jitter (trackpads, iOS bounce); slow scrolling still accumulates
+      else if (Math.abs(delta) < 8) return;
+      // Keep it visible while a keyboard user is focused inside it
+      else if (!element.querySelector(":focus-visible")) setHidden(delta > 0);
+
+      lastY = y;
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const element = header.current;
@@ -39,6 +73,9 @@ export function Header({ locale, page, copy }: Props) {
     <header
       className="site-header"
       ref={header}
+      data-hidden={hidden ? "true" : undefined}
+      // Keyboard users tabbing into a hidden header bring it back
+      onFocus={() => setHidden(false)}
       onBlur={(event) => {
         // WebKit can clear focus when a link inside the header is clicked.
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {

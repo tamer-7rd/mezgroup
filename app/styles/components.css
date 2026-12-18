@@ -11,6 +11,13 @@
     z-index: 40;
     border-bottom: 1px solid var(--line);
     background: var(--canvas);
+    /* Slides away on scroll down, back on scroll up (Header.tsx sets data-hidden).
+       No transform/will-change in the visible state: it would trap the fixed menu panel. */
+    transition: transform 0.4s var(--ease);
+  }
+
+  .site-header[data-hidden="true"] {
+    transform: translateY(-100%);
   }
 
   .site-header-bar {
