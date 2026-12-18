@@ -111,7 +111,7 @@ export const customerSegments = [
  * validate:content refuses to publish a page that still relies on unconfirmed material.
  */
 export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage" | "portfolioPage" | "productsPage", boolean> = {
-  metrics: false, // Statistics figures (placeholderMetrics)
+  metrics: false, // Statistics figures (companyMetrics)
   team: true, // names, positions and portraits (teamMembers)
   homeContent: false, // Home texts, projects and categories
   aboutText: false, // About Company overview
@@ -131,7 +131,8 @@ export const serviceSteps = [
   { id: "supply" },
 ] as const;
 
-// Directions confirmed in the client brief, shown like the Home segments module.
+// Shown like the Home segments module. IDs date from the brief; the copy follows the company's
+// reference letters (2026-12-18): tenders, office furniture and seating, supplies and equipment.
 export const serviceDirections = [
   { id: "tenders", link: "portfolio", images: [images.servicesLargeRoom, images.servicesClassroom, images.servicesMedical] },
   { id: "chairs", link: "products", images: [images.servicesSeating, images.servicesOfficeFurniture, images.servicesCabinets] },
@@ -141,18 +142,19 @@ export const serviceDirections = [
 export type ServiceStepId = (typeof serviceSteps)[number]["id"];
 export type ServiceDirectionId = (typeof serviceDirections)[number]["id"];
 
-// Invented for the local count-up demo. Replace before publication.
-export const placeholderMetrics = [
-  { id: "years", value: 12 },
-  { id: "projects", value: 350 },
-  { id: "clients", value: 120 },
-  { id: "products", value: 1500 },
+// From the company's own reference letters (owner, 2026-12-18): founded in 2023, 70+ procurement
+// contracts in 2024–2026, ten named public customers plus regions and hospitals, eight supply lines.
+export const companyMetrics = [
+  { id: "founded", value: 2023, suffix: "" },
+  { id: "contracts", value: 70, suffix: "+" },
+  { id: "clients", value: 10, suffix: "+" },
+  { id: "directions", value: 8, suffix: "" },
 ] as const;
 
 export type ProjectId = (typeof featuredProjects)[number]["id"];
 export type CategoryId = (typeof productCategories)[number]["id"];
 export type SegmentId = (typeof customerSegments)[number]["id"];
-export type MetricId = (typeof placeholderMetrics)[number]["id"];
+export type MetricId = (typeof companyMetrics)[number]["id"];
 
 // `onHome` picks who also appears in the Home Team section (registry order).
 export const teamMembers = [

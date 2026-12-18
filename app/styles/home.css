@@ -185,18 +185,33 @@
   }
 
   .project-photos img[data-active="true"] { opacity: 1; }
-  /* Stacking all names reserves the tallest title when the slide changes. */
-  .project-titles { display: grid; width: 100%; align-items: center; }
-  .project-title {
+  /* Stacking all slides reserves the tallest title + description so the card height never jumps. */
+  .project-copies { display: grid; width: 100%; align-items: start; }
+  .project-copy {
     grid-area: 1 / 1;
-    font-size: clamp(1.25rem, 2.35vw, 2.125rem);
+    display: grid;
+    align-content: start;
+    gap: 0.85rem;
+  }
+  .project-copy[aria-hidden="true"] { visibility: hidden; }
+  .project-copy[aria-hidden="false"] { animation: project-fade 0.8s var(--ease); }
+
+  .project-title {
+    font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.75rem);
+    line-height: 1.25;
     overflow-wrap: anywhere;
   }
-  .project-title[aria-hidden="true"] { visibility: hidden; }
-  .project-title[aria-hidden="false"] { animation: project-fade 0.8s var(--ease); }
+
+  .project-description {
+    max-width: 36rem;
+    font-size: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+    line-height: 1.6;
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-title[aria-hidden="false"] { animation: none; }
+    .project-copy[aria-hidden="false"] { animation: none; }
   }
 
   @keyframes project-fade {
@@ -213,11 +228,10 @@
     justify-items: start;
     gap: 1rem;
     /* Grey continuation of the photo, same tone and vertical padding as the .panel splits */
-    padding: clamp(2.5rem, 5vw, 5rem) var(--gutter);
+    padding: clamp(2rem, 4vw, 4rem) var(--gutter);
     background: var(--panel);
   }
 
-  .project-passport > p { max-width: 28rem; }
   .project-passport .btn { margin-top: 0.5rem; }
 
   .project-nav {
@@ -382,12 +396,17 @@
     .values p { font-size: 1rem; }
     .split-story:nth-child(odd) > .photo { order: 2; }
     .split-screen { min-height: var(--screen); }
-    /* Nowy Styl project module: photo 60% of the width, 802×582 at 1337px — module height follows the photo */
-    .project { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0; }
     .project > .photo { aspect-ratio: 802 / 582; }
-    /* Same photo-to-text spacing as the .panel split sections */
-    .project-passport { padding-inline: clamp(1.5rem, 5vw, 5.5rem) var(--gutter); }
     .categories li { flex-basis: 40%; }
     .team { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  }
+
+  @media (min-width: 64rem) {
+    /* Nowy Styl project module: photo 60% of the width, 802×582 at 1337px; stacks on tablets so descriptions keep a comfortable measure */
+    .project { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0; }
+    .project-photos { align-self: stretch; min-height: 100%; }
+    /* Same photo-to-text spacing as the .panel split sections */
+    .project-passport { padding: clamp(2rem, 3.5vw, 4rem) var(--gutter) clamp(2rem, 3.5vw, 4rem) clamp(1.5rem, 4.5vw, 4.5rem); }
+    .project-description { max-width: 30rem; }
   }
 }

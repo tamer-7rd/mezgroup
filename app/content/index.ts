@@ -6,7 +6,7 @@ import { homeCopy } from "./home.ts";
 import {
   cultureStories, teamMembers, type MemberCopy, type MemberId,
   customerSegments, featuredProjects, homeMedia, instagram,
-  placeholderMetrics, productCategories, serviceDirections, serviceSteps, type SiteCopy,
+  companyMetrics, productCategories, serviceDirections, serviceSteps, type SiteCopy,
 } from "./shared.ts";
 
 export const content = { az, ru, en } satisfies Record<Locale, SiteCopy>;
@@ -36,14 +36,14 @@ export type HomeContent = ReturnType<typeof getHomeContent>;
 /** Projects in registry order, shared by Home and Portfolio. */
 function getProjectExamples(locale: Locale) {
   const { examples } = homeCopy[locale].projects;
-  return featuredProjects.map((project) => ({ ...project, title: examples[project.id] }));
+  return featuredProjects.map((project) => ({ ...project, ...examples[project.id] }));
 }
 
 export function getStatisticsContent(locale: Locale) {
-  const { title, items, pending } = homeCopy[locale].statistics;
+  const { title, items, note } = homeCopy[locale].statistics;
   return {
-    title, pending,
-    items: placeholderMetrics.map((metric) => ({ ...metric, label: items[metric.id] })),
+    title, note,
+    items: companyMetrics.map((metric) => ({ ...metric, label: items[metric.id] })),
   };
 }
 

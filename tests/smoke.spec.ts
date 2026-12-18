@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 import { pages, pagePath } from "../app/config/pages.ts";
-import { placeholderMetrics } from "../app/content/shared.ts";
+import { companyMetrics } from "../app/content/shared.ts";
 
-const finalCounts = placeholderMetrics.map(({ value }) => `${value}+`);
+const finalCounts = companyMetrics.map(({ value, suffix }) => `${value}${suffix}`);
 const sections = [
   "video-hero", "second-hero", "statistics", "company-values",
   "customer-segments", "featured-projects", "product-categories",

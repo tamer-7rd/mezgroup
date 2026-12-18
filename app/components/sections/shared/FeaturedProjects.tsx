@@ -4,7 +4,7 @@ import { Arrow } from "../../ui/Arrow.tsx";
 import { imageProps, type ResponsiveImage } from "../../../lib/imageSources.ts";
 import { SectionIntro } from "../../ui/SectionIntro.tsx";
 
-export type ProjectExample = { id: string; image: ResponsiveImage; title: string };
+export type ProjectExample = { id: string; image: ResponsiveImage; title: string; description: string };
 
 type Props = {
   title: string;
@@ -107,7 +107,7 @@ export function FeaturedProjects({ title, text, previous, next, examples, action
             <img
               key={example.id}
               {...imageProps(example.image)}
-              sizes="(max-width: 767px) 100vw, 60vw"
+              sizes="(max-width: 1023px) 100vw, 60vw"
               alt=""
               loading={i === target && target !== index ? "eager" : "lazy"}
               data-active={i === index}
@@ -120,11 +120,12 @@ export function FeaturedProjects({ title, text, previous, next, examples, action
             <span aria-hidden="true">{index + 1} / {count}</span>
             <button type="button" aria-label={next} onClick={() => move(1)}><Arrow /></button>
           </div>
-          <div className="project-titles" aria-live={manual ? "polite" : "off"} aria-atomic="true">
+          <div className="project-copies" aria-live={manual ? "polite" : "off"} aria-atomic="true">
             {examples.map((example) => (
-              <h3 key={example.id} className="title-section project-title" aria-hidden={example !== current}>
-                {example.title}
-              </h3>
+              <div key={example.id} className="project-copy" aria-hidden={example !== current}>
+                <h3 className="title-section project-title">{example.title}</h3>
+                <p className="project-description">{example.description}</p>
+              </div>
             ))}
           </div>
           {action && (action.external

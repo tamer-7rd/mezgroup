@@ -3,6 +3,7 @@ import type { CategoryId, MetricId, ProjectId, SegmentId } from "./shared.ts";
 
 type Entry = readonly [title: string, description: string];
 type Story = { eyebrow: string; title: string; text: string };
+type ProjectCopy = { title: string; description: string };
 type Four<T> = readonly [T, T, T, T];
 
 export type HomeCopy = {
@@ -13,13 +14,13 @@ export type HomeCopy = {
   scrollDown: string;
   heroAction: string;
   direction: Story & { action: string };
-  statistics: { title: string; items: Record<MetricId, string>; pending: string };
+  statistics: { title: string; items: Record<MetricId, string>; note: string };
   values: { title: string; items: Four<Entry> };
   segments: { title: string; text: string; action: string; items: Record<SegmentId, Story> };
   projects: {
     title: string;
     text: string;
-    examples: Record<ProjectId, string>;
+    examples: Record<ProjectId, ProjectCopy>;
     previous: string;
     next: string;
     action: string;
@@ -34,70 +35,100 @@ export type HomeCopy = {
 export const homeCopy = {
   az: {
     slideLabel: "Şəkil {current} / {total}",
-    tagline: "Tenderlər və fərdi sifarişlər üçün kreslo və mebel aksesuarları",
+    tagline: "Dövlət qurumları, təşkilatlar və fərdi müştərilər üçün mebel, inventar və avadanlıq təchizatı",
     scrollDown: "Növbəti bölməyə keçin",
     heroAction: "Haqqımızda daha ətraflı",
     direction: {
       eyebrow: "Əsas fəaliyyət istiqamətimiz",
-      title: "Kreslo və mebel aksesuarlarının təchizatı",
-      text: "Dövlət və özəl sektor tenderlərində iştirak edir, fərdi sifarişləri yerinə yetiririk.",
+      title: "Mebel, inventar və avadanlıqların təchizatı",
+      text: "2023-cü ildən dövlət satınalmalarında iştirak edir, malların təchizatını, çatdırılmasını və quraşdırılmasını həyata keçiririk.",
       action: "Xidmətlər haqqında",
     },
     statistics: {
       title: "Rəqəmlərlə MEZ Group",
       items: {
-        years: "İllik təcrübə",
-        projects: "Tamamlanmış layihə",
-        clients: "Korporativ müştəri",
-        products: "Məhsul çeşidi",
+        founded: "Təsis ili",
+        contracts: "Dövlət satınalma müqaviləsi",
+        clients: "Dövlət sifarişçisi",
+        directions: "Təchizat istiqaməti",
       },
-      pending: "Rəqəmlər nümayiş üçün şərtidir və şirkətin göstəriciləri deyil. Real göstəricilər təsdiqdən sonra əlavə olunacaq.",
+      note: "Göstəricilər şirkətin 2024–2026-cı illər üzrə satınalma müqavilələrinə əsaslanır.",
     },
     values: {
       title: "Uğurumuzun əsasını təşkil edən dəyərlər",
       items: [
-        ["Peşəkar yanaşma", "Əvvəlcə müştərinin tələbini öyrənir, sonra məhsulu seçir və təchizatı təşkil edirik."],
-        ["Keyfiyyət və funksionallıq", "Yalnız xarici görünüşə deyil, materiallara və erqonomikaya da diqqət yetiririk."],
-        ["Geniş məhsul çeşidi", "Ofis və rəhbər kresloları, erqonomik modellər və mebel aksesuarları."],
-        ["Etibarlı əməkdaşlıq", "Verdiyimiz sözə əməl edir, təchizatdan sonra da əlaqədə qalırıq."],
+        ["Tələblərə uyğunluq", "Malları satınalma şərtlərinə, texniki spesifikasiyalara və sifarişçinin tələblərinə uyğun təmin edirik."],
+        ["Öhdəliklərə sadiqlik", "Müqavilə öhdəliklərinin icrasına — malların vaxtında çatdırılmasına və tələb olunduqda quraşdırılmasına xüsusi diqqət yetiririk."],
+        ["Geniş çeşid", "Ofis, tibb, təhsil və laboratoriya mebelindən jalüz və bərk inventara qədər."],
+        ["Öz anbar bazamız", "Bakıdakı anbarımız malların saxlanılmasını, komplektləşdirilməsini və sifarişçilərə vaxtında çatdırılmasını təmin edir."],
       ],
     },
     segments: {
       title: "Hər məkan üçün doğru həll",
-      text: "Dövlət qurumları, şirkətlər və fərdi müştərilərlə işləyirik.",
+      text: "Dövlət qurumları, təşkilatlar və fərdi müştərilərlə işləyirik.",
       action: "Ətraflı",
       items: {
         b2g: {
           eyebrow: "Dövlət qurumları və tenderlər",
-          title: "Dövlət sektoru üçün təchizat",
-          text: "Qurumlar, auditoriyalar və zallar üçün kreslo və aksesuarlar. Təklifi tenderin texniki tapşırığına uyğun hazırlayırıq.",
+          title: "Dövlət satınalmaları üzrə təchizat",
+          text: "Nazirliklər, xəstəxanalar, universitetlər, icra hakimiyyətləri və digər dövlət qurumları üçün mebel və inventar. Təklifi satınalmanın texniki tələblərinə uyğun hazırlayırıq.",
         },
         b2b: {
           eyebrow: "Biznes və korporativ müştərilər",
-          title: "Ofislər və iclas otaqları üçün kreslolar",
-          text: "İş yerləri, rəhbər kabinetləri və iclas otaqları üçün modellər seçirik.",
+          title: "Ofis və inzibati binalar üçün",
+          text: "İş yerləri, rəhbər kabinetləri və iclas otaqları üçün mebel, kreslo və avadanlıq — çatdırılma və quraşdırma ilə.",
         },
         b2c: {
           eyebrow: "Fərdi müştərilər",
-          title: "Ev üçün kreslo",
-          text: "Ev ofisi və ya qonaq otağı üçün rahat kreslo seçməyə kömək edirik.",
+          title: "Ev və ev ofisi üçün",
+          text: "Ev ofisi və ya qonaq otağı üçün kreslo və mebel seçməyə kömək edirik.",
         },
       },
     },
     projects: {
       title: "Seçilmiş layihələr",
-      text: "Dövlət qurumları, elm və təhsil müəssisələri.",
+      text: "2024–2026-cı illərdə nazirliklər və dövlət qurumları, elm, təhsil və səhiyyə müəssisələri ilə əməkdaşlıq.",
       examples: {
-        justice: "Azərbaycan Respublikası Ədliyyə Nazirliyi",
-        accounts: "Azərbaycan Respublikası Hesablama Palatası",
-        transport: "Azərbaycan Respublikası Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi",
-        defense: "Azərbaycan Respublikası Müdafiə Sənayesi Nazirliyi",
-        energy: "Azərbaycan Respublikası Energetika Nazirliyi",
-        diaspora: "Azərbaycan Respublikası Diasporla İş üzrə Dövlət Komitəsi",
-        medicine: "Azərbaycan Tibb Universiteti",
-        sciences: "Azərbaycan Milli Elmlər Akademiyasının elmi-tədqiqat institutları",
-        administration: "Prezident yanında Dövlət İdarəçilik Akademiyası",
-        appeal: "Bakı Apellyasiya Məhkəməsi",
+        justice: {
+          title: "Azərbaycan Respublikası Ədliyyə Nazirliyi",
+          description: "Azərbaycan Respublikasının Ədliyyə Nazirliyi ədliyyə sahəsində dövlət siyasətini həyata keçirən mərkəzi icra hakimiyyəti orqanıdır. Nazirliyin fəaliyyət istiqamətlərinə notariat işinin təşkili, vətəndaşlıq vəziyyəti aktlarının dövlət qeydiyyatı, məhkəmə qərarlarının icrası, habelə penitensiar və probasiya xidmətlərinin təşkili daxildir.",
+        },
+        accounts: {
+          title: "Azərbaycan Respublikası Hesablama Palatası",
+          description: "Azərbaycan Respublikasının Hesablama Palatası dövlət maliyyəsinə kənar nəzarəti həyata keçirən ali audit orqanıdır. Palata dövlət vəsaitlərinin istifadəsini audit edir, dövlət büdcəsinin layihəsi və icrası barədə rəylər hazırlayaraq onları Milli Məclisə təqdim edir.",
+        },
+        transport: {
+          title: "Azərbaycan Respublikası Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi",
+          description: "Azərbaycan Respublikasının Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi nəqliyyat, rabitə, elektron hökumət və yüksək texnologiyalar sahələrində dövlət siyasətini həyata keçirir. Nazirliyin fəaliyyət dairəsinə dəniz nəqliyyatı və mülki aviasiya, telekommunikasiya və poçt xidmətləri, eləcə də rəqəmsallaşma və innovasiyaların tətbiqi daxildir.",
+        },
+        defense: {
+          title: "Azərbaycan Respublikası Müdafiə Sənayesi Nazirliyi",
+          description: "Azərbaycan Respublikasının Müdafiə Sənayesi Nazirliyi müdafiə sənayesi sahəsində dövlət siyasətini həyata keçirən mərkəzi icra hakimiyyəti orqanıdır. Nazirlik tabeliyindəki müəssisələrin fəaliyyətini əlaqələndirir, sahə üzrə elmi-tədqiqat işlərinin təşkilində və istehsal potensialının inkişafında iştirak edir.",
+        },
+        energy: {
+          title: "Azərbaycan Respublikası Energetika Nazirliyi",
+          description: "Azərbaycan Respublikasının Energetika Nazirliyi yanacaq və energetika sahəsində dövlət siyasətini həyata keçirir və sahənin tənzimlənməsində iştirak edir. Fəaliyyətinin əsas istiqamətləri enerji resurslarından səmərəli istifadə, enerji təhlükəsizliyinin təmin olunması və bərpa olunan enerji mənbələrinin inkişafıdır.",
+        },
+        diaspora: {
+          title: "Azərbaycan Respublikası Diasporla İş üzrə Dövlət Komitəsi",
+          description: "Azərbaycan Respublikasının Diasporla İş üzrə Dövlət Komitəsi xaricdə yaşayan azərbaycanlılarla əlaqələr sahəsində dövlət siyasətini həyata keçirir. Komitə diaspor təşkilatları ilə əməkdaşlıq edir, Azərbaycanla əlaqələrin möhkəmləndirilməsinə, ana dilinin və mədəni irsin qorunmasına yönələn təşəbbüsləri dəstəkləyir.",
+        },
+        medicine: {
+          title: "Azərbaycan Tibb Universiteti",
+          description: "Azərbaycan Tibb Universiteti tibb, stomatologiya, əczaçılıq və ictimai səhiyyə üzrə mütəxəssislər hazırlayan ali təhsil və elmi-tədqiqat müəssisəsidir. Universitetdə tədris elmi araşdırmalarla əlaqələndirilir, tədris klinikaları isə tələbələrin və rezidentlərin praktiki hazırlığı üçün baza rolunu oynayır.",
+        },
+        sciences: {
+          title: "Azərbaycan Milli Elmlər Akademiyasının elmi-tədqiqat institutları",
+          description: "Azərbaycan Milli Elmlər Akademiyasının elmi-tədqiqat institutları müxtəlif elmi istiqamətlər üzrə ixtisaslaşmış müəssisələrdir. Humanitar və ictimai elmlər üzrə fəaliyyət göstərən institutlar Azərbaycan tarixini, dilini, ədəbiyyatını və mədəni irsini araşdırır, həmçinin arxeologiya, fəlsəfə və sosiologiya sahələrində tədqiqatlar aparır.",
+        },
+        administration: {
+          title: "Prezident yanında Dövlət İdarəçilik Akademiyası",
+          description: "Azərbaycan Respublikasının Prezidenti yanında Dövlət İdarəçilik Akademiyası dövlət idarəçiliyi sahəsi üçün mütəxəssislər hazırlayan ali təhsil və tədqiqat müəssisəsidir. Akademiya bakalavriat, magistratura və doktorantura səviyyələrində təhsil verir, dövlət qulluqçularının ixtisasartırmasını təşkil edir və dövlət idarəçiliyi üzrə elmi araşdırmalar aparır.",
+        },
+        appeal: {
+          title: "Bakı Apellyasiya Məhkəməsi",
+          description: "Bakı Apellyasiya Məhkəməsi ərazi yurisdiksiyasına aid olan birinci instansiya məhkəmələrinin məhkəmə aktlarına apellyasiya qaydasında baxan məhkəmə orqanıdır. Məhkəmə mülki, kommersiya, inzibati və cinayət işləri üzrə verilən apellyasiya şikayətlərinə və protestlərinə baxır.",
+        },
       },
       previous: "Əvvəlki nümunə",
       next: "Növbəti nümunə",
@@ -128,7 +159,7 @@ export const homeCopy = {
     },
     contact: {
       title: "Sifarişinizi müzakirə edək",
-      text: "Məhsul seçimi, sifariş şərtləri və tenderlər üzrə suallarınızı cavablandırırıq.",
+      text: "Satınalma, məhsul seçimi, çatdırılma və quraşdırma üzrə suallarınızı cavablandırırıq.",
       whatsapp: "WhatsApp-da yazın",
       phoneLabel: "Tel:",
     },
@@ -136,70 +167,100 @@ export const homeCopy = {
   },
   ru: {
     slideLabel: "Изображение {current} из {total}",
-    tagline: "Кресла и мебельные аксессуары для тендеров и индивидуальных заказов",
+    tagline: "Поставка мебели, инвентаря и оборудования для государственных учреждений, организаций и частных клиентов",
     scrollDown: "Перейти к следующему разделу",
     heroAction: "Подробнее о нас",
     direction: {
       eyebrow: "Основное направление",
-      title: "Поставка кресел и мебельных аксессуаров",
-      text: "Участвуем в государственных и частных тендерах и выполняем индивидуальные заказы.",
+      title: "Поставка мебели, инвентаря и оборудования",
+      text: "С 2023 года участвуем в государственных закупках: поставляем, доставляем и устанавливаем мебель и инвентарь.",
       action: "Подробнее об услугах",
     },
     statistics: {
       title: "MEZ Group в цифрах",
       items: {
-        years: "Лет опыта",
-        projects: "Завершённых проектов",
-        clients: "Корпоративных клиентов",
-        products: "Позиций в ассортименте",
+        founded: "Год основания",
+        contracts: "Контрактов по госзакупкам",
+        clients: "Государственных заказчиков",
+        directions: "Направлений поставок",
       },
-      pending: "Цифры условные, приведены для демонстрации и не являются показателями компании. Реальные данные появятся после подтверждения.",
+      note: "Показатели основаны на контрактах компании по закупкам за 2024–2026 годы.",
     },
     values: {
       title: "Ценности, на которых строится наш успех",
       items: [
-        ["Профессиональный подход", "Сначала разбираемся в задаче клиента, затем подбираем продукцию и организуем поставку."],
-        ["Качество и функциональность", "Смотрим на материалы и эргономику, а не только на внешний вид."],
-        ["Широкий ассортимент", "Офисные и руководительские кресла, эргономичные модели и мебельные аксессуары."],
-        ["Надёжное сотрудничество", "Выполняем договорённости и остаёмся на связи после поставки."],
+        ["Соответствие требованиям", "Поставляем товары в соответствии с условиями закупки, техническими спецификациями и требованиями заказчика."],
+        ["Верность обязательствам", "Уделяем особое внимание исполнению контрактов: своевременной доставке и, при необходимости, монтажу."],
+        ["Широкий ассортимент", "От офисной, медицинской, учебной и лабораторной мебели до жалюзи и твёрдого инвентаря."],
+        ["Собственный склад", "Склад в Баку позволяет хранить и комплектовать товары и своевременно доставлять их заказчикам."],
       ],
     },
     segments: {
       title: "Верное решение для каждого пространства",
-      text: "Работаем с государственными учреждениями, компаниями и частными клиентами.",
+      text: "Работаем с государственными учреждениями, организациями и частными клиентами.",
       action: "Подробнее",
       items: {
         b2g: {
           eyebrow: "Госучреждения и тендеры",
-          title: "Поставки для государственного сектора",
-          text: "Кресла и аксессуары для учреждений, аудиторий и залов. Готовим предложение по техническому заданию тендера.",
+          title: "Поставки по государственным закупкам",
+          text: "Мебель и инвентарь для министерств, больниц, университетов, исполнительных властей и других госучреждений. Готовим предложение по техническим требованиям закупки.",
         },
         b2b: {
           eyebrow: "Бизнес и корпоративные клиенты",
-          title: "Кресла для офисов и переговорных",
-          text: "Подбираем модели для рабочих мест, кабинетов руководителей и переговорных комнат.",
+          title: "Для офисов и административных зданий",
+          text: "Мебель, кресла и оборудование для рабочих мест, кабинетов руководителей и переговорных — с доставкой и монтажом.",
         },
         b2c: {
           eyebrow: "Частные клиенты",
-          title: "Кресло для дома",
-          text: "Помогаем выбрать удобное кресло для домашнего кабинета или гостиной.",
+          title: "Для дома и домашнего офиса",
+          text: "Помогаем выбрать кресло и мебель для домашнего кабинета или гостиной.",
         },
       },
     },
     projects: {
       title: "Избранные проекты",
-      text: "Государственные органы, научные и образовательные учреждения.",
+      text: "В 2024–2026 годах — министерства и госорганы, научные, образовательные и медицинские учреждения.",
       examples: {
-        justice: "Министерство юстиции Азербайджанской Республики",
-        accounts: "Счётная палата Азербайджанской Республики",
-        transport: "Министерство цифрового развития и транспорта Азербайджанской Республики",
-        defense: "Министерство оборонной промышленности Азербайджанской Республики",
-        energy: "Министерство энергетики Азербайджанской Республики",
-        diaspora: "Государственный комитет Азербайджанской Республики по работе с диаспорой",
-        medicine: "Азербайджанский медицинский университет",
-        sciences: "Научно-исследовательские институты Национальной академии наук Азербайджана",
-        administration: "Академия государственного управления при Президенте Азербайджанской Республики",
-        appeal: "Бакинский апелляционный суд",
+        justice: {
+          title: "Министерство юстиции Азербайджанской Республики",
+          description: "Министерство юстиции Азербайджанской Республики реализует государственную политику в сфере юстиции. К его основным направлениям работы относятся организация нотариальной деятельности, государственная регистрация актов гражданского состояния, исполнение судебных решений, а также работа пенитенциарной системы и службы пробации.",
+        },
+        accounts: {
+          title: "Счётная палата Азербайджанской Республики",
+          description: "Счётная палата Азербайджанской Республики является высшим органом аудита и осуществляет внешний контроль в сфере государственных финансов. Она проверяет использование государственных средств и представляет в Милли Меджлис заключения по проекту государственного бюджета и его исполнению.",
+        },
+        transport: {
+          title: "Министерство цифрового развития и транспорта Азербайджанской Республики",
+          description: "Министерство цифрового развития и транспорта Азербайджанской Республики реализует государственную политику в сфере транспорта, связи, электронного правительства и высоких технологий. В его компетенцию входят морской транспорт и гражданская авиация, телекоммуникации и почтовые услуги, а также развитие цифровых сервисов и внедрение новых технологий.",
+        },
+        defense: {
+          title: "Министерство оборонной промышленности Азербайджанской Республики",
+          description: "Министерство оборонной промышленности Азербайджанской Республики реализует государственную политику в сфере оборонной промышленности. Оно координирует деятельность подведомственных предприятий, участвует в организации отраслевых исследований и развитии производственного потенциала.",
+        },
+        energy: {
+          title: "Министерство энергетики Азербайджанской Республики",
+          description: "Министерство энергетики Азербайджанской Республики реализует государственную политику в топливно-энергетической сфере и участвует в регулировании отрасли. В числе его приоритетов — эффективное использование энергоресурсов, обеспечение энергетической безопасности и развитие возобновляемых источников энергии.",
+        },
+        diaspora: {
+          title: "Государственный комитет Азербайджанской Республики по работе с диаспорой",
+          description: "Государственный комитет Азербайджанской Республики по работе с диаспорой реализует государственную политику в отношении азербайджанцев, проживающих за рубежом. Комитет сотрудничает с диаспоральными организациями и поддерживает инициативы по укреплению связей с Азербайджаном, сохранению азербайджанского языка и культурного наследия.",
+        },
+        medicine: {
+          title: "Азербайджанский медицинский университет",
+          description: "Азербайджанский медицинский университет является образовательным и научно-исследовательским учреждением, которое готовит специалистов в области медицины, стоматологии, фармации и общественного здравоохранения. Обучение сочетается с научной работой, а университетские клиники служат базой для практической подготовки студентов и резидентов.",
+        },
+        sciences: {
+          title: "Научно-исследовательские институты Национальной академии наук Азербайджана",
+          description: "Научно-исследовательские институты Национальной академии наук Азербайджана специализируются на различных научных направлениях. Институты гуманитарного и общественного профиля изучают историю, язык, литературу и культурное наследие Азербайджана, а также ведут исследования в области археологии, философии и социологии.",
+        },
+        administration: {
+          title: "Академия государственного управления при Президенте Азербайджанской Республики",
+          description: "Академия государственного управления при Президенте Азербайджанской Республики является высшим учебным и научно-исследовательским учреждением, которое готовит специалистов в сфере государственного управления. Академия ведёт подготовку на уровнях бакалавриата, магистратуры и докторантуры, организует повышение квалификации госслужащих и проводит исследования в области управления.",
+        },
+        appeal: {
+          title: "Бакинский апелляционный суд",
+          description: "Бакинский апелляционный суд пересматривает судебные акты судов первой инстанции, входящих в его территориальную юрисдикцию. Он рассматривает апелляционные жалобы и протесты по гражданским, коммерческим, административным и уголовным делам.",
+        },
       },
       previous: "Предыдущий пример",
       next: "Следующий пример",
@@ -230,7 +291,7 @@ export const homeCopy = {
     },
     contact: {
       title: "Обсудим ваш заказ",
-      text: "Поможем с выбором мебели и ответим на вопросы об условиях заказа и тендерных поставках.",
+      text: "Ответим на вопросы о закупках, выборе продукции, доставке и монтаже.",
       whatsapp: "Написать в WhatsApp",
       phoneLabel: "Тел:",
     },
@@ -238,70 +299,100 @@ export const homeCopy = {
   },
   en: {
     slideLabel: "Image {current} of {total}",
-    tagline: "Chairs and furniture accessories for tenders and custom orders",
+    tagline: "Furniture, supplies and equipment for public institutions, organisations and private clients",
     scrollDown: "Go to the next section",
     heroAction: "Read more about us",
     direction: {
       eyebrow: "Our core focus",
-      title: "Supplying chairs and furniture accessories",
-      text: "We take part in public and private tenders and handle individual orders.",
+      title: "Supplying furniture, supplies and equipment",
+      text: "Since 2023 we have taken part in public procurement, supplying, delivering and installing furniture and equipment.",
       action: "About our services",
     },
     statistics: {
       title: "MEZ Group in figures",
       items: {
-        years: "Years of experience",
-        projects: "Completed projects",
-        clients: "Corporate clients",
-        products: "Products in range",
+        founded: "Year founded",
+        contracts: "Public procurement contracts",
+        clients: "Public-sector customers",
+        directions: "Supply lines",
       },
-      pending: "These figures are placeholders for demonstration, not company data. Real figures will be added once confirmed.",
+      note: "Figures are based on the company’s procurement contracts for 2024–2026.",
     },
     values: {
       title: "The values behind our success",
       items: [
-        ["A professional approach", "We start by understanding the client’s task, then select products and arrange delivery."],
-        ["Quality and function", "We look at materials and ergonomics, not just appearance."],
-        ["A wide product range", "Office and executive chairs, ergonomic models and furniture accessories."],
-        ["Reliable partnership", "We keep our commitments and stay in touch after delivery."],
+        ["Meeting requirements", "We supply goods in line with the procurement terms, technical specifications and the customer’s requirements."],
+        ["Keeping our commitments", "We pay close attention to fulfilling contracts: on-time delivery and installation where required."],
+        ["A wide range", "From office, medical, educational and laboratory furniture to blinds and durable goods."],
+        ["Our own warehouse", "Our warehouse in Baku lets us store goods, assemble orders and deliver them to customers on time."],
       ],
     },
     segments: {
       title: "The right solution for every space",
-      text: "We work with public institutions, companies and private clients.",
+      text: "We work with public institutions, organisations and private clients.",
       action: "Learn more",
       items: {
         b2g: {
           eyebrow: "Public institutions & tenders",
-          title: "Supply for the public sector",
-          text: "Chairs and accessories for institutions, auditoriums and halls. We prepare offers to match the tender specification.",
+          title: "Public procurement supply",
+          text: "Furniture and supplies for ministries, hospitals, universities, executive authorities and other public bodies. We prepare offers to match the procurement’s technical requirements.",
         },
         b2b: {
           eyebrow: "Businesses & corporate clients",
-          title: "Chairs for offices and meeting rooms",
-          text: "We select models for workstations, executive offices and meeting rooms.",
+          title: "For offices and administrative buildings",
+          text: "Furniture, chairs and equipment for workstations, executive offices and meeting rooms, with delivery and installation.",
         },
         b2c: {
           eyebrow: "Private clients",
-          title: "A chair for your home",
-          text: "We help you choose a comfortable chair for a home office or living room.",
+          title: "For your home and home office",
+          text: "We help you choose a chair and furniture for a home office or living room.",
         },
       },
     },
     projects: {
       title: "Featured projects",
-      text: "Government bodies, research and educational institutions.",
+      text: "2024–2026: ministries and public bodies, research, educational and medical institutions.",
       examples: {
-        justice: "Ministry of Justice of the Republic of Azerbaijan",
-        accounts: "Chamber of Accounts of the Republic of Azerbaijan",
-        transport: "Ministry of Digital Development and Transport of the Republic of Azerbaijan",
-        defense: "Ministry of Defense Industry of the Republic of Azerbaijan",
-        energy: "Ministry of Energy of the Republic of Azerbaijan",
-        diaspora: "State Committee on Work with Diaspora of the Republic of Azerbaijan",
-        medicine: "Azerbaijan Medical University",
-        sciences: "Research Institutes of the Azerbaijan National Academy of Sciences",
-        administration: "Academy of Public Administration under the President of the Republic of Azerbaijan",
-        appeal: "Baku Court of Appeal",
+        justice: {
+          title: "Ministry of Justice of the Republic of Azerbaijan",
+          description: "The Ministry of Justice of the Republic of Azerbaijan is the central executive authority responsible for implementing national justice policy. Its work includes overseeing notarial services and civil registration, enforcing court decisions, and administering the penitentiary and probation services.",
+        },
+        accounts: {
+          title: "Chamber of Accounts of the Republic of Azerbaijan",
+          description: "The Chamber of Accounts of the Republic of Azerbaijan is the country’s supreme audit institution, providing external oversight of public finances. It audits the use of public funds and submits opinions to the Milli Majlis on the draft state budget and its implementation.",
+        },
+        transport: {
+          title: "Ministry of Digital Development and Transport of the Republic of Azerbaijan",
+          description: "The Ministry of Digital Development and Transport of the Republic of Azerbaijan implements national policy on transport, communications, e-government and advanced technologies. Its remit includes maritime transport and civil aviation, telecommunications and postal services, as well as the development of digital services and the adoption of new technologies.",
+        },
+        defense: {
+          title: "Ministry of Defense Industry of the Republic of Azerbaijan",
+          description: "The Ministry of Defense Industry of the Republic of Azerbaijan is the central executive authority responsible for implementing national policy in the defense industry. It coordinates the enterprises it oversees and contributes to organizing sector research and developing industrial capacity.",
+        },
+        energy: {
+          title: "Ministry of Energy of the Republic of Azerbaijan",
+          description: "The Ministry of Energy of the Republic of Azerbaijan implements national policy for the fuel and energy sector and contributes to its regulation. Its priorities include the efficient use of energy resources, energy security, and the development of renewable energy sources.",
+        },
+        diaspora: {
+          title: "State Committee on Work with Diaspora of the Republic of Azerbaijan",
+          description: "The State Committee on Work with Diaspora of the Republic of Azerbaijan implements national policy concerning Azerbaijanis living abroad. It works with diaspora organizations and supports initiatives that strengthen ties with Azerbaijan and help preserve the Azerbaijani language and cultural heritage.",
+        },
+        medicine: {
+          title: "Azerbaijan Medical University",
+          description: "Azerbaijan Medical University is a higher education and research institution that trains specialists in medicine, dentistry, pharmacy and public health. Its academic programs are complemented by scientific research, while its teaching clinics provide practical training for students and residents.",
+        },
+        sciences: {
+          title: "Research Institutes of the Azerbaijan National Academy of Sciences",
+          description: "The research institutes of the Azerbaijan National Academy of Sciences specialize in a range of academic disciplines. Its humanities and social science institutes study Azerbaijan’s history, language, literature and cultural heritage, alongside research in archaeology, philosophy and sociology.",
+        },
+        administration: {
+          title: "Academy of Public Administration under the President of the Republic of Azerbaijan",
+          description: "The Academy of Public Administration under the President of the Republic of Azerbaijan is a higher education and research institution that trains public administration specialists. It offers undergraduate, master’s and doctoral programs, provides professional development for civil servants, and conducts research in public administration.",
+        },
+        appeal: {
+          title: "Baku Court of Appeal",
+          description: "The Baku Court of Appeal reviews rulings issued by first-instance courts within its territorial jurisdiction. It hears appeals and appellate protests in civil, commercial, administrative and criminal cases.",
+        },
       },
       previous: "Previous example",
       next: "Next example",
@@ -332,7 +423,7 @@ export const homeCopy = {
     },
     contact: {
       title: "Let’s discuss your order",
-      text: "For help choosing furniture or questions about orders and tenders, contact our team.",
+      text: "Questions about procurement, choosing products, delivery or installation? Contact our team.",
       whatsapp: "Message us on WhatsApp",
       phoneLabel: "Tel:",
     },

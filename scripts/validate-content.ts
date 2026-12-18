@@ -5,7 +5,7 @@ import { homeCopy } from "../app/content/home.ts";
 import { images } from "../app/content/images.ts";
 import { content } from "../app/content/index.ts";
 import {
-  teamMembers, cultureStories, customerSegments, featuredProjects, placeholderMetrics, productCategories,
+  teamMembers, cultureStories, customerSegments, featuredProjects, companyMetrics, productCategories,
   serviceDirections, serviceSteps, confirmedContent,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
@@ -38,7 +38,7 @@ for (const locale of locales) {
   validateIds(`${locale}.projects`, featuredProjects, home.projects.examples);
   validateIds(`${locale}.categories`, productCategories, home.categories.items);
   validateIds(`${locale}.segments`, customerSegments, home.segments.items);
-  validateIds(`${locale}.statistics`, placeholderMetrics, home.statistics.items);
+  validateIds(`${locale}.statistics`, companyMetrics, home.statistics.items);
   for (const [key, value] of Object.entries(home)) {
     const text = typeof value === "function" ? value("https://example.invalid/" + locale) : value;
     if (strings(text).some((entry) => typeof entry !== "string" || !entry.trim())) {
