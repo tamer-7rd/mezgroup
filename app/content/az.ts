@@ -14,16 +14,16 @@ export const az = {
   company: {
     label: "Şirkət bölmələri",
     pages: {
-      about: { title: "Şirkət haqqında", description: "MEZ Group 2023-cü ildən dövlət qurumlarına və təşkilatlara mebel, inventar və avadanlıq təchiz edir." },
+      about: { title: "Şirkət haqqında", description: "2023-cü ildə təsis edilmiş MEZ Group dövlət qurumları və təşkilatlar üçün mebel, inventar və avadanlıq təchizatını həyata keçirir." },
       team: { title: "Komandamız", description: "MEZ Group komandasının üzvləri və vəzifələri." },
       culture: { title: "MEZ Group Mədəniyyəti", description: "Məkan, detallar, ünsiyyət və rahatlıq haqqında dörd hekayə — MEZ Group-un dəyərləri." },
     },
     overview: [
-      "“MEZ GROUP” MMC 2023-cü ildə təsis edilmişdir. Şirkət Azərbaycan Respublikasının dövlət qurumları, publik hüquqi şəxslər və digər təşkilatlar tərəfindən keçirilən satınalma prosedurlarında iştirak edir və mebel, inventar və müxtəlif təyinatlı avadanlıqların təchizatı sahəsində təcrübəyə malikdir.",
+      "“MEZ GROUP” MMC 2023-cü ildə təsis edilmişdir. Şirkət Azərbaycan Respublikasının dövlət qurumları, publik hüquqi şəxslər və digər təşkilatlar tərəfindən keçirilən satınalma prosedurlarında iştirak edir; mebel, inventar və müxtəlif təyinatlı avadanlıqların təchizatı sahəsində təcrübəmiz var.",
       "Əsas fəaliyyət istiqamətlərimiz ofis mebellərinin və mebel dəstlərinin, müxtəlif növ bərk inventarların, tibbi və təhsil müəssisələri üçün inventar və avadanlıqların, ofis və inzibati təyinatlı avadanlıqların təchizatıdır. Mebellərin çatdırılmasını, quraşdırılmasını və təhvil verilməsini də həyata keçiririk.",
-      "2024–2026-cı illərdə şirkət 70-dən artıq satınalma layihəsi üzrə müqavilələr əldə etmişdir. Sifarişçilərimiz arasında nazirliklər, Hesablama Palatası, Bakı Apellyasiya Məhkəməsi, Azərbaycan Tibb Universiteti, AMEA-nın elmi-tədqiqat institutları, rayon icra hakimiyyətləri, xəstəxanalar və peşə təhsili mərkəzləri var.",
-      "Bakı şəhərinin Baksöl ərazisində yerləşən anbarımız malların müvəqqəti saxlanılması, çeşidlənməsi, komplektləşdirilməsi və qablaşdırılması üçün istifadə olunur. Bu, sifarişlərin operativ hazırlanmasına və sifarişçilərin ünvanlarına vaxtında çatdırılmasına imkan verir.",
-      "Təchizat prosesinin bütün mərhələlərini — malların əldə edilməsini, daşınmasını, anbarlaşdırılmasını, komplektləşdirilməsini, çatdırılmasını və quraşdırılmasını özümüz təşkil edirik. Malların satınalma şərtlərinə, texniki spesifikasiyalara və sifarişçilərin tələblərinə uyğunluğuna xüsusi diqqət yetiririk.",
+      "2024–2026-cı illərdə 70-dən artıq satınalma layihəsi üzrə müqavilə əldə etmişik. Sifarişçilərimiz arasında nazirliklər, Hesablama Palatası, Bakı Apellyasiya Məhkəməsi, Azərbaycan Tibb Universiteti, Azərbaycan Milli Elmlər Akademiyasının elmi-tədqiqat institutları, rayon icra hakimiyyətləri, xəstəxanalar və peşə təhsili mərkəzləri var.",
+      "Bakı şəhərinin Baksol ərazisində yerləşən anbarımız malların müvəqqəti saxlanılması, çeşidlənməsi, komplektləşdirilməsi və qablaşdırılması üçün istifadə olunur. Bu, sifarişlərin operativ hazırlanmasına və sifarişçilərin ünvanlarına vaxtında çatdırılmasına imkan verir.",
+      "Təchizat prosesinin bütün mərhələlərini — malların əldə edilməsini, daşınmasını, anbarlaşdırılmasını, komplektləşdirilməsini, çatdırılmasını və quraşdırılmasını təşkil edirik. Malların satınalma şərtlərinə, texniki spesifikasiyalara və sifarişçilərin tələblərinə uyğunluğuna xüsusi diqqət yetiririk.",
     ],
     members: {
       member01: { name: "Zaur Bayramalıyev", position: "Direktor", alt: "Zaur Bayramalıyev — Direktor" },
@@ -36,11 +36,11 @@ export const az = {
     stories: {
       spaces: {
         title: "Məkan hissi", alt: "Foyedə divan və alçaq masa",
-        description: "Zalda yerimizi axtaranda əvvəlcə sıralar arasındakı keçidi görürük. Oturduqdan sonra isə səhnənin necə göründüyü önəm daşıyır.",
+        description: "Məkana daxil olanda əvvəlcə proporsiyaları və sərbəstliyi hiss edirik. Mebel otağa uyğun seçildikdə həm işləmək, həm də gözləmək rahat olur.",
       },
       detail: {
         title: "Detallara diqqət", alt: "Dəri üzlükdə tikişin yaxından görünüşü",
-        description: "Kreslonun rəngini uzaqdan görmək olur. Parçanın toxumasını və tikişin necə işləndiyini isə yalnız yaxından hiss edirik.",
+        description: "Mebelin formasını və rəngini uzaqdan görmək olur. Materialın toxumasını və tikişin dəqiqliyini isə yalnız yaxından hiss edirik.",
       },
       conversation: {
         title: "Söhbət üçün yer", alt: "İclas masası boyunca düzülmüş kreslolar",
@@ -65,11 +65,11 @@ export const az = {
     lead: "Malların əldə edilməsindən çatdırılma və quraşdırmaya qədər təchizatın bütün mərhələlərini təşkil edirik.",
     workflowTitle: "İş prosesimiz",
     steps: {
-      request: { title: "Müraciət", text: "Satınalma proseduru, telefon və ya WhatsApp vasitəsilə bizə müraciət edirsiniz." },
-      needs: { title: "Tələblər", text: "Texniki spesifikasiyanı, miqdarı və çatdırılma ünvanlarını dəqiqləşdiririk." },
+      request: { title: "Müraciət", text: "Satınalma prosedurunda iştirak edirik və ya telefon, e-poçt və WhatsApp vasitəsilə müraciətinizi qəbul edirik." },
+      needs: { title: "Tələblər", text: "Texniki spesifikasiya üzrə tələbləri, miqdarı və çatdırılma ünvanlarını müəyyən edirik." },
       selection: { title: "Təklif", text: "Tələblərə uyğun malları seçir və qiymət təklifi hazırlayırıq." },
       agreement: { title: "Müqavilə", text: "Sifarişin həcmini, müddətlərini və təhvil şərtlərini razılaşdırırıq." },
-      supply: { title: "Təchizat və quraşdırma", text: "Malları anbarımızda komplektləşdirir, ünvana çatdırır, quraşdırır və təhvil veririk." },
+      supply: { title: "Təchizat və quraşdırma", text: "Malları anbarımızda hazırlayır, ünvana çatdırır, quraşdırır və təhvil veririk." },
     },
     directionsTitle: "Xidmət istiqamətlərimiz",
     directionsText: "Dövlət satınalmaları, ofis mebeli və oturacaqlar, inventar və avadanlıq təchizatı.",
@@ -84,7 +84,7 @@ export const az = {
       },
       accessories: {
         eyebrow: "Tibb, təhsil və laboratoriya", title: "İnventar və avadanlıq", action: "Məhsullara baxın",
-        text: "Tibbi və təhsil müəssisələri üçün mebel və inventar, laboratoriya mebeli, jalüz və müxtəlif təyinatlı bərk inventar.",
+        text: "Tibbi və təhsil müəssisələri üçün mebel və inventar, laboratoriya mebeli, jalüz, müxtəlif təyinatlı avadanlıq və bərk inventar.",
       },
     },
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının xidmətlər səhifəsindən yazıram (${pageUrl}). Xidmətləriniz haqqında məlumat almaq istərdim.`,
@@ -92,15 +92,15 @@ export const az = {
   portfolioPage: {
     description: "MEZ Group portfeli: 2024–2026-cı illərdə dövlət qurumları üçün mebel, inventar və avadanlıq təchizatı üzrə 70-dən artıq satınalma layihəsi.",
     overview: [
-      "2024–2026-cı illərdə MEZ Group Azərbaycan Respublikasının dövlət qurumları və publik hüquqi şəxsləri tərəfindən keçirilən satınalma prosedurlarında iştirak etmiş və 70-dən artıq satınalma layihəsi üzrə müqavilə əldə etmişdir.",
+      "2024–2026-cı illərdə Azərbaycan Respublikasının dövlət qurumları və publik hüquqi şəxsləri tərəfindən keçirilən satınalma prosedurlarında iştirak etmiş və 70-dən artıq satınalma layihəsi üzrə müqavilə əldə etmişik.",
       "Sifarişçilərimiz arasında nazirliklər, Hesablama Palatası, Bakı Apellyasiya Məhkəməsi, universitetlər və elmi-tədqiqat institutları, Şəki, Şəmkir, Oğuz, İsmayıllı və digər rayonların icra hakimiyyətləri, rayon və şəhər mərkəzi xəstəxanaları, peşə təhsili mərkəzləri var.",
-      "Layihələr ofis mebellərinin və işçi masalarının, kreslo və oturacaqların, sənəd və metal dolabların, tibbi, təhsil və laboratoriya mebelinin, jalüz və müxtəlif təyinatlı bərk inventarın təchizatını əhatə edir.",
+      "Layihələr ofis mebellərinin və işçi masalarının, kreslo və oturacaqların, sənəd və metal dolabların, tibb, təhsil və laboratoriya mebelinin, jalüz, müxtəlif təyinatlı avadanlıq və bərk inventarın təchizatını əhatə edir.",
     ],
     tendersAction: "Bütün tenderlər · etender.gov.az",
   },
   productsPage: {
-    description: "MEZ Group məhsulları: ofis mebeli, kreslo və oturacaqlar, dolablar, tibbi, təhsil və laboratoriya mebeli, jalüz və bərk inventar. Modellərə Instagram səhifəmizdə baxın.",
-    lead: "Ofis, tibb, təhsil və laboratoriya mebeli, kreslo və oturacaqlar, dolablar, jalüz və müxtəlif təyinatlı bərk inventar təchiz edirik. Aşağıda məhsul kateqoriyalarımızla tanış ola, konkret modellərə isə Instagram səhifəmizdə baxa bilərsiniz.",
+    description: "MEZ Group məhsulları: ofis mebeli, kreslo və oturacaqlar, dolablar, tibb, təhsil və laboratoriya mebeli, jalüz, avadanlıq və bərk inventar. Modellər Instagram səhifəmizdə.",
+    lead: "Ofis, tibb, təhsil və laboratoriya mebeli, kreslo və oturacaqlar, dolablar, jalüz, müxtəlif təyinatlı avadanlıq və bərk inventar üzrə təchizat həyata keçiririk. Aşağıda məhsul kateqoriyalarımızla tanış ola, konkret modellərə isə Instagram səhifəmizdə baxa bilərsiniz.",
     usesTitle: "Harada istifadə olunur",
     categories: {
       officeFurniture: {

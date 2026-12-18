@@ -41,7 +41,7 @@ export const homeCopy = {
     direction: {
       eyebrow: "Əsas fəaliyyət istiqamətimiz",
       title: "Mebel, inventar və avadanlıqların təchizatı",
-      text: "2023-cü ildən dövlət satınalmalarında iştirak edir, malların təchizatını, çatdırılmasını və quraşdırılmasını həyata keçiririk.",
+      text: "Dövlət satınalmalarında iştirak edir, mebel, inventar və avadanlıqların təchizatını, çatdırılmasını və quraşdırılmasını həyata keçiririk.",
       action: "Xidmətlər haqqında",
     },
     statistics: {
@@ -49,10 +49,10 @@ export const homeCopy = {
       items: {
         founded: "Təsis ili",
         contracts: "Dövlət satınalma müqaviləsi",
-        clients: "Dövlət sifarişçisi",
+        clients: "Sifarişçi dövlət qurumu",
         directions: "Təchizat istiqaməti",
       },
-      note: "Göstəricilər şirkətin 2024–2026-cı illər üzrə satınalma müqavilələrinə əsaslanır.",
+      note: "Satınalma göstəriciləri şirkətin 2024–2026-cı illər üzrə müqavilələrinə əsaslanır.",
     },
     values: {
       title: "Uğurumuzun əsasını təşkil edən dəyərlər",
@@ -60,7 +60,7 @@ export const homeCopy = {
         ["Tələblərə uyğunluq", "Malları satınalma şərtlərinə, texniki spesifikasiyalara və sifarişçinin tələblərinə uyğun təmin edirik."],
         ["Öhdəliklərə sadiqlik", "Müqavilə öhdəliklərinin icrasına — malların vaxtında çatdırılmasına və tələb olunduqda quraşdırılmasına xüsusi diqqət yetiririk."],
         ["Geniş çeşid", "Ofis, tibb, təhsil və laboratoriya mebelindən jalüz və bərk inventara qədər."],
-        ["Öz anbar bazamız", "Bakıdakı anbarımız malların saxlanılmasını, komplektləşdirilməsini və sifarişçilərə vaxtında çatdırılmasını təmin edir."],
+        ["Bakıda anbar bazası", "Bakıdakı anbar sahəmiz malların saxlanılmasını, komplektləşdirilməsini və sifarişçilərə vaxtında çatdırılmasını təmin etməyə imkan verir."],
       ],
     },
     segments: {
@@ -71,7 +71,7 @@ export const homeCopy = {
         b2g: {
           eyebrow: "Dövlət qurumları və tenderlər",
           title: "Dövlət satınalmaları üzrə təchizat",
-          text: "Nazirliklər, xəstəxanalar, universitetlər, icra hakimiyyətləri və digər dövlət qurumları üçün mebel və inventar. Təklifi satınalmanın texniki tələblərinə uyğun hazırlayırıq.",
+          text: "Nazirliklər, xəstəxanalar, universitetlər, icra hakimiyyətləri və digər dövlət qurumları üçün mebel, inventar və avadanlıq. Təklifi satınalmanın texniki tələblərinə uyğun hazırlayırıq.",
         },
         b2b: {
           eyebrow: "Biznes və korporativ müştərilər",
@@ -81,7 +81,7 @@ export const homeCopy = {
         b2c: {
           eyebrow: "Fərdi müştərilər",
           title: "Ev və ev ofisi üçün",
-          text: "Ev ofisi və ya qonaq otağı üçün kreslo və mebel seçməyə kömək edirik.",
+          text: "Ev üçün iş masası, kreslo və mebel seçməyə kömək edirik.",
         },
       },
     },
@@ -173,7 +173,7 @@ export const homeCopy = {
     direction: {
       eyebrow: "Основное направление",
       title: "Поставка мебели, инвентаря и оборудования",
-      text: "С 2023 года участвуем в государственных закупках: поставляем, доставляем и устанавливаем мебель и инвентарь.",
+      text: "Участвуем в государственных закупках: обеспечиваем поставку, доставку и монтаж мебели, инвентаря и оборудования.",
       action: "Подробнее об услугах",
     },
     statistics: {
@@ -181,18 +181,18 @@ export const homeCopy = {
       items: {
         founded: "Год основания",
         contracts: "Контрактов по госзакупкам",
-        clients: "Государственных заказчиков",
+        clients: "Заказчиков в госсекторе",
         directions: "Направлений поставок",
       },
-      note: "Показатели основаны на контрактах компании по закупкам за 2024–2026 годы.",
+      note: "Показатели по закупкам основаны на контрактах компании за 2024–2026 годы.",
     },
     values: {
       title: "Ценности, на которых строится наш успех",
       items: [
         ["Соответствие требованиям", "Поставляем товары в соответствии с условиями закупки, техническими спецификациями и требованиями заказчика."],
-        ["Верность обязательствам", "Уделяем особое внимание исполнению контрактов: своевременной доставке и, при необходимости, монтажу."],
+        ["Соблюдение обязательств", "Уделяем особое внимание исполнению контрактов: своевременной доставке и, при необходимости, монтажу."],
         ["Широкий ассортимент", "От офисной, медицинской, учебной и лабораторной мебели до жалюзи и твёрдого инвентаря."],
-        ["Собственный склад", "Склад в Баку позволяет хранить и комплектовать товары и своевременно доставлять их заказчикам."],
+        ["Склад в Баку", "Складская база в Баку позволяет хранить и комплектовать товары и своевременно доставлять их заказчикам."],
       ],
     },
     segments: {
@@ -203,7 +203,7 @@ export const homeCopy = {
         b2g: {
           eyebrow: "Госучреждения и тендеры",
           title: "Поставки по государственным закупкам",
-          text: "Мебель и инвентарь для министерств, больниц, университетов, исполнительных властей и других госучреждений. Готовим предложение по техническим требованиям закупки.",
+          text: "Мебель, инвентарь и оборудование для министерств, больниц, университетов, органов исполнительной власти и других госучреждений. Готовим предложение по техническим требованиям закупки.",
         },
         b2b: {
           eyebrow: "Бизнес и корпоративные клиенты",
@@ -213,7 +213,7 @@ export const homeCopy = {
         b2c: {
           eyebrow: "Частные клиенты",
           title: "Для дома и домашнего офиса",
-          text: "Помогаем выбрать кресло и мебель для домашнего кабинета или гостиной.",
+          text: "Помогаем выбрать рабочий стол, кресло и мебель для дома.",
         },
       },
     },
@@ -305,7 +305,7 @@ export const homeCopy = {
     direction: {
       eyebrow: "Our core focus",
       title: "Supplying furniture, supplies and equipment",
-      text: "Since 2023 we have taken part in public procurement, supplying, delivering and installing furniture and equipment.",
+      text: "We take part in public procurement, supplying, delivering and installing furniture, supplies and equipment.",
       action: "About our services",
     },
     statistics: {
@@ -316,7 +316,7 @@ export const homeCopy = {
         clients: "Public-sector customers",
         directions: "Supply lines",
       },
-      note: "Figures are based on the company’s procurement contracts for 2024–2026.",
+      note: "Procurement figures are based on the company’s contracts for 2024–2026.",
     },
     values: {
       title: "The values behind our success",
@@ -324,7 +324,7 @@ export const homeCopy = {
         ["Meeting requirements", "We supply goods in line with the procurement terms, technical specifications and the customer’s requirements."],
         ["Keeping our commitments", "We pay close attention to fulfilling contracts: on-time delivery and installation where required."],
         ["A wide range", "From office, medical, educational and laboratory furniture to blinds and durable goods."],
-        ["Our own warehouse", "Our warehouse in Baku lets us store goods, assemble orders and deliver them to customers on time."],
+        ["Warehouse in Baku", "Our warehouse space in Baku lets us store goods, assemble orders and deliver them to customers on time."],
       ],
     },
     segments: {
@@ -335,7 +335,7 @@ export const homeCopy = {
         b2g: {
           eyebrow: "Public institutions & tenders",
           title: "Public procurement supply",
-          text: "Furniture and supplies for ministries, hospitals, universities, executive authorities and other public bodies. We prepare offers to match the procurement’s technical requirements.",
+          text: "Furniture, supplies and equipment for ministries, hospitals, universities, executive authorities and other public bodies. We prepare offers to match the procurement’s technical requirements.",
         },
         b2b: {
           eyebrow: "Businesses & corporate clients",
@@ -345,7 +345,7 @@ export const homeCopy = {
         b2c: {
           eyebrow: "Private clients",
           title: "For your home and home office",
-          text: "We help you choose a chair and furniture for a home office or living room.",
+          text: "We help you choose a desk, chair and furniture for your home.",
         },
       },
     },
@@ -366,8 +366,8 @@ export const homeCopy = {
           description: "The Ministry of Digital Development and Transport of the Republic of Azerbaijan implements national policy on transport, communications, e-government and advanced technologies. Its remit includes maritime transport and civil aviation, telecommunications and postal services, as well as the development of digital services and the adoption of new technologies.",
         },
         defense: {
-          title: "Ministry of Defense Industry of the Republic of Azerbaijan",
-          description: "The Ministry of Defense Industry of the Republic of Azerbaijan is the central executive authority responsible for implementing national policy in the defense industry. It coordinates the enterprises it oversees and contributes to organizing sector research and developing industrial capacity.",
+          title: "Ministry of Defence Industry of the Republic of Azerbaijan",
+          description: "The Ministry of Defence Industry of the Republic of Azerbaijan is the central executive authority responsible for implementing national policy in the defence industry. It coordinates the enterprises it oversees and contributes to organising sector research and developing industrial capacity.",
         },
         energy: {
           title: "Ministry of Energy of the Republic of Azerbaijan",
@@ -375,19 +375,19 @@ export const homeCopy = {
         },
         diaspora: {
           title: "State Committee on Work with Diaspora of the Republic of Azerbaijan",
-          description: "The State Committee on Work with Diaspora of the Republic of Azerbaijan implements national policy concerning Azerbaijanis living abroad. It works with diaspora organizations and supports initiatives that strengthen ties with Azerbaijan and help preserve the Azerbaijani language and cultural heritage.",
+          description: "The State Committee on Work with Diaspora of the Republic of Azerbaijan implements national policy concerning Azerbaijanis living abroad. It works with diaspora organisations and supports initiatives that strengthen ties with Azerbaijan and help preserve the Azerbaijani language and cultural heritage.",
         },
         medicine: {
           title: "Azerbaijan Medical University",
-          description: "Azerbaijan Medical University is a higher education and research institution that trains specialists in medicine, dentistry, pharmacy and public health. Its academic programs are complemented by scientific research, while its teaching clinics provide practical training for students and residents.",
+          description: "Azerbaijan Medical University is a higher education and research institution that trains specialists in medicine, dentistry, pharmacy and public health. Its academic programmes are complemented by scientific research, while its teaching clinics provide practical training for students and residents.",
         },
         sciences: {
           title: "Research Institutes of the Azerbaijan National Academy of Sciences",
-          description: "The research institutes of the Azerbaijan National Academy of Sciences specialize in a range of academic disciplines. Its humanities and social science institutes study Azerbaijan’s history, language, literature and cultural heritage, alongside research in archaeology, philosophy and sociology.",
+          description: "The research institutes of the Azerbaijan National Academy of Sciences specialise in a range of academic disciplines. Its humanities and social science institutes study Azerbaijan’s history, language, literature and cultural heritage, alongside research in archaeology, philosophy and sociology.",
         },
         administration: {
           title: "Academy of Public Administration under the President of the Republic of Azerbaijan",
-          description: "The Academy of Public Administration under the President of the Republic of Azerbaijan is a higher education and research institution that trains public administration specialists. It offers undergraduate, master’s and doctoral programs, provides professional development for civil servants, and conducts research in public administration.",
+          description: "The Academy of Public Administration under the President of the Republic of Azerbaijan is a higher education and research institution that trains public administration specialists. It offers undergraduate, master’s and doctoral programmes, provides professional development for civil servants, and conducts research in public administration.",
         },
         appeal: {
           title: "Baku Court of Appeal",

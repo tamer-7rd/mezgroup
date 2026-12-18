@@ -14,16 +14,16 @@ export const en = {
   company: {
     label: "About MEZ Group",
     pages: {
-      about: { title: "About Company", description: "Since 2023, MEZ Group has supplied furniture, supplies and equipment to public institutions and organisations." },
+      about: { title: "About Company", description: "Founded in 2023, MEZ Group supplies furniture, supplies and equipment to public institutions and organisations." },
       team: { title: "Our Team", description: "Meet the members of the MEZ Group team and learn about their roles." },
       culture: { title: "MEZ Group Culture", description: "Four stories about space, detail, conversation and comfort — the values behind MEZ Group." },
     },
     overview: [
-      "MEZ GROUP LLC was founded in 2023. The company takes part in procurement procedures run by public bodies of the Republic of Azerbaijan, public legal entities and other organisations, and has experience supplying furniture, supplies and equipment for a range of purposes.",
+      "MEZ GROUP LLC was founded in 2023. The company takes part in procurement procedures run by public bodies of the Republic of Azerbaijan, public legal entities and other organisations. We have experience supplying furniture, supplies and equipment for a range of purposes.",
       "Our main areas of work are supplying office furniture and furniture sets, durable goods of various kinds, supplies and equipment for medical and educational institutions, and office and administrative equipment. We also deliver, install and hand over furniture.",
-      "In 2024–2026 the company won contracts under more than 70 procurement projects. Our customers include ministries, the Chamber of Accounts, the Baku Court of Appeal, Azerbaijan Medical University, research institutes of the Azerbaijan National Academy of Sciences, district executive authorities, hospitals and vocational training centres.",
-      "Our warehouse in the Baksol area of Baku is used for temporary storage, sorting, kitting and packing of goods. This lets us prepare orders quickly and deliver them to customers’ addresses on time.",
-      "We organise every stage of supply ourselves: purchasing, transport, warehousing, kitting, delivery and installation. We pay particular attention to making sure goods meet the procurement terms, technical specifications and customer requirements.",
+      "In 2024–2026 we secured contracts under more than 70 procurement projects. Our customers include ministries, the Chamber of Accounts, the Baku Court of Appeal, Azerbaijan Medical University, research institutes of the Azerbaijan National Academy of Sciences, district executive authorities, hospitals and vocational training centres.",
+      "Our warehouse in the Baksol area of Baku is used for temporary storage, sorting, order assembly and packing of goods. This lets us prepare orders quickly and deliver them to customers’ addresses on time.",
+      "We organise every stage of supply: purchasing, transport, warehousing, order assembly, delivery and installation. We pay particular attention to making sure goods meet the procurement terms, technical specifications and customer requirements.",
     ],
     members: {
       member01: { name: "Zaur Bayramalıyev", position: "Director", alt: "Zaur Bayramalıyev — Director" },
@@ -36,11 +36,11 @@ export const en = {
     stories: {
       spaces: {
         title: "A sense of space", alt: "Sofa and coffee table in a lobby",
-        description: "As we look for a seat in an auditorium, we notice the aisles between the rows. Once we sit down, what matters is how clearly we can see the stage.",
+        description: "When we enter a room, we first sense its proportions and openness. When the furniture fits the space, it feels just as natural for work as for waiting.",
       },
       detail: {
         title: "Attention to detail", alt: "Close-up of stitching on leather upholstery",
-        description: "You can see the colour of a chair from across the room. Only up close do you notice the weave of the fabric and the line of stitching along the edge.",
+        description: "You can see the form and colour of furniture from across the room. Only up close do you notice the texture of the material and the neatness of the stitching.",
       },
       conversation: {
         title: "Room for conversation", alt: "Chairs along a conference table",
@@ -65,7 +65,7 @@ export const en = {
     lead: "We organise every stage of supply, from purchasing the goods to delivery and installation.",
     workflowTitle: "How we work",
     steps: {
-      request: { title: "Request", text: "You contact us through a procurement procedure, by phone or on WhatsApp." },
+      request: { title: "Request", text: "We take part in your procurement procedure or receive your enquiry by phone, e-mail or WhatsApp." },
       needs: { title: "Requirements", text: "We clarify the technical specification, quantities and delivery addresses." },
       selection: { title: "Offer", text: "We select goods that meet the requirements and prepare a price offer." },
       agreement: { title: "Contract", text: "We agree on the scope of the order, timing and handover terms." },
@@ -76,7 +76,7 @@ export const en = {
     directions: {
       tenders: {
         eyebrow: "Public procurement", title: "Tender projects", action: "View projects",
-        text: "In 2024–2026 we won contracts under more than 70 procurement projects. Our customers include ministries, universities, hospitals and executive authorities.",
+        text: "In 2024–2026 we secured contracts under more than 70 procurement projects. Our customers include ministries, universities, hospitals and executive authorities.",
       },
       chairs: {
         eyebrow: "Offices and administrative buildings", title: "Office furniture and seating", action: "View products",
@@ -84,7 +84,7 @@ export const en = {
       },
       accessories: {
         eyebrow: "Healthcare, education and laboratories", title: "Supplies and equipment", action: "View products",
-        text: "Furniture and supplies for medical and educational institutions, laboratory furniture, blinds and durable goods for various purposes.",
+        text: "Furniture and supplies for medical and educational institutions, laboratory furniture, blinds, and equipment and durable goods for various purposes.",
       },
     },
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group services page (${pageUrl}). I’d like to learn more about your services.`,
@@ -92,15 +92,15 @@ export const en = {
   portfolioPage: {
     description: "MEZ Group portfolio: more than 70 procurement projects in 2024–2026 supplying furniture, supplies and equipment to public institutions.",
     overview: [
-      "In 2024–2026, MEZ Group took part in procurement procedures run by public bodies and public legal entities of the Republic of Azerbaijan and won contracts under more than 70 procurement projects.",
+      "In 2024–2026 we took part in procurement procedures run by public bodies and public legal entities of the Republic of Azerbaijan and secured contracts under more than 70 procurement projects.",
       "Our customers include ministries, the Chamber of Accounts, the Baku Court of Appeal, universities and research institutes, the executive authorities of Shaki, Shamkir, Oguz, Ismayilli and other districts, district and city central hospitals, and vocational training centres.",
-      "The projects cover the supply of office furniture and desks, chairs and seating, filing and metal cabinets, medical, educational and laboratory furniture, blinds and durable goods for various purposes.",
+      "The projects cover the supply of office furniture and desks, chairs and seating, filing and metal cabinets, medical, educational and laboratory furniture, blinds, and equipment and durable goods for various purposes.",
     ],
     tendersAction: "All tenders · etender.gov.az",
   },
   productsPage: {
-    description: "MEZ Group products: office furniture, chairs and seating, cabinets, medical, educational and laboratory furniture, blinds and durable goods. See the models on our Instagram.",
-    lead: "We supply office, medical, educational and laboratory furniture, chairs and seating, cabinets, blinds and durable goods for various purposes. Explore our product categories below and see specific models on our Instagram.",
+    description: "MEZ Group products: office furniture, chairs and seating, cabinets, medical, educational and laboratory furniture, blinds, equipment and durable goods. See models on Instagram.",
+    lead: "We supply office, medical, educational and laboratory furniture, chairs and seating, cabinets, blinds, and equipment and durable goods for various purposes. Explore our product categories below and see specific models on our Instagram.",
     usesTitle: "Where they are used",
     categories: {
       officeFurniture: {
