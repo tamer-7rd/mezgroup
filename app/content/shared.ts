@@ -190,6 +190,8 @@ export type ServicesPageCopy = {
   note: string;
   workflowTitle: string;
   steps: Record<ServiceStepId, { title: string; text: string }>;
+  /** Accessible name of the direction tags under the intro. */
+  navLabel: string;
   directionsTitle: string;
   directionsText: string;
   directions: Record<ServiceDirectionId, { eyebrow: string; title: string; text: string; action: string }>;

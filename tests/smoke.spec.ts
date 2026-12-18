@@ -201,15 +201,16 @@ test.describe("Company section", () => {
         await expect(page.locator("main h1")).toHaveText(headings[lang][index]!);
         await expect(page.locator(".company-nav a")).toHaveText([...headings[lang]]);
         await expect(page.locator(".company-nav [aria-current=page]")).toHaveAttribute("href", url);
-        await expect(page.locator("#site-menu a")).toHaveCount(7);
-        await expect(page.locator('footer a[href$="/team"], #site-menu a[href$="/team"]')).toHaveCount(0);
+        await expect(page.locator("#site-menu a")).toHaveCount(8);
+        await expect(page.locator(`footer a[href="/${lang}/team"], #site-menu a[href="/${lang}/team"]`)).toHaveCount(2);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         if (path === "team") {
           expect(await page.locator(".team-level").evaluateAll((rows) => rows.map((row) => row.children.length))).toEqual([1, 2, 3]);
           await expect(page.locator(".team-portrait .logo-mark")).toHaveCount(6);
-          // Our Team is not in the menu or Footer, so About is marked as the current section there
-          await expect(page.locator('#site-menu a[aria-current="true"], footer a[aria-current="true"]')).toHaveCount(2);
-          await expect(page.locator('#site-menu a[aria-current="true"]')).toHaveAttribute("href", `/${lang}/about`);
+          // Our Team has its own menu and Footer links, marked as the current page; About is not
+          await expect(page.locator('#site-menu a[aria-current="page"], footer a[aria-current="page"]')).toHaveCount(2);
+          await expect(page.locator('#site-menu a[aria-current="page"]')).toHaveAttribute("href", `/${lang}/team`);
+          await expect(page.locator('#site-menu a[aria-current="true"], footer a[aria-current="true"]')).toHaveCount(0);
         }
         if (path === "culture") {
           const stories = page.locator(".culture-story");
@@ -232,7 +233,7 @@ test.describe("Company section", () => {
         await expect(language).toBeFocused();
         await expect(trigger).toHaveAttribute("aria-expanded", "true");
         await expect(page.locator(".company-nav [aria-current]")).toHaveAttribute("href", `/${next}/${path}`);
-        await expect(page.locator(`#site-menu a[href^="/${next}"]`)).toHaveCount(7);
+        await expect(page.locator(`#site-menu a[href^="/${next}"]`)).toHaveCount(8);
         await page.keyboard.press("Escape");
         await expect(trigger).toBeFocused();
         await expect(page.locator("#site-menu")).toHaveAttribute("inert", "");
@@ -255,11 +256,11 @@ test("Flat routes, static HTML and real 404s", async ({ request }) => {
       expect(html.match(/<h1[ >]/g)).toHaveLength(1);
       const menu = html.match(/<nav id="site-menu".*?<\/nav>/s)?.[0];
       const footer = html.match(/<footer.*?<\/footer>/s)?.[0];
-      expect(menu?.match(/<a /g)).toHaveLength(7);
+      expect(menu?.match(/<a /g)).toHaveLength(8);
       for (const element of [menu, footer]) {
         expect(element).toContain(`href="/${lang}/about"`);
         expect(element).toContain(`href="/${lang}/culture"`);
-        expect(element).not.toContain(`href="/${lang}/team"`);
+        expect(element).toContain(`href="/${lang}/team"`);
       }
     }
     for (const invalid of ["about/company", "about/team", "about/culture", "missing"]) {

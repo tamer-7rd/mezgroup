@@ -19,7 +19,7 @@ export default function Products() {
           <h1 className="title-section">{copy.title}</h1>
           <p>{copy.lead}</p>
           <nav aria-label={copy.navLabel}>
-            <ul className="products-index">
+            <ul className="page-index">
               {copy.categories.map(({ id, name }) => (
                 <li key={id}><a className="tag" href={`#product-${id}`}>{name}</a></li>
               ))}
@@ -57,7 +57,7 @@ export default function Products() {
             <span className="products-instagram-icon"><InstagramIcon /></span>
             <h2 id="products-instagram-title" className="title-section">{copy.instagram.title}</h2>
             <p>{copy.instagram.text}</p>
-            <a className="btn btn-light" href={account.url} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={account.url} target="_blank" rel="noopener noreferrer">
               <InstagramIcon />
               {copy.instagram.action} · {account.handle}
             </a>

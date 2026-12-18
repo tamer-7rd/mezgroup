@@ -458,6 +458,22 @@
   .contact-phone:hover { color: var(--accent); }
   .contact-phone svg { width: 1.15rem; height: 1.15rem; flex: none; }
 
+  /* Anchor tags under a page intro (Products categories, Services directions) */
+  .page-index {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .page-index .tag {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8125rem;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .page-index .tag:hover { background: var(--ink); color: var(--canvas); }
+
   .draft {
     color: var(--muted);
     border-inline-start: 2px solid var(--accent);

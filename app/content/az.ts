@@ -77,6 +77,7 @@ export const az = {
       agreement: { title: "Razılaşma", text: "Sifarişin həcmini, müddətini və şərtlərini razılaşdırırıq." },
       supply: { title: "Təchizat", text: "Razılaşdırılmış məhsulları sifarişçiyə təhvil veririk." },
     },
+    navLabel: "Xidmət istiqamətləri",
     directionsTitle: "Xidmət istiqamətlərimiz",
     directionsText: "Tender layihələri, kreslo satışı və mebel aksesuarlarının təchizatı.",
     directions: {

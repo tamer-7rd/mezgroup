@@ -22,6 +22,13 @@ export default function Services() {
         <header className="services-intro site-width">
           <h1 className="title-section">{copy.title}</h1>
           <p>{copy.lead}</p>
+          <nav aria-label={copy.navLabel}>
+            <ul className="page-index">
+              {copy.directions.map(({ id, title }) => (
+                <li key={id}><a className="tag" href={`#service-${id}`}>{title}</a></li>
+              ))}
+            </ul>
+          </nav>
           <p className="draft">{copy.note}</p>
         </header>
         <ServiceWorkflow title={copy.workflowTitle} steps={copy.steps} />
@@ -34,6 +41,7 @@ export default function Services() {
           stories={stories}
           illustration={copy.illustration}
           indicatorLabel={slideLabel(copy)}
+          anchorPrefix="service-"
         />
         <ContactCTA {...copy.cta} message={copy.whatsappMessage} path={path} />
       </main>

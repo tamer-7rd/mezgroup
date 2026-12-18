@@ -177,14 +177,31 @@
   .values p { margin-top: 0.35rem; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
 
   /* 6 · FeaturedProjects */
-  .project { display: grid; gap: 2rem; }
+  /* All project photos stacked; the active one cross-fades in, the title fades with it */
+  .project-photos img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+  }
+
+  .project-photos img[data-active="true"] { opacity: 1; }
+  .project-title { animation: project-fade 0.8s var(--ease); }
+
+  @keyframes project-fade {
+    from { opacity: 0; }
+  }
+
+  .project { display: grid; }
 
   .project-passport {
     display: grid;
     align-content: center;
     justify-items: start;
     gap: 1rem;
-    padding-inline: var(--gutter);
+    /* Grey continuation of the photo, same tone and vertical padding as the .panel splits */
+    padding: clamp(2.5rem, 5vw, 5rem) var(--gutter);
+    background: var(--panel);
   }
 
   .project-passport > p:not(.eyebrow) { max-width: 28rem; }
@@ -212,8 +229,11 @@
 
   /* 7 · ProductCategories */
   /* Header text aligns with the site container; the card strip runs edge to edge */
+  /* Product range sits slightly right of the page edge: extra start inset on title, cards and snap point */
+  #product-categories { --categories-start: calc(max(var(--gutter), (100% - 90rem) / 2) + clamp(0.75rem, 2vw, 2rem)); }
+
   .categories-head, .categories {
-    padding-inline: max(var(--gutter), (100% - 90rem) / 2);
+    padding-inline: var(--categories-start) max(var(--gutter), (100% - 90rem) / 2);
   }
 
   .categories-head {
@@ -230,7 +250,7 @@
     gap: 1rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-padding-inline: max(var(--gutter), (100% - 90rem) / 2);
+    scroll-padding-inline: var(--categories-start) max(var(--gutter), (100% - 90rem) / 2);
     scroll-snap-type: x mandatory;
     /* The slim bar below replaces the native one */
     scrollbar-width: none;
@@ -256,6 +276,11 @@
     justify-content: center;
     padding-inline: var(--gutter);
     margin-top: 0.75rem;
+  }
+
+  /* Phones: same inset on both sides as the first card, so the bar starts flush with it */
+  @media (max-width: 47.99rem) {
+    .categories-bar { padding-inline: var(--categories-start); }
   }
 
   .scrollbar {

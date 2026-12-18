@@ -1,10 +1,17 @@
 @layer components {
-  /* Portfolio: the About overview text block, then the Home project module (home.css) */
+  /* Portfolio: the About overview text block, then the Home project module (home.css).
+     Unlike Home, the projects follow at the same short gap as the intro's top padding. */
   .portfolio-page {
     flex: 1;
     padding-bottom: var(--module-gap);
     overflow-wrap: break-word;
   }
 
-  .portfolio-page .section { margin-top: var(--module-gap); }
+  .portfolio-page .company-overview { padding-bottom: 0; border-bottom: 0; }
+  .portfolio-page .section { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
+}
+
+@layer components {
+  /* Portfolio only: the projects intro sits at the same short gap as the rest of this page (Home keeps --module-gap) */
+  .portfolio-page #featured-projects .section-intro { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 }

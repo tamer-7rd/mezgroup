@@ -20,16 +20,22 @@ type Props = {
   /** Caption on the rotating photos. */
   illustration: string;
   indicatorLabel: (current: number, total: number) => string;
+  /** When set, each story gets the id `${anchorPrefix}${story.id}` for in-page links. */
+  anchorPrefix?: string;
 };
 
 /** Intro, then 50/50 blocks of rotating photos and grey panels, photo side alternating (Home segments, Services). */
-export function StorySplits({ id, titleId, title, text, stories, illustration, indicatorLabel }: Props) {
+export function StorySplits({ id, titleId, title, text, stories, illustration, indicatorLabel, anchorPrefix }: Props) {
   return (
     <section id={id} aria-labelledby={titleId} className="section">
       <SectionIntro id={titleId} title={title} text={text} />
       <div>
         {stories.map((story) => (
-          <article key={story.id} className="split split-story">
+          <article
+            key={story.id}
+            id={anchorPrefix ? `${anchorPrefix}${story.id}` : undefined}
+            className="split split-story"
+          >
             <PhotoRotator images={story.images} label={illustration} indicatorLabel={indicatorLabel} />
             <div className="panel">
               <p className="eyebrow">{story.eyebrow}</p>

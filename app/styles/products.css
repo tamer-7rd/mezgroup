@@ -19,21 +19,6 @@
   .products-intro p:not(.draft) { max-width: 40rem; }
   .products-intro .draft { max-width: 40rem; text-align: start; font-size: 0.875rem; }
 
-  .products-index {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-  }
-
-  .products-index .tag {
-    padding: 0.45rem 0.85rem;
-    font-size: 0.8125rem;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
-  }
-
-  .products-index .tag:hover { background: var(--ink); color: var(--canvas); }
-
   .product-uses { display: grid; gap: 0.6rem; }
 
   .product-uses ul { display: grid; gap: 0.4rem; }
@@ -54,18 +39,19 @@
     content: "";
   }
 
-  /* Instagram — dark panel, the only place with individual models */
+  /* Instagram — grey panel matching the contact CTA below (same width and tone), the only place with individual models */
   .products-instagram {
     display: grid;
     justify-items: center;
     gap: 1rem;
+    max-width: 62rem;
+    margin-inline: auto;
     padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
-    background: var(--ink);
-    color: var(--canvas);
+    background: var(--panel);
     text-align: center;
   }
 
-  .products-instagram > p { max-width: 36rem; color: rgb(255 255 255 / 0.75); }
+  .products-instagram > p { max-width: 36rem; color: var(--muted); }
   .products-instagram .btn { margin-top: 0.5rem; }
   .products-instagram .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
 
@@ -74,8 +60,9 @@
     place-items: center;
     width: 3.5rem;
     height: 3.5rem;
-    border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 50%;
+    background: var(--canvas);
+    color: var(--ink);
   }
 
   .products-instagram-icon svg { width: 1.5rem; height: 1.5rem; }

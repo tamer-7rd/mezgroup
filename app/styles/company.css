@@ -37,22 +37,26 @@
   /* Accent line marks the current page; text stays ink for contrast */
   .company-nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--accent); }
   .company { flex: 1; overflow-wrap: break-word; }
+  /* Page intro, same spacing as the Services and Products intros: short top padding,
+     1rem between title, text and draft note; the note goes last */
   .company-overview {
-    padding-block: var(--module-gap);
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
+    padding-bottom: var(--module-gap);
     border-bottom: 1px solid var(--line);
   }
 
   .company-overview h1 { text-align: center; }
   .company-overview div {
-    max-width: 68ch;
-    margin: clamp(2rem, 3.5vw, 3rem) auto 0;
-    line-height: 1.75;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 40rem;
+    margin: 1rem auto 0;
+    text-align: center;
   }
-  /* Lead paragraph follows the draft note */
-  .company-overview .draft + p { margin-top: 1.75rem; font-size: 1.15em; line-height: 1.55; font-weight: 450; }
-  .company-overview p + p { margin-top: 1.25rem; }
+  .company-overview .draft { order: 1; text-align: start; font-size: 0.875rem; }
 
-  .company-team { text-align: center; padding-block: var(--module-gap); }
+  .company-team { text-align: center; padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: var(--module-gap); }
   .company-team .note { margin-top: 1rem; }
   .team-hierarchy { display: grid; gap: 2.5rem; margin-top: var(--module-gap); }
   .team-level {

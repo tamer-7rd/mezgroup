@@ -3,7 +3,7 @@ import type { Locale } from "./locales.ts";
 export const pages = [
   { id: "home", segment: "", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: null },
   { id: "about", segment: "about", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: 1 },
-  { id: "team", segment: "team", published: false, showInMenu: false, footerColumn: null, companyOrder: 2 },
+  { id: "team", segment: "team", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: 2 },
   { id: "products", segment: "products", published: false, showInMenu: true, footerColumn: "footerSolutions", companyOrder: null },
   { id: "services", segment: "services", published: false, showInMenu: true, footerColumn: "footerSolutions", companyOrder: null },
   { id: "portfolio", segment: "portfolio", published: false, showInMenu: true, footerColumn: "footerSolutions", companyOrder: null },

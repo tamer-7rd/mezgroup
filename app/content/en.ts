@@ -77,6 +77,7 @@ export const en = {
       agreement: { title: "Agreement", text: "We agree on the scope, timing and terms of the order." },
       supply: { title: "Supply", text: "We hand over the agreed products to the customer." },
     },
+    navLabel: "Service directions",
     directionsTitle: "What we offer",
     directionsText: "Tender projects, chair sales and supply of furniture accessories.",
     directions: {
