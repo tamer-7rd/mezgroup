@@ -31,8 +31,8 @@ for (const lang of ["az", "ru", "en"]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("MEZ Group");
     // Real WhatsApp messages are never sent: only the link target is checked
     const whatsapp = page.locator("#contact-cta a.btn-whatsapp");
-    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
-    await expect(page.locator("footer a[href='https://wa.me/994502410363']")).toBeVisible();
+    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/994102284900\?text=.+/);
+    await expect(page.locator("footer a[href='https://wa.me/994102284900']")).toBeVisible();
     expect(await page.locator("#video-hero img").evaluate(async (image: HTMLImageElement) => {
       await image.decode();
       return image.naturalWidth;
@@ -298,21 +298,35 @@ for (const lang of ["az", "ru", "en"] as const) {
     // Keep the test offline: the Google map frame gets an empty page
     await page.route(/^https:\/\/maps\.google\.com\//, (route) => route.fulfill({ contentType: "text/html", body: "" }));
 
-    const response = await page.goto(`/${lang}/contact`);
+    const response = await page.goto(`/${lang}/contact?source=private-query#private-fragment`);
     expect(response?.status()).toBe(200);
     const html = await response?.text();
     expect(html).toContain('class="contact-details"');
     expect(html).toContain('id="contact-cta"');
 
     const details = page.locator(".contact-details");
-    await expect(details.locator('a[href="tel:+994102284900"]')).toBeVisible();
+    for (const phone of ["+994102284900", "+994102201242"]) {
+      await expect(details.locator(`a[href="tel:${phone}"]`)).toBeVisible();
+      await expect(page.locator(`#contact-cta a[href="tel:${phone}"]`)).toBeVisible();
+      await expect(page.locator(`footer a[href="tel:${phone}"]`)).toBeVisible();
+    }
     await expect(details.locator('a[href="mailto:info@mezgroup.az"]')).toBeVisible();
     // Real WhatsApp messages are never sent: only the link targets are checked
-    await expect(details.locator('a[href^="https://wa.me/994502410363?text="]')).toBeVisible();
-    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
+    await expect(details.locator('a[href^="https://wa.me/994102284900?text="]')).toBeVisible();
+    // Exercise the click handler without opening WhatsApp.
+    const message = await details.locator('a[href^="https://wa.me/"]').evaluate((link: HTMLAnchorElement) => {
+      link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+      link.click();
+      return new URL(link.href).searchParams.get("text");
+    });
+    expect(message).toContain(`${new URL(page.url()).origin}/${lang}/contact`);
+    expect(message).not.toContain("private-query");
+    expect(message).not.toContain("private-fragment");
+    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994102284900\?text=.+/);
     await expect(details.locator('a[href^="https://www.google.com/maps/search/?api=1&query="]')).toBeVisible();
 
     const map = details.locator("iframe");
+    await expect(map).toHaveAttribute("referrerpolicy", "no-referrer");
     await expect(map).toHaveAttribute("title", /\S/);
     await expect(map).toHaveAttribute("src", new RegExp(`^https://maps\\.google\\.com/maps\\?q=.+&hl=${lang}&output=embed$`));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -344,7 +358,7 @@ for (const lang of ["az", "ru", "en"] as const) {
     await expect(directions.locator(".rotator-bars button").first()).toBeVisible();
     await expect(directions.locator("a.btn").first()).toHaveAttribute("href", `/${lang}/portfolio`);
     // Real WhatsApp messages are never sent: only the link target is checked
-    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994502410363\?text=.+/);
+    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994102284900\?text=.+/);
     await expect(page.locator('#contact-cta a[href="tel:+994102284900"]')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);

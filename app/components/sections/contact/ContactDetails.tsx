@@ -39,7 +39,7 @@ export function ContactDetails({ copy, locale, path }: Props) {
           title={copy.mapTitle}
           src={mapEmbedSrc(locale)}
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="no-referrer"
         />
       </div>
     </section>

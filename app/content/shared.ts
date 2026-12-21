@@ -13,7 +13,7 @@ export const tenders = {
   url: "https://www.etender.gov.az/main/competitions?params=EventType%3D%26PageSize%3D15%26PageNumber%3D1%26EventStatus%3D2%26Keyword%3D%26buyerOrganizationName%3D%26documentNumber%3D%26publishDateFrom%3D%26publishDateTo%3D%26AwardedparticipantName%3D%26AwardedparticipantVoen%3D1406534891%26DocumentViewType%3D&tabEventType=",
 } as const;
 
-/** Public company contacts, confirmed by the owner on 2026-12-15. */
+/** Public company contacts (REQUIREMENTS.md §7). */
 export const contacts = {
   email: "info@mezgroup.az",
   /** The first number is the main one; WhatsApp is on it. */

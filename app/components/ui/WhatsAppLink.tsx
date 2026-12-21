@@ -18,8 +18,8 @@ export function WhatsAppLink({ message, path, className, children }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={(event) => {
-        // The absolute page address is only known in the browser
-        event.currentTarget.href = whatsappHref(message(window.location.href));
+        // Only share the registered page path, never the visitor's query or fragment.
+        event.currentTarget.href = whatsappHref(message(window.location.origin + path));
       }}
     >
       {children}

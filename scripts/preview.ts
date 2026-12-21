@@ -24,7 +24,12 @@ const types: Record<string, string> = {
 };
 
 createServer((request, response) => {
-  const url = new URL(request.url ?? "/", "http://127.0.0.1");
+  const base = "http://127.0.0.1";
+  const url = URL.parse(request.url ?? "", base);
+  if (!url || url.origin !== base || !request.url?.startsWith("/")) {
+    response.writeHead(400).end();
+    return;
+  }
   const path = url.pathname;
   if (path === "/") {
     response.writeHead(308, { Location: `/${defaultLocale}${url.search}` }).end();
@@ -40,22 +45,42 @@ createServer((request, response) => {
   const file = files.has(direct) ? direct : index;
   const found = files.has(file);
   const output = found ? file : join(root, "404.html");
+  // A rebuild may remove files after the directory was indexed.
+  function onFileError(error: unknown) {
+    if (response.headersSent) {
+      response.destroy();
+      return;
+    }
+    response.removeHeader("Content-Range");
+    response.removeHeader("Content-Length");
+    const missing = error instanceof Error && "code" in error && error.code === "ENOENT";
+    response.writeHead(missing ? 404 : 500).end();
+  }
+
   response.statusCode = found ? 200 : 404;
   response.setHeader("Content-Type", types[extname(output)] ?? "application/octet-stream");
+  if (found) response.setHeader("Accept-Ranges", "bytes");
   // Safari plays video only from servers that answer byte-range requests, as static hosts do.
   const range = found && /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? "");
+  let bounds: { start: number; end: number } | undefined;
   if (range) {
-    const size = statSync(output).size;
+    let size: number;
+    try {
+      size = statSync(output).size;
+    } catch (error) {
+      onFileError(error);
+      return;
+    }
     const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
     const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
-    if (start > end) {
+    if ((!range[1] && !range[2]) || start > end) {
       response.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
       return;
     }
-    response.writeHead(206, { "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
-    createReadStream(output, { start, end }).on("error", () => response.destroy()).pipe(response);
-    return;
+    response.statusCode = 206;
+    response.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+    response.setHeader("Content-Length", end - start + 1);
+    bounds = { start, end };
   }
-  if (found) response.setHeader("Accept-Ranges", "bytes");
-  createReadStream(output).on("error", () => response.destroy()).pipe(response);
+  createReadStream(output, bounds).on("error", onFileError).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`http://127.0.0.1:${port}`));

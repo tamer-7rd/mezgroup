@@ -9,7 +9,8 @@ export default defineConfig({
       // Custom rules replace Vite's defaults, so keep its sensitive-file list.
       deny: [
         ".env", ".env.*", "*.{crt,pem,key,p12,pfx,cer,der}", ".npmrc", ".yarnrc.yml",
-        "**/.git/**", "**/.claude/**", "**/Documents/**", "**/references/**", "Minimalist White MG Logo with MEZ Group.png",
+        "**/.git/**", "**/.claude/**", "**/Documents/**", "**/references/**",
+        "**/MEZ_Photos/**", "Minimalist White MG Logo with MEZ Group.png",
       ],
     },
   },
