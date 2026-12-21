@@ -27,8 +27,6 @@ export default function Services() {
   });
   return (
     <>
-      <title>{`${copy.title} | MEZ Group`}</title>
-      <meta name="description" content={copy.description} />
       <main className="services-page">
         <header className="services-intro site-width">
           <h1 className="title-section">{copy.title}</h1>

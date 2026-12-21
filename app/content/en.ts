@@ -1,4 +1,7 @@
-import type { SiteCopy } from "./shared.ts";
+import { companyFacts, procurementYears, type SiteCopy } from "./shared.ts";
+
+const count: number = companyFacts.procurementContracts;
+const projects = `${count} procurement ${count === 1 ? "project" : "projects"}`;
 
 export const en = {
   navigation: {
@@ -14,12 +17,12 @@ export const en = {
   company: {
     label: "About MEZ Group",
     pages: {
-      about: { title: "About Company", description: "Founded in 2023, MEZ Group supplies furniture, supplies and equipment to public institutions and organisations." },
+      about: { title: "About Company", description: `Founded in ${companyFacts.foundedYear}, MEZ Group supplies furniture, supplies and equipment to public institutions and organisations.` },
       team: { title: "Our Team", description: "Meet the members of the MEZ Group team and learn about their roles." },
       culture: { title: "MEZ Group Culture", description: "Four stories about space, detail, conversation and team — the values behind MEZ Group." },
     },
     about: {
-      lead: "MEZ GROUP LLC was founded in 2023. The company takes part in procurement procedures run by public bodies of the Republic of Azerbaijan, public legal entities and other organisations. We have experience supplying furniture, supplies and equipment for a range of purposes.",
+      lead: `MEZ GROUP LLC was founded in ${companyFacts.foundedYear}. The company takes part in procurement procedures run by public bodies of the Republic of Azerbaijan, public legal entities and other organisations. We have experience supplying furniture, supplies and equipment for a range of purposes.`,
       directionsTitle: "Main areas of work",
       directions: {
         officeFurniture: { title: "Office furniture", text: "Office furniture and furniture sets for offices and workrooms." },
@@ -43,7 +46,7 @@ export const en = {
         text: "Our warehouse in the Baksol area of Baku is used for temporary storage, sorting, order assembly and packing of goods. This lets us prepare orders quickly and deliver them to customers’ addresses on time.",
       },
       clientsTitle: "Our customers",
-      clientsText: "In 2024–2026 we secured contracts under more than 70 procurement projects.",
+      clientsText: `In ${procurementYears} we secured contracts under more than ${projects}.`,
       clients: {
         ministries: "Ministries",
         accounts: "Chamber of Accounts",
@@ -107,7 +110,7 @@ export const en = {
     directions: {
       tenders: {
         eyebrow: "Public procurement", title: "Tender projects", action: "View projects",
-        text: "In 2024–2026 we secured contracts under more than 70 procurement projects. Our customers include ministries, universities, hospitals and executive authorities.",
+        text: `In ${procurementYears} we secured contracts under more than ${projects}. Our customers include ministries, universities, hospitals and executive authorities.`,
       },
       chairs: {
         eyebrow: "Offices and administrative buildings", title: "Office furniture and seating", action: "View products",
@@ -121,9 +124,9 @@ export const en = {
     whatsappMessage: (pageUrl) => `Hello! I’m writing from the MEZ Group services page (${pageUrl}). I’d like to learn more about your services.`,
   },
   portfolioPage: {
-    description: "MEZ Group portfolio: more than 70 procurement projects in 2024–2026 supplying furniture, supplies and equipment to public institutions.",
+    description: `MEZ Group portfolio: more than ${projects} in ${procurementYears} supplying furniture, supplies and equipment to public institutions.`,
     overview: [
-      "In 2024–2026 we took part in procurement procedures run by public bodies and public legal entities of the Republic of Azerbaijan and secured contracts under more than 70 procurement projects.",
+      `In ${procurementYears} we took part in procurement procedures run by public bodies and public legal entities of the Republic of Azerbaijan and secured contracts under more than ${projects}.`,
       "Our customers include ministries, the Chamber of Accounts, the Baku Court of Appeal, universities and research institutes, the executive authorities of Shaki, Shamkir, Oguz, Ismayilli and other districts, district and city central hospitals, and vocational training centres.",
       "The projects cover the supply of office furniture and desks, chairs and seating, filing and metal cabinets, medical, educational and laboratory furniture, blinds, and equipment and durable goods for various purposes.",
     ],
@@ -190,7 +193,6 @@ export const en = {
   footerSolutions: "Solutions",
   footerFollow: "Follow us",
   address: "Baku, Babek Avenue, 50 C",
-  draft: "Local prototype. This page is in development.",
   notFound: "Page not found",
   error: "Unable to open this page",
   credits: "Designed and built by",

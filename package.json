@@ -7,10 +7,13 @@
     "node": ">=22.22.0"
   },
   "scripts": {
-    "dev": "react-router dev",
+    "dev": "MEZ_BUILD=draft react-router dev",
     "images": "node scripts/build-images.ts",
     "videos": "node scripts/build-videos.ts",
-    "build": "react-router build",
+    "build": "MEZ_BUILD=draft react-router build",
+    "build:release": "MEZ_BUILD=release pnpm validate:content && MEZ_BUILD=release react-router build && MEZ_BUILD=release node scripts/generate-sitemap.ts && MEZ_BUILD=release pnpm verify:build",
+    "verify:build": "node scripts/verify-build.ts",
+    "check:release": "pnpm typecheck && pnpm lint && pnpm build:release && MEZ_BUILD=release pnpm test:smoke",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "eslint app scripts tests *.ts eslint.config.js",
     "validate:content": "node scripts/validate-content.ts",

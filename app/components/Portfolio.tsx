@@ -9,8 +9,6 @@ export default function Portfolio() {
   const copy = getPortfolioContent(locale);
   return (
     <>
-      <title>{`${copy.title} | MEZ Group`}</title>
-      <meta name="description" content={copy.description} />
       <main className="portfolio-page">
         <CompanyOverview title={copy.title} paragraphs={copy.overview} />
         {/* Same module as Home "Seçilmiş layihələr"; its button leads to the company tenders on etender.gov.az */}

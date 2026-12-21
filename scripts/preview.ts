@@ -12,6 +12,8 @@ const files = new Set(
     .map((entry) => join(entry.parentPath, entry.name)),
 );
 const types: Record<string, string> = {
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".data": "text/x-script; charset=utf-8",
   ".js": "text/javascript",

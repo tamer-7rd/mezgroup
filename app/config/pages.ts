@@ -1,6 +1,6 @@
 import type { Locale } from "./locales.ts";
 
-export const pages = [
+export const registry = [
   { id: "home", segment: "", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: null },
   { id: "about", segment: "about", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: 1 },
   { id: "team", segment: "team", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: 2 },
@@ -11,7 +11,12 @@ export const pages = [
   { id: "contact", segment: "contact", published: false, showInMenu: true, footerColumn: "footerCompany", companyOrder: null },
 ] as const;
 
-export type Page = (typeof pages)[number];
+export type Page = (typeof registry)[number];
+
+// Vite replaces this single key for both the browser and prerender bundles.
+export const pages: readonly Page[] = registry.filter((page) =>
+  process.env.MEZ_BUILD !== "release" || page.published,
+);
 export type PageId = Page["id"];
 
 export function pagePath(locale: Locale, page: Page) {
@@ -24,7 +29,7 @@ export const companyPages = pages
 
 export type CompanyPageId = (typeof companyPages)[number]["id"];
 
-/** Menu/Footer entry that stands for a page: pages kept out of the menu (Our Team) belong to About. */
+/** Menu/Footer entry that stands for a page: pages kept out of the menu belong to About. */
 export function menuPageId(id: PageId): PageId {
   const page = pages.find((entry) => entry.id === id);
   return page && !page.showInMenu && page.companyOrder !== null ? (companyPages[0]?.id ?? id) : id;

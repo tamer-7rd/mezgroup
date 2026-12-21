@@ -12,8 +12,6 @@ export default function Products() {
   const account = copy.instagramAccount;
   return (
     <>
-      <title>{`${copy.title} | MEZ Group`}</title>
-      <meta name="description" content={copy.description} />
       <main className="products-page">
         <header className="products-intro site-width">
           <h1 className="title-section">{copy.title}</h1>

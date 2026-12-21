@@ -1,7 +1,45 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { locales } from "../app/config/locales.ts";
+import { pages, registry, pagePath } from "../app/config/pages.ts";
+import { release, siteUrl } from "../app/config/site.ts";
+import { homeCopy } from "../app/content/home.ts";
+import { content } from "../app/content/index.ts";
+import { companyMetrics, contacts, developer, instagram, office, productCategories, tenders } from "../app/content/shared.ts";
 
-import { pages, pagePath } from "../app/config/pages.ts";
-import { companyMetrics } from "../app/content/shared.ts";
+const robots = release ? "index, follow" : "noindex";
+const whatsapp = `https://wa.me/${contacts.phones[0].tel.slice(1)}`;
+
+async function checkPhones(container: Locator) {
+  const links = container.locator('a[href^="tel:"]');
+  await expect(links).toHaveCount(2);
+  for (const [index, phone] of contacts.phones.entries()) {
+    await expect(links.nth(index)).toBeVisible();
+    await expect(links.nth(index)).toHaveAttribute("href", `tel:${phone.tel}`);
+    await expect(links.nth(index)).toContainText(phone.display);
+  }
+}
+
+async function checkWhatsApp(page: Page, path: string, message: (source: string) => string, details = false) {
+  const container = page.locator(details ? ".contact-details" : "#contact-cta");
+  await checkPhones(container);
+  const link = container.locator(details ? 'a[href^="https://wa.me/"]' : "a.btn-whatsapp");
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", `${whatsapp}?text=${encodeURIComponent(message(path))}`);
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  // Prevent navigation even while exercising the real click handler.
+  const href = await link.evaluate((anchor: HTMLAnchorElement) => {
+    anchor.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    anchor.click();
+    return anchor.href;
+  });
+  const source = new URL(page.url()).origin + path;
+  expect(href).toBe(`${whatsapp}?text=${encodeURIComponent(message(source))}`);
+  const text = new URL(href).searchParams.get("text");
+  expect(text).toContain(source);
+  expect(text).toContain("MEZ Group");
+  expect(text).not.toContain("private-query");
+  expect(text).not.toContain("private-fragment");
+}
 
 const finalCounts = companyMetrics.map(({ value, suffix }) => `${value}${suffix}`);
 const sections = [
@@ -10,7 +48,7 @@ const sections = [
   "brand-culture", "team", "contact-cta",
 ];
 
-for (const lang of ["az", "ru", "en"]) {
+for (const lang of locales) {
   test(`Home renders and hydrates in ${lang}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -24,15 +62,22 @@ for (const lang of ["az", "ru", "en"]) {
     expect(response?.status()).toBe(200);
     const html = await response?.text();
     expect(html).toContain(`<html lang="${lang}"`);
-    expect(html).toContain('name="robots" content="noindex"');
+    expect(html).toContain(`name="robots" content="${robots}"`);
     for (const section of sections) expect(html).toContain(`id="${section}"`);
 
     expect(await page.locator("main > section").evaluateAll((elements) => elements.map((element) => element.id))).toEqual(sections);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("MEZ Group");
-    // Real WhatsApp messages are never sent: only the link target is checked
-    const whatsapp = page.locator("#contact-cta a.btn-whatsapp");
-    await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/994102284900\?text=.+/);
-    await expect(page.locator("footer a[href='https://wa.me/994102284900']")).toBeVisible();
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(homeCopy[lang].heroTitle);
+    await expect(page.locator("#team .team-portrait")).toHaveCount(4);
+    await expect(page.locator("#product-categories a.category")).toHaveCount(8);
+    await expect(page.locator("#product-categories .text-link")).toHaveAttribute("href", instagram.url);
+    await checkWhatsApp(page, `/${lang}`, homeCopy[lang].whatsappMessage);
+    const footer = page.locator("footer");
+    await checkPhones(footer);
+    for (const href of [whatsapp, contacts.facebook, instagram.url, developer.url]) {
+      await expect(footer.locator(`a[href="${href}"]`)).toBeVisible();
+    }
+    await expect(footer.locator(`a[href="mailto:${contacts.email}"]`)).toHaveCount(2);
     expect(await page.locator("#video-hero img").evaluate(async (image: HTMLImageElement) => {
       await image.decode();
       return image.naturalWidth;
@@ -40,6 +85,8 @@ for (const lang of ["az", "ru", "en"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
     const slider = page.locator("#featured-projects");
+    await expect(slider.locator(".project-photos img")).toHaveCount(10);
+    await expect(slider.locator(".project-description")).toHaveCount(10);
     const title = slider.getByRole("heading", { level: 3 });
     const initial = await title.textContent();
     await slider.getByRole("button").nth(1).press("Enter");
@@ -131,7 +178,7 @@ test.describe("Company section", () => {
     expect(errors).toEqual([]);
   });
 
-  for (const lang of ["az", "ru", "en"] as const) {
+  for (const lang of locales) {
     test(`Entry points and counters in ${lang}`, async ({ page }) => {
       await page.goto(`/${lang}`);
       const counters = page.locator("#statistics dd");
@@ -154,6 +201,11 @@ test.describe("Company section", () => {
         if (path === "about") {
           await page.locator("#statistics").scrollIntoViewIfNeeded();
           await expect(counters).toHaveText(finalCounts);
+          await expect(page.locator(".about-directions > li")).toHaveCount(4);
+          await expect(page.locator(".workflow-steps > li")).toHaveCount(6);
+          await expect(page.locator(".workflow-note")).toContainText(content[lang].company.about.warehouse.text);
+          await expect(page.locator("#about-directions a")).toHaveAttribute("href", `/${lang}/products`);
+          await expect(page.locator("#about-clients a")).toHaveAttribute("href", `/${lang}/portfolio`);
         }
         await page.goBack();
         await expect(page).toHaveURL(`/${lang}`);
@@ -188,7 +240,7 @@ test.describe("Company section", () => {
         const html = await response!.text();
         const markup = html.split("<script")[0]!;
         expect(markup).toContain(`<html lang="${lang}"`);
-        expect(markup).toContain('name="robots" content="noindex"');
+        expect(markup).toContain(`name="robots" content="${robots}"`);
         expect(markup).toContain(`<title>${headings[lang][index]}`);
         expect(markup).toMatch(/name="description" content="[^"]+"/);
         expect(markup).toContain(`>${headings[lang][index]}</h1>`);
@@ -243,31 +295,57 @@ test.describe("Company section", () => {
 });
 
 test("Flat routes, static HTML and real 404s", async ({ request }) => {
-  expect(pages).toHaveLength(8);
-  for (const lang of ["az", "ru", "en"] as const) {
-    for (const page of pages) {
+  expect(registry.map(({ id }) => id)).toEqual(["home", "about", "team", "products", "services", "portfolio", "culture", "contact"]);
+  expect(contacts.whatsapp).toBe(contacts.phones[0].tel.slice(1));
+  expect(new Set(contacts.phones.map(({ tel }) => tel)).size).toBe(2);
+  expect((await request.get("/", { maxRedirects: 0 })).headers().location).toBe("/az");
+  for (const lang of locales) {
+    for (const page of registry) {
       const response = await request.get(pagePath(lang, page));
+      if (release && !page.published) {
+        expect(response.status()).toBe(404);
+        continue;
+      }
       expect(response.status()).toBe(200);
       const html = await response.text();
       expect(html).toContain(`<html lang="${lang}"`);
-      expect(html).toContain('name="robots" content="noindex"');
-      expect(html).toMatch(/<title>[^<]+<\/title>/);
+      expect(html).toContain(`name="robots" content="${robots}"`);
+      const heading = page.id === "about" || page.id === "team" || page.id === "culture"
+        ? content[lang].company.pages[page.id].title : content[lang].navigation[page.id];
+      expect(html).toContain(`<title>${heading}${page.id === "culture" ? "" : " | MEZ Group"}</title>`);
       expect(html).toMatch(/name="description" content="[^"]+"/);
       expect(html.match(/<h1[ >]/g)).toHaveLength(1);
       const menu = html.match(/<nav id="site-menu".*?<\/nav>/s)?.[0];
       const footer = html.match(/<footer.*?<\/footer>/s)?.[0];
-      expect(menu?.match(/<a /g)).toHaveLength(8);
-      for (const element of [menu, footer]) {
-        expect(element).toContain(`href="/${lang}/about"`);
-        expect(element).toContain(`href="/${lang}/culture"`);
-        expect(element).toContain(`href="/${lang}/team"`);
+      const head = html.split("</head>")[0]!;
+      const enabled = registry.filter((entry) => !release || entry.published);
+      expect(pages).toEqual(enabled);
+      expect(menu?.match(/<a /g)).toHaveLength(enabled.length);
+      expect([...menu!.matchAll(/href="([^"]+)"/g)].map((match) => match[1])).toEqual(enabled.map((entry) => pagePath(lang, entry)));
+      for (const entry of registry) {
+        const href = `href="${pagePath(lang, entry)}"`;
+        if (release && !entry.published) expect(html).not.toContain(href);
+        else expect(footer).toContain(href);
+      }
+      if (release) {
+        expect(head).toContain(`rel="canonical" href="${siteUrl + pagePath(lang, page)}"`);
+        expect(head.match(/rel="alternate"/g)).toHaveLength(3);
+        for (const locale of locales) {
+          expect(head.toLowerCase()).toContain(`hreflang="${locale}" href="${siteUrl + pagePath(locale, page)}"`);
+        }
+      } else {
+        expect(head).not.toMatch(/rel="(?:canonical|alternate)"/);
       }
     }
     for (const invalid of ["about/company", "about/team", "about/culture", "missing"]) {
       expect((await request.get(`/${lang}/${invalid}`)).status()).toBe(404);
     }
   }
-  expect((await request.get("/de/team")).status()).toBe(404);
+  for (const path of ["/de/team", "/images/missing.webp", "/unknown"]) {
+    const result = await request.get(path);
+    expect(result.status()).toBe(404);
+    expect(await result.text()).toContain('name="robots" content="noindex"');
+  }
 });
 
 test("Reduced motion and narrow company navigation", async ({ page }) => {
@@ -288,7 +366,7 @@ test("Reduced motion and narrow company navigation", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-for (const lang of ["az", "ru", "en"] as const) {
+for (const lang of locales) {
   test(`Contact page renders and hydrates in ${lang}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -305,25 +383,16 @@ for (const lang of ["az", "ru", "en"] as const) {
     expect(html).toContain('id="contact-cta"');
 
     const details = page.locator(".contact-details");
-    for (const phone of ["+994102284900", "+994102201242"]) {
-      await expect(details.locator(`a[href="tel:${phone}"]`)).toBeVisible();
-      await expect(page.locator(`#contact-cta a[href="tel:${phone}"]`)).toBeVisible();
-      await expect(page.locator(`footer a[href="tel:${phone}"]`)).toBeVisible();
+    await expect(page.locator("h1")).toHaveText(content[lang].navigation.contact);
+    await checkWhatsApp(page, `/${lang}/contact`, content[lang].contactPage.whatsappMessage, true);
+    await checkWhatsApp(page, `/${lang}/contact`, content[lang].contactPage.whatsappMessage);
+    await checkPhones(page.locator("footer"));
+    for (const href of [`mailto:${contacts.email}`, contacts.facebook, instagram.url]) {
+      await expect(details.locator(`a[href="${href}"]`)).toBeVisible();
     }
-    await expect(details.locator('a[href="mailto:info@mezgroup.az"]')).toBeVisible();
-    // Real WhatsApp messages are never sent: only the link targets are checked
-    await expect(details.locator('a[href^="https://wa.me/994102284900?text="]')).toBeVisible();
-    // Exercise the click handler without opening WhatsApp.
-    const message = await details.locator('a[href^="https://wa.me/"]').evaluate((link: HTMLAnchorElement) => {
-      link.addEventListener("click", (event) => event.preventDefault(), { once: true });
-      link.click();
-      return new URL(link.href).searchParams.get("text");
-    });
-    expect(message).toContain(`${new URL(page.url()).origin}/${lang}/contact`);
-    expect(message).not.toContain("private-query");
-    expect(message).not.toContain("private-fragment");
-    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994102284900\?text=.+/);
-    await expect(details.locator('a[href^="https://www.google.com/maps/search/?api=1&query="]')).toBeVisible();
+    await expect(details.locator("address")).toHaveText(content[lang].address);
+    await expect(details.locator(".contact-directions")).toHaveAttribute("href",
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`);
 
     const map = details.locator("iframe");
     await expect(map).toHaveAttribute("referrerpolicy", "no-referrer");
@@ -334,7 +403,7 @@ for (const lang of ["az", "ru", "en"] as const) {
   });
 }
 
-for (const lang of ["az", "ru", "en"] as const) {
+for (const lang of locales) {
   test(`Services page renders and hydrates in ${lang}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -357,15 +426,15 @@ for (const lang of ["az", "ru", "en"] as const) {
     await expect(directions).toHaveCount(3);
     await expect(directions.locator(".rotator-bars button").first()).toBeVisible();
     await expect(directions.locator("a.btn").first()).toHaveAttribute("href", `/${lang}/portfolio`);
-    // Real WhatsApp messages are never sent: only the link target is checked
-    await expect(page.locator("#contact-cta a.btn-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/994102284900\?text=.+/);
-    await expect(page.locator('#contact-cta a[href="tel:+994102284900"]')).toBeVisible();
+    await expect(page.locator("h1")).toHaveText(content[lang].navigation.services);
+    await expect(directions.first()).toContainText(content[lang].servicesPage.directions.tenders.text);
+    await checkWhatsApp(page, `/${lang}/services`, content[lang].servicesPage.whatsappMessage);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(errors).toEqual([]);
   });
 }
 
-for (const lang of ["az", "ru", "en"] as const) {
+for (const lang of locales) {
   test(`Portfolio page renders and hydrates in ${lang}`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -380,17 +449,56 @@ for (const lang of ["az", "ru", "en"] as const) {
     expect(html).toContain('id="featured-projects"');
 
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toHaveText(content[lang].navigation.portfolio);
     await expect(page.locator(".company-overview p").first()).toBeVisible();
+    await expect(page.locator(".company-overview p")).toHaveText([...content[lang].portfolioPage.overview]);
     // Same project module as Home: arrows switch the project, no link back to this page
     const slider = page.locator("#featured-projects");
+    await expect(slider.locator(".project-photos img")).toHaveCount(10);
+    await expect(slider.locator(".project-description")).toHaveCount(10);
     const title = slider.getByRole("heading", { level: 3 });
     const initial = await title.textContent();
     await slider.getByRole("button").nth(1).press("Enter");
     await expect(title).not.toHaveText(initial ?? "");
     await slider.getByRole("button").nth(0).press("Enter");
     await expect(title).toHaveText(initial ?? "");
-    await expect(slider.getByRole("link")).toHaveAttribute("href", /^https:\/\/www\.etender\.gov\.az\//);
+    expect(tenders.url).toMatch(/^https:\/\/www\.etender\.gov\.az\//);
+    await expect(slider.getByRole("link")).toHaveAttribute("href", tenders.url);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
+
+for (const lang of locales) {
+  test(`Products categories, social link and CTA in ${lang}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" || /hydrat/i.test(message.text())) errors.push(message.text());
+    });
+    const path = `/${lang}/products`;
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    const html = await response!.text();
+    const copy = content[lang].productsPage;
+    await expect(page.locator("h1")).toHaveText(content[lang].navigation.products);
+    await expect(page.locator(".products-intro p")).toHaveText(copy.lead);
+    const cards = page.locator("article.product-category");
+    await expect(cards).toHaveCount(8);
+    for (const [index, { id }] of productCategories.entries()) {
+      expect(html).toContain(`id="product-${id}"`);
+      const card = cards.nth(index);
+      await expect(card).toHaveAttribute("id", `product-${id}`);
+      await expect(card.locator("h2")).toHaveText(homeCopy[lang].categories.items[id]);
+      await expect(card).toContainText(copy.categories[id].text);
+      await expect(card.locator("li")).toHaveText([...copy.categories[id].uses]);
+      await expect(card.locator("img")).toHaveAttribute("src", /^\/images\/products\/.+\.webp$/);
+    }
+    await expect(page.locator(".products-instagram a")).toHaveAttribute("href", instagram.url);
+    await checkWhatsApp(page, path, copy.whatsappMessage);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator(`footer nav a[href="/${lang}/services"]`).click();
+    await expect(page).toHaveURL(`/${lang}/services`);
     expect(errors).toEqual([]);
   });
 }

@@ -1,4 +1,16 @@
-import type { SiteCopy } from "./shared.ts";
+import { companyFacts, procurementYears, type SiteCopy } from "./shared.ts";
+
+// Vowel harmony follows the last pronounced number (including tens and hundreds).
+function numberEnding(n: number) {
+  const unit = n % 10;
+  if (unit) return ["", "i", "i", "ü", "ü", "i", "ı", "i", "i", "u"][unit] ?? "i";
+  return ["", "u", "i", "u", "ı", "i", "ı", "i", "i", "ı"][n % 100 / 10] || (n % 1000 ? "ü" : "i");
+}
+
+export const azPeriod = `${procurementYears}-c${numberEnding(companyFacts.procurementPeriod.to)}`;
+const founded = `${companyFacts.foundedYear}-c${numberEnding(companyFacts.foundedYear)}`;
+const contractEnding = "ıu".includes(numberEnding(companyFacts.procurementContracts)) ? "dan" : "dən";
+const contracts = `${companyFacts.procurementContracts}-${contractEnding}`;
 
 export const az = {
   navigation: {
@@ -14,12 +26,12 @@ export const az = {
   company: {
     label: "Şirkət bölmələri",
     pages: {
-      about: { title: "Şirkət haqqında", description: "2023-cü ildə təsis edilmiş MEZ Group dövlət qurumları və təşkilatlar üçün mebel, inventar və avadanlıq təchizatını həyata keçirir." },
+      about: { title: "Şirkət haqqında", description: `${founded} ildə təsis edilmiş MEZ Group dövlət qurumları və təşkilatlar üçün mebel, inventar və avadanlıq təchizatını həyata keçirir.` },
       team: { title: "Komandamız", description: "MEZ Group komandasının üzvləri və vəzifələri." },
       culture: { title: "MEZ Group Mədəniyyəti", description: "Məkan, detallar, ünsiyyət və komanda haqqında dörd hekayə — MEZ Group-un dəyərləri." },
     },
     about: {
-      lead: "“MEZ GROUP” MMC 2023-cü ildə təsis edilmişdir. Şirkət Azərbaycan Respublikasının dövlət qurumları, publik hüquqi şəxslər və digər təşkilatlar tərəfindən keçirilən satınalma prosedurlarında iştirak edir; mebel, inventar və müxtəlif təyinatlı avadanlıqların təchizatı sahəsində təcrübəmiz var.",
+      lead: `“MEZ GROUP” MMC ${founded} ildə təsis edilmişdir. Şirkət Azərbaycan Respublikasının dövlət qurumları, publik hüquqi şəxslər və digər təşkilatlar tərəfindən keçirilən satınalma prosedurlarında iştirak edir; mebel, inventar və müxtəlif təyinatlı avadanlıqların təchizatı sahəsində təcrübəmiz var.`,
       directionsTitle: "Fəaliyyət istiqamətlərimiz",
       directions: {
         officeFurniture: { title: "Ofis mebeli", text: "Kabinetlər və iş otaqları üçün ofis mebelləri və mebel dəstləri." },
@@ -43,7 +55,7 @@ export const az = {
         text: "Bakı şəhərinin Baksol ərazisində yerləşən anbarımız malların müvəqqəti saxlanılması, çeşidlənməsi, komplektləşdirilməsi və qablaşdırılması üçün istifadə olunur. Bu, sifarişlərin operativ hazırlanmasına və sifarişçilərin ünvanlarına vaxtında çatdırılmasına imkan verir.",
       },
       clientsTitle: "Sifarişçilərimiz",
-      clientsText: "2024–2026-cı illərdə 70-dən artıq satınalma layihəsi üzrə müqavilə əldə etmişik.",
+      clientsText: `${azPeriod} illərdə ${contracts} artıq satınalma layihəsi üzrə müqavilə əldə etmişik.`,
       clients: {
         ministries: "Nazirliklər",
         accounts: "Hesablama Palatası",
@@ -107,7 +119,7 @@ export const az = {
     directions: {
       tenders: {
         eyebrow: "Dövlət satınalmaları", title: "Tender layihələri", action: "Layihələrə baxın",
-        text: "2024–2026-cı illərdə 70-dən artıq satınalma layihəsi üzrə müqavilə əldə etmişik. Sifarişçilər arasında nazirliklər, universitetlər, xəstəxanalar və icra hakimiyyətləri var.",
+        text: `${azPeriod} illərdə ${contracts} artıq satınalma layihəsi üzrə müqavilə əldə etmişik. Sifarişçilər arasında nazirliklər, universitetlər, xəstəxanalar və icra hakimiyyətləri var.`,
       },
       chairs: {
         eyebrow: "Ofis və inzibati binalar", title: "Ofis mebeli və oturacaqlar", action: "Məhsullara baxın",
@@ -121,9 +133,9 @@ export const az = {
     whatsappMessage: (pageUrl) => `Salam! MEZ Group saytının xidmətlər səhifəsindən yazıram (${pageUrl}). Xidmətləriniz haqqında məlumat almaq istərdim.`,
   },
   portfolioPage: {
-    description: "MEZ Group portfeli: 2024–2026-cı illərdə dövlət qurumları üçün mebel, inventar və avadanlıq təchizatı üzrə 70-dən artıq satınalma layihəsi.",
+    description: `MEZ Group portfeli: ${azPeriod} illərdə dövlət qurumları üçün mebel, inventar və avadanlıq təchizatı üzrə ${contracts} artıq satınalma layihəsi.`,
     overview: [
-      "2024–2026-cı illərdə Azərbaycan Respublikasının dövlət qurumları və publik hüquqi şəxsləri tərəfindən keçirilən satınalma prosedurlarında iştirak etmiş və 70-dən artıq satınalma layihəsi üzrə müqavilə əldə etmişik.",
+      `${azPeriod} illərdə Azərbaycan Respublikasının dövlət qurumları və publik hüquqi şəxsləri tərəfindən keçirilən satınalma prosedurlarında iştirak etmiş və ${contracts} artıq satınalma layihəsi üzrə müqavilə əldə etmişik.`,
       "Sifarişçilərimiz arasında nazirliklər, Hesablama Palatası, Bakı Apellyasiya Məhkəməsi, universitetlər və elmi-tədqiqat institutları, Şəki, Şəmkir, Oğuz, İsmayıllı və digər rayonların icra hakimiyyətləri, rayon və şəhər mərkəzi xəstəxanaları, peşə təhsili mərkəzləri var.",
       "Layihələr ofis mebellərinin və işçi masalarının, kreslo və oturacaqların, sənəd və metal dolabların, tibb, təhsil və laboratoriya mebelinin, jalüz, müxtəlif təyinatlı avadanlıq və bərk inventarın təchizatını əhatə edir.",
     ],
@@ -190,7 +202,6 @@ export const az = {
   footerSolutions: "Həllər",
   footerFollow: "Bizi izləyin",
   address: "Bakı şəhəri, Babək prospekti, 50 C",
-  draft: "Yerli prototip. Səhifə hazırlanır.",
   notFound: "Səhifə tapılmadı",
   error: "Səhifəni açmaq mümkün olmadı",
   credits: "Dizayn və hazırlanma:",

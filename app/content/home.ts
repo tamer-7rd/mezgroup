@@ -1,5 +1,6 @@
 import type { Locale } from "../config/locales.ts";
-import type { CategoryId, MetricId, ProjectId, SegmentId } from "./shared.ts";
+import { azPeriod } from "./az.ts";
+import { procurementYears, type CategoryId, type MetricId, type ProjectId, type SegmentId } from "./shared.ts";
 
 type Entry = readonly [title: string, description: string];
 type Story = { eyebrow: string; title: string; text: string };
@@ -60,7 +61,7 @@ export const homeCopy = {
         clients: "Sifarişçi dövlət qurumu",
         directions: "Təchizat istiqaməti",
       },
-      note: "Satınalma göstəriciləri şirkətin 2024–2026-cı illər üzrə müqavilələrinə əsaslanır.",
+      note: `Satınalma göstəriciləri şirkətin ${azPeriod} illər üzrə müqavilələrinə əsaslanır.`,
     },
     values: {
       title: "Uğurumuzun əsasını təşkil edən dəyərlər",
@@ -95,7 +96,7 @@ export const homeCopy = {
     },
     projects: {
       title: "Seçilmiş layihələr",
-      text: "2024–2026-cı illərdə nazirliklər və dövlət qurumları, elm, təhsil və səhiyyə müəssisələri ilə əməkdaşlıq.",
+      text: `${azPeriod} illərdə nazirliklər və dövlət qurumları, elm, təhsil və səhiyyə müəssisələri ilə əməkdaşlıq.`,
       examples: {
         justice: {
           title: "Azərbaycan Respublikası Ədliyyə Nazirliyi",
@@ -195,7 +196,7 @@ export const homeCopy = {
         clients: "Заказчиков в госсекторе",
         directions: "Направлений поставок",
       },
-      note: "Показатели по закупкам основаны на контрактах компании за 2024–2026 годы.",
+      note: `Показатели по закупкам основаны на контрактах компании за ${procurementYears} годы.`,
     },
     values: {
       title: "Ценности, на которых строится наш успех",
@@ -230,7 +231,7 @@ export const homeCopy = {
     },
     projects: {
       title: "Избранные проекты",
-      text: "В 2024–2026 годах — министерства и госорганы, научные, образовательные и медицинские учреждения.",
+      text: `В ${procurementYears} годах — министерства и госорганы, научные, образовательные и медицинские учреждения.`,
       examples: {
         justice: {
           title: "Министерство юстиции Азербайджанской Республики",
@@ -330,7 +331,7 @@ export const homeCopy = {
         clients: "Public-sector customers",
         directions: "Supply lines",
       },
-      note: "Procurement figures are based on the company’s contracts for 2024–2026.",
+      note: `Procurement figures are based on the company’s contracts for ${procurementYears}.`,
     },
     values: {
       title: "The values behind our success",
@@ -365,7 +366,7 @@ export const homeCopy = {
     },
     projects: {
       title: "Featured projects",
-      text: "2024–2026: ministries and public bodies, research, educational and medical institutions.",
+      text: `${procurementYears}: ministries and public bodies, research, educational and medical institutions.`,
       examples: {
         justice: {
           title: "Ministry of Justice of the Republic of Azerbaijan",

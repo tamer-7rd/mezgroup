@@ -10,8 +10,6 @@ export default function Contact() {
   const path = pagePath(locale, page);
   return (
     <>
-      <title>{`${copy.title} | MEZ Group`}</title>
-      <meta name="description" content={copy.description} />
       <main className="contact-page">
         <h1 className="title-section">{copy.title}</h1>
         <ContactDetails copy={copy} locale={locale} path={path} />

@@ -1,11 +1,13 @@
-import { statSync } from "node:fs";
+import { lstatSync, readdirSync } from "node:fs";
 import { locales } from "../app/config/locales.ts";
-import { companyPages, pages, type PageId } from "../app/config/pages.ts";
+import { release } from "../app/config/site.ts";
+import { media } from "./media.ts";
+import { companyPages, registry as pages, type PageId } from "../app/config/pages.ts";
 import { homeCopy } from "../app/content/home.ts";
 import { images } from "../app/content/images.ts";
 import { content } from "../app/content/index.ts";
 import {
-  teamMembers, cultureStories, customerSegments, featuredProjects, companyMetrics, homeMedia, productCategories,
+  companyFacts, teamMembers, cultureStories, customerSegments, featuredProjects, companyMetrics, productCategories,
   serviceDirections, serviceSteps, confirmedContent, aboutDirections, supplySteps, aboutClients,
 } from "../app/content/shared.ts";
 import { imageSources } from "../app/lib/imageSources.ts";
@@ -27,13 +29,68 @@ function validateIds(name: string, entries: readonly { id: string }[], translati
   }
 }
 
+if (pages.some((page) => page.id === "home" ? page.segment !== "" : !/^[a-z0-9-]+$/.test(page.segment))) {
+  throw new Error("Invalid page segment");
+}
 const ids = new Set(pages.map((page) => page.id));
 const segments = new Set(pages.map((page) => page.segment));
 if (ids.size !== pages.length || segments.size !== pages.length) {
   throw new Error("Duplicate page ID or URL segment");
 }
 
+const { foundedYear, procurementPeriod: { from, to } } = companyFacts;
+if (companyMetrics.some(({ value }) => !Number.isSafeInteger(value) || value <= 0)) {
+  throw new Error("Company metrics must be positive integers");
+}
+if (![foundedYear, from, to].every((year) => Number.isInteger(year) && year >= 1000 && year <= 9999)
+    || from < foundedYear || to < from) {
+  throw new Error("Invalid founding year or procurement period");
+}
+
+if (release && !pages.some((page) => page.published)) throw new Error("No published pages");
+if (release && !pages.some((page) => page.published && page.id === "home")) throw new Error("Release requires published Home");
+
+// Release gate: a published page may only use material the owner has confirmed.
+type Material = keyof typeof confirmedContent;
+const pageMaterials: Record<PageId, readonly Material[]> = {
+  home: ["homeContent", "metrics", "team"],
+  about: ["aboutText", "metrics", "homeContent"],
+  team: ["team"],
+  culture: ["cultureStories"],
+  // Category names and the closing WhatsApp CTA reuse the Home material.
+  products: ["productsPage", "homeContent"],
+  // The closing WhatsApp CTA reuses the Home texts.
+  services: ["metrics", "servicesPage", "homeContent"],
+  // The project module shows the Home projects.
+  portfolio: ["metrics", "portfolioPage", "homeContent"],
+  // The closing WhatsApp CTA reuses the Home texts.
+  contact: ["contactPage", "homeContent"],
+};
+const blocked = pages.filter((page) => page.published).flatMap((page) => {
+  const needs = pageMaterials[page.id];
+  const missing = [...needs, "mediaRights" as const].filter((material) => confirmedContent[material] !== true);
+  return missing.length ? [`${page.id}: unconfirmed ${missing.join(", ")}`] : [];
+});
+if (blocked.length) throw new Error(`Published pages use unconfirmed materials:\n${blocked.join("\n")}`);
+
+if (release && pages.some((page) => !page.published)) {
+  throw new Error("Partial release blocked: shared JS dictionaries and media still include drafts");
+}
+
+// Missing keys disappear from Object.entries. Check the shape across locales too.
+function checkKeys(reference: unknown, value: unknown, path: string) {
+  if (typeof reference !== typeof value) throw new Error(`Missing translation: ${path}`);
+  if (!reference || typeof reference !== "object" || Array.isArray(reference)) return;
+  for (const [key, child] of Object.entries(reference)) {
+    checkKeys(child, value && typeof value === "object" ? Reflect.get(value, key) : undefined, `${path}.${key}`);
+  }
+}
+
 for (const locale of locales) {
+  for (const source of locales) {
+    checkKeys(content[source], content[locale], locale);
+    checkKeys(homeCopy[source], homeCopy[locale], locale);
+  }
   const home = homeCopy[locale];
   validateIds(`${locale}.projects`, featuredProjects, home.projects.examples);
   validateIds(`${locale}.categories`, productCategories, home.categories.items);
@@ -118,7 +175,7 @@ for (const { level, order, photo } of teamMembers) {
 
 function validateMedia(path: string) {
   const file = path?.startsWith("/") && !path.includes("..")
-    ? statSync(`public${path}`, { throwIfNoEntry: false })
+    ? lstatSync(`public${path}`, { throwIfNoEntry: false })
     : undefined;
   if (!file?.isFile() || !file.size) {
     throw new Error(`Missing or invalid local media: ${path}`);
@@ -138,31 +195,16 @@ for (const image of Object.values(images)) {
     validateMedia(path ?? "");
   }
 }
-for (const { video } of Object.values(homeMedia.heroVideo)) validateMedia(video);
-
-// Release gate: a published page may only use material the owner has confirmed.
-type Material = keyof typeof confirmedContent;
-const pageMaterials: Record<PageId, readonly Material[] | "no content yet"> = {
-  home: ["homeContent", "metrics", "team"],
-  about: ["aboutText", "metrics"],
-  team: ["team"],
-  culture: ["cultureStories"],
-  // Category names and the closing WhatsApp CTA reuse the Home material.
-  products: ["productsPage", "homeContent"],
-  // The closing WhatsApp CTA reuses the Home texts.
-  services: ["servicesPage", "homeContent"],
-  // The project module shows the Home projects.
-  portfolio: ["portfolioPage", "homeContent"],
-  // The closing WhatsApp CTA reuses the Home texts.
-  contact: ["contactPage", "homeContent"],
-};
-const blocked = pages.filter((page) => page.published).flatMap((page) => {
-  const needs = pageMaterials[page.id];
-  if (needs === "no content yet") return [`${page.id}: ${needs}`];
-  const missing: string[] = needs.filter((material) => !confirmedContent[material]);
-  return missing.length ? [`${page.id}: unconfirmed ${missing.join(", ")}`] : [];
-});
-if (blocked.length) throw new Error(`Published pages use placeholder content:\n${blocked.join("\n")}`);
+for (const path of media) validateMedia(path);
+if (release) {
+  if (!lstatSync("public").isDirectory()) throw new Error("Expected a local public directory");
+  for (const entry of readdirSync("public", { recursive: true, withFileTypes: true })) {
+    const path = (entry.parentPath + "/" + entry.name).slice("public".length);
+    if (entry.isSymbolicLink() || (!entry.isDirectory() && !media.has(path))) {
+      throw new Error("Unregistered file or symlink in public/");
+    }
+  }
+}
 
 const published = pages.filter((page) => page.published).length;
 console.log(`Validated ${published} published and ${pages.length - published} draft pages in ${locales.length} languages and local media.`);

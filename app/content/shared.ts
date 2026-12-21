@@ -62,7 +62,6 @@ export type SiteCopy = {
   footerSolutions: string;
   footerFollow: string;
   address: string;
-  draft: string;
   notFound: string;
   error: string;
   /** Footer credit before the studio name, e.g. "Designed and built by". */
@@ -118,8 +117,9 @@ export const customerSegments = [
  * Client materials the owner has approved. Switch a flag to true only after approval:
  * validate:content refuses to publish a page that still relies on unconfirmed material.
  */
-export const confirmedContent: Record<"metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage" | "portfolioPage" | "productsPage", boolean> = {
-  metrics: false, // Statistics figures (companyMetrics)
+export const confirmedContent: Record<"mediaRights" | "metrics" | "team" | "homeContent" | "aboutText" | "cultureStories" | "contactPage" | "servicesPage" | "portfolioPage" | "productsPage", boolean> = {
+  mediaRights: false, // Public use of optimized media, logo and fonts
+  metrics: false, // Counters, procurement period, body copy and SEO
   team: true, // names, positions and portraits (teamMembers)
   homeContent: false, // Home texts, projects and categories
   aboutText: false, // About Company overview
@@ -182,13 +182,22 @@ export type AboutClientId = (typeof aboutClients)[number]["id"];
 export type ServiceStepId = (typeof serviceSteps)[number]["id"];
 export type ServiceDirectionId = (typeof serviceDirections)[number]["id"];
 
-// From the company's own reference letters (owner, 2026-12-18): founded in 2023, 70+ procurement
-// contracts in 2024–2026, ten named public customers plus regions and hospitals, eight supply lines.
+// Business facts are independent of the number of cards rendered on a page.
+export const companyFacts = {
+  foundedYear: 2023,
+  procurementContracts: 70,
+  publicClients: 10,
+  supplyDirections: 8,
+  procurementPeriod: { from: 2024, to: 2026 },
+} as const;
+
+export const procurementYears = `${companyFacts.procurementPeriod.from}–${companyFacts.procurementPeriod.to}`;
+
 export const companyMetrics = [
-  { id: "founded", value: 2023, suffix: "" },
-  { id: "contracts", value: 70, suffix: "+" },
-  { id: "clients", value: 10, suffix: "+" },
-  { id: "directions", value: 8, suffix: "" },
+  { id: "founded", value: companyFacts.foundedYear, suffix: "" },
+  { id: "contracts", value: companyFacts.procurementContracts, suffix: "+" },
+  { id: "clients", value: companyFacts.publicClients, suffix: "+" },
+  { id: "directions", value: companyFacts.supplyDirections, suffix: "" },
 ] as const;
 
 export type ProjectId = (typeof featuredProjects)[number]["id"];

@@ -5,11 +5,9 @@ import { TeamHierarchy } from "./sections/team/TeamHierarchy.tsx";
 export default function OurTeam() {
   const { locale } = usePage();
   const { pages } = content[locale].company;
-  const { title, description } = pages.team;
+  const { title } = pages.team;
   return (
     <div className="company-team site-width">
-      <title>{`${title} | MEZ Group`}</title>
-      <meta name="description" content={description} />
       <h1 className="title-section">{title}</h1>
       <TeamHierarchy levels={getTeamLevels(locale)} />
     </div>

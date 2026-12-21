@@ -7,7 +7,7 @@ const companyModules: Record<CompanyPageId, string> = {
   culture: "components/Culture.tsx",
 };
 
-// Pages with their own module; the rest share the generic page (Home and drafts).
+// Home uses routes/page.tsx.
 const pageModules: Partial<Record<PageId, string>> = {
   services: "components/Services.tsx",
   contact: "components/Contact.tsx",

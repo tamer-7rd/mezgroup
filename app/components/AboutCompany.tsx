@@ -40,8 +40,6 @@ export default function AboutCompany() {
   }
   return (
     <div className="about-company">
-      <title>{`${copy.title} | MEZ Group`}</title>
-      <meta name="description" content={copy.description} />
       <CompanyOverview title={copy.title} paragraphs={[copy.lead]} />
       <Photo src={copy.cover} className="about-cover site-width" sizes="min(100vw, 90rem)" priority />
       <Statistics {...copy.statistics} />
