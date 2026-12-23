@@ -144,7 +144,7 @@ export const az = {
   productsPage: {
     description: "MEZ Group məhsulları: ofis mebeli, kreslo və oturacaqlar, dolablar, tibb, təhsil və laboratoriya mebeli, jalüz, avadanlıq və bərk inventar. Modellər Instagram səhifəmizdə.",
     lead: "Ofis, tibb, təhsil və laboratoriya mebeli, kreslo və oturacaqlar, dolablar, jalüz, müxtəlif təyinatlı avadanlıq və bərk inventar üzrə təchizat həyata keçiririk. Aşağıda məhsul kateqoriyalarımızla tanış ola, konkret modellərə isə Instagram səhifəmizdə baxa bilərsiniz.",
-    usesTitle: "Harada istifadə olunur",
+    usesTitle: "Tətbiq sahələri",
     categories: {
       officeFurniture: {
         eyebrow: "İş yerləri",
@@ -173,8 +173,8 @@ export const az = {
       },
       laboratory: {
         eyebrow: "Təcrübi iş",
-        text: "Təcrübələr aparmaq və alətləri saxlamaq üçün iş səthləri və dolablar.",
-        uses: ["Tədris laboratoriyaları", "Tədqiqat laboratoriyaları"],
+        text: "Laboratoriya işləri üçün masalar, cihaz və ləvazimatların saxlanması üçün dolablar.",
+        uses: ["Tədris laboratoriyaları", "Elmi-tədqiqat laboratoriyaları"],
       },
       blinds: {
         eyebrow: "Təbii işıq",

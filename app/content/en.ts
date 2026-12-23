@@ -135,7 +135,7 @@ export const en = {
   productsPage: {
     description: "MEZ Group products: office furniture, chairs and seating, cabinets, medical, educational and laboratory furniture, blinds, equipment and durable goods. See models on Instagram.",
     lead: "We supply office, medical, educational and laboratory furniture, chairs and seating, cabinets, blinds, and equipment and durable goods for various purposes. Explore our product categories below and see specific models on our Instagram.",
-    usesTitle: "Where they are used",
+    usesTitle: "Applications",
     categories: {
       officeFurniture: {
         eyebrow: "Workspaces",
@@ -164,7 +164,7 @@ export const en = {
       },
       laboratory: {
         eyebrow: "Practical work",
-        text: "Work surfaces for experiments and cabinets for storing instruments.",
+        text: "Laboratory benches and storage cabinets for instruments and supplies.",
         uses: ["Teaching laboratories", "Research laboratories"],
       },
       blinds: {
